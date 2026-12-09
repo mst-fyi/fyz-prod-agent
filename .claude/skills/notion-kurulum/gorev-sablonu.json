@@ -1,0 +1,795 @@
+{
+  "_aciklama": "fyz.fyi düzeni (hafiza/notion-duzeni.md): ana görevler aşamalardır, alt görevler kısa başlıklıdır. 'ref' çapası: PREPROD = pre-prod başlangıcı, PPM, T = ilk çekim günü, TSON = son çekim günü, OFFLINE, COLOR, ONLINE, TESLIM. 'gun' çapaya göre gün farkı (eksi = önce). 'kosul' boşsa görev her projede açılır (sabit görev). 'kosul' doluysa görev senaryoya bağlıdır: sadece breakdown'daki risk tablosunda o kategori Var ise açılır. 'sorumlu' hafiza/ic-ekip.md kısa adlarıdır. Hafta sonu ve resmi tatile düşen tarih önceki iş gününe çekilir. 'alt_kaynak': 'props' ise sanat brief'indeki her props kalemi '<nesne> / Satın Alım' alt görevi olur; 'teslimler' ise Mustafa'nın yazdığı teslimler.md'deki her çıktı Teslim'in altına açılır (dosya yoksa plan durur, sorulur).",
+  "asamalar": [
+    {
+      "ad": "Conception",
+      "sorumlu": [
+        "kaan",
+        "mustafa"
+      ],
+      "bitis": {
+        "ref": "PREPROD",
+        "gun": -1
+      },
+      "gorevler": [
+        {
+          "ad": "Senaryo",
+          "sorumlu": [
+            "kaan"
+          ],
+          "ref": "PREPROD",
+          "gun": -3
+        },
+        {
+          "ad": "Bütçe",
+          "sorumlu": [
+            "mustafa"
+          ],
+          "ref": "PREPROD",
+          "gun": -3
+        },
+        {
+          "ad": "Breakdown, akış ve storyboard onayı",
+          "sorumlu": [
+            "mustafa"
+          ],
+          "ref": "PREPROD",
+          "gun": -1
+        },
+        {
+          "ad": "Onay",
+          "sorumlu": [
+            "mustafa"
+          ],
+          "ref": "PREPROD",
+          "gun": -1
+        },
+        {
+          "ad": "Avans Fatura",
+          "sorumlu": [
+            "mustafa"
+          ],
+          "ref": "PREPROD",
+          "gun": -1
+        }
+      ]
+    },
+    {
+      "ad": "Ön Prodüksiyon",
+      "sorumlu": [
+        "mustafa"
+      ],
+      "bitis": {
+        "ref": "T",
+        "gun": -1
+      },
+      "gorevler": [
+        {
+          "ad": "Akışı reji ekibine teslim et",
+          "sorumlu": [
+            "mustafa"
+          ],
+          "ref": "PREPROD",
+          "gun": 0
+        },
+        {
+          "ad": "Cast brief'ini ajansa ilet",
+          "sorumlu": [
+            "mustafa"
+          ],
+          "ref": "PREPROD",
+          "gun": 0,
+          "brief": "cast"
+        },
+        {
+          "ad": "Mekan brief'ini ilet",
+          "sorumlu": [
+            "mustafa"
+          ],
+          "ref": "PREPROD",
+          "gun": 0,
+          "brief": "mekan"
+        },
+        {
+          "ad": "Araç talebi ve donanım teyidi",
+          "sorumlu": [
+            "mustafa"
+          ],
+          "ref": "PREPROD",
+          "gun": 0,
+          "kosul": "Araç"
+        },
+        {
+          "ad": "Kostüm brief'ini ilet",
+          "sorumlu": [
+            "mustafa"
+          ],
+          "ref": "PREPROD",
+          "gun": 2,
+          "brief": "kostum"
+        },
+        {
+          "ad": "Sanat brief'ini ilet",
+          "sorumlu": [
+            "mustafa"
+          ],
+          "ref": "PREPROD",
+          "gun": 2,
+          "brief": "sanat"
+        },
+        {
+          "ad": "Açık soruları ajans ve reji ile netleştir",
+          "sorumlu": [
+            "mustafa"
+          ],
+          "ref": "PREPROD",
+          "gun": 2
+        },
+        {
+          "ad": "Ürün iddiaları için müşteri onayı",
+          "sorumlu": [
+            "mustafa"
+          ],
+          "ref": "PREPROD",
+          "gun": 4,
+          "kosul": "Ürün iddiaları ve yasal yazılar"
+        },
+        {
+          "ad": "Aday listesi takip",
+          "sorumlu": [
+            "mustafa"
+          ],
+          "ref": "T",
+          "gun": -10
+        },
+        {
+          "ad": "Lokasyon önerileri takip",
+          "sorumlu": [
+            "mustafa"
+          ],
+          "ref": "T",
+          "gun": -10
+        },
+        {
+          "ad": "Callback",
+          "sorumlu": [
+            "mustafa"
+          ],
+          "ref": "T",
+          "gun": -8
+        },
+        {
+          "ad": "Mekan gezisi planla",
+          "sorumlu": [
+            "mustafa"
+          ],
+          "ref": "T",
+          "gun": -8
+        },
+        {
+          "ad": "Ekip",
+          "sorumlu": [
+            "mustafa"
+          ],
+          "ref": "T",
+          "gun": -7
+        },
+        {
+          "ad": "Ekipman listesi",
+          "sorumlu": [
+            "gorkem"
+          ],
+          "ref": "T",
+          "gun": -7
+        },
+        {
+          "ad": "Ekran dosyaları ve uyarı sesleri",
+          "sorumlu": [
+            "mustafa"
+          ],
+          "ref": "T",
+          "gun": -7,
+          "kosul": "Ekran içerikleri ve VFX"
+        },
+        {
+          "ad": "Drone ekibi",
+          "sorumlu": [
+            "gorkem"
+          ],
+          "ref": "T",
+          "gun": -7,
+          "kosul": "Özel ekipman ve uçuş"
+        },
+        {
+          "ad": "İzin süreci takip",
+          "sorumlu": [
+            "mustafa"
+          ],
+          "ref": "T",
+          "gun": -5,
+          "kosul": "Kamu alanı ve izinler"
+        },
+        {
+          "ad": "Drone izni takip",
+          "sorumlu": [
+            "mustafa"
+          ],
+          "ref": "T",
+          "gun": -5,
+          "kosul": "Özel ekipman ve uçuş"
+        },
+        {
+          "ad": "Araç rig'i, güvenlik aracı ve precision sürücü",
+          "sorumlu": [
+            "gorkem"
+          ],
+          "ref": "T",
+          "gun": -5,
+          "kosul": "Hareketli araç"
+        },
+        {
+          "ad": "Dublör koordinatörü",
+          "sorumlu": [
+            "mustafa"
+          ],
+          "ref": "T",
+          "gun": -5,
+          "kosul": "Stunt ve dublör"
+        },
+        {
+          "ad": "Hava durumuna göre çekim günü takibi",
+          "sorumlu": [
+            "mustafa"
+          ],
+          "ref": "T",
+          "gun": -5,
+          "kosul": "Hava durumu"
+        },
+        {
+          "ad": "VFX planını post ile konuş",
+          "sorumlu": [
+            "mustafa",
+            "rukan"
+          ],
+          "ref": "T",
+          "gun": -5,
+          "kosul": "Ekran içerikleri ve VFX"
+        },
+        {
+          "ad": "Look önerileri",
+          "sorumlu": [
+            "mustafa"
+          ],
+          "ref": "PPM",
+          "gun": -2
+        },
+        {
+          "ad": "Props seçenekleri",
+          "sorumlu": [
+            "mustafa"
+          ],
+          "ref": "PPM",
+          "gun": -2
+        },
+        {
+          "ad": "Storyboard görselleri",
+          "sorumlu": [
+            "mustafa"
+          ],
+          "ref": "PPM",
+          "gun": -3
+        },
+        {
+          "ad": "PPM",
+          "sorumlu": [
+            "mustafa"
+          ],
+          "ref": "PPM",
+          "gun": 0
+        },
+        {
+          "ad": "Cast onayı",
+          "sorumlu": [
+            "mustafa"
+          ],
+          "ref": "PPM",
+          "gun": 0
+        },
+        {
+          "ad": "Fitting",
+          "sorumlu": [
+            "mustafa"
+          ],
+          "ref": "T",
+          "gun": -3
+        },
+        {
+          "ad": "Veli muvafakatnameleri",
+          "sorumlu": [
+            "mustafa"
+          ],
+          "ref": "T",
+          "gun": -3,
+          "kosul": "Çocuk oyuncu"
+        },
+        {
+          "ad": "Ulaşım Planı",
+          "sorumlu": [
+            "mustafa"
+          ],
+          "ref": "T",
+          "gun": -3
+        },
+        {
+          "ad": "Call sheet",
+          "sorumlu": [
+            "mustafa"
+          ],
+          "ref": "T",
+          "gun": -2
+        },
+        {
+          "ad": "Araç teslimi ve hazırlığı",
+          "sorumlu": [
+            "mustafa"
+          ],
+          "ref": "T",
+          "gun": -1,
+          "kosul": "Araç"
+        },
+        {
+          "ad": "Takvimin tedarikçilerle paylaşılması",
+          "sorumlu": [
+            "mustafa"
+          ],
+          "ref": "PREPROD",
+          "gun": 0
+        },
+        {
+          "ad": "Role Planning",
+          "sorumlu": [
+            "mustafa"
+          ],
+          "ref": "T",
+          "gun": -7
+        },
+        {
+          "ad": "Castın kostüm, saç, el fotoğrafları",
+          "sorumlu": [
+            "mustafa"
+          ],
+          "ref": "PPM",
+          "gun": -3
+        },
+        {
+          "ad": "PPM Sunumu (CasCosLoc)",
+          "sorumlu": [
+            "mustafa"
+          ],
+          "ref": "PPM",
+          "gun": -2
+        },
+        {
+          "ad": "Prop Tedariği",
+          "sorumlu": [
+            "gorkem"
+          ],
+          "ref": "T",
+          "gun": -2,
+          "alt_kaynak": "props"
+        },
+        {
+          "ad": "Prod Malzeme Tedariği",
+          "sorumlu": [
+            "gorkem"
+          ],
+          "ref": "T",
+          "gun": -2
+        },
+        {
+          "ad": "1. Faz Ödeme Listesinin Muhasebeye İletilmesi",
+          "sorumlu": [
+            "mustafa"
+          ],
+          "ref": "PPM",
+          "gun": 1
+        },
+        {
+          "ad": "Disk ayarlanacak",
+          "sorumlu": [
+            "rukan"
+          ],
+          "ref": "T",
+          "gun": -1
+        },
+        {
+          "ad": "Set fotoğrafı ve kamera arkası talebi",
+          "sorumlu": [
+            "mustafa"
+          ],
+          "ref": "PREPROD",
+          "gun": 2,
+          "yeni": "2026-12-08"
+        },
+        {
+          "ad": "Avans tahsilatı takibi",
+          "sorumlu": [
+            "mustafa"
+          ],
+          "ref": "PREPROD",
+          "gun": 5,
+          "yeni": "2026-12-08"
+        },
+        {
+          "ad": "Müzik: lisans ya da beste",
+          "sorumlu": [
+            "mustafa",
+            "rukan"
+          ],
+          "ref": "PPM",
+          "gun": 0,
+          "yeni": "2026-12-08"
+        },
+        {
+          "ad": "Oyuncu sözleşmeleri ve kullanım hakları",
+          "sorumlu": [
+            "mustafa"
+          ],
+          "ref": "PPM",
+          "gun": 1,
+          "yeni": "2026-12-08"
+        },
+        {
+          "ad": "Lokasyon sözleşmesi",
+          "sorumlu": [
+            "mustafa"
+          ],
+          "ref": "T",
+          "gun": -5,
+          "yeni": "2026-12-08"
+        },
+        {
+          "ad": "Pedagog / çocuk sorumlusu",
+          "sorumlu": [
+            "mustafa"
+          ],
+          "ref": "T",
+          "gun": -5,
+          "kosul": "Çocuk oyuncu",
+          "yeni": "2026-12-08"
+        },
+        {
+          "ad": "Teknik mekan gezisi",
+          "sorumlu": [
+            "mustafa",
+            "gorkem"
+          ],
+          "ref": "T",
+          "gun": -4,
+          "yeni": "2026-12-08"
+        },
+        {
+          "ad": "Prodüksiyon ve ekipman sigortası",
+          "sorumlu": [
+            "mustafa"
+          ],
+          "ref": "T",
+          "gun": -3,
+          "yeni": "2026-12-08"
+        },
+        {
+          "ad": "Catering ve set lojistiği",
+          "sorumlu": [
+            "gorkem"
+          ],
+          "ref": "T",
+          "gun": -3,
+          "yeni": "2026-12-08"
+        },
+        {
+          "ad": "Gece çekimi planı: ışık, mesai, izin saatleri",
+          "sorumlu": [
+            "gorkem"
+          ],
+          "ref": "T",
+          "gun": -5,
+          "kosul": "Gece çekimi",
+          "yeni": "2026-12-08"
+        },
+        {
+          "ad": "Hayvan eğitmeni ve veteriner",
+          "sorumlu": [
+            "mustafa"
+          ],
+          "ref": "T",
+          "gun": -7,
+          "kosul": "Hayvan",
+          "yeni": "2026-12-08"
+        },
+        {
+          "ad": "Görünür marka ve telif kontrolü",
+          "sorumlu": [
+            "mustafa"
+          ],
+          "ref": "PPM",
+          "gun": -2,
+          "kosul": "Üçüncü parti marka ve telif",
+          "yeni": "2026-12-08"
+        },
+        {
+          "ad": "Muvafakatnamelerin basılması",
+          "sorumlu": [
+            "gorkem"
+          ],
+          "ref": "T",
+          "gun": -2,
+          "kosul": "Çocuk oyuncu",
+          "yeni": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "ad": "Prodüksiyon",
+      "sorumlu": [
+        "mustafa"
+      ],
+      "bitis": {
+        "ref": "TSON",
+        "gun": 1
+      },
+      "gorevler": [
+        {
+          "ad": "Standart Malzeme ve Ekip Check",
+          "sorumlu": [
+            "gorkem"
+          ],
+          "ref": "T",
+          "gun": -1
+        },
+        {
+          "ad": "Production Planning Day",
+          "sorumlu": [
+            "mustafa"
+          ],
+          "ref": "T",
+          "gun": -1
+        },
+        {
+          "ad": "Set 1. gün",
+          "sorumlu": [
+            "mustafa"
+          ],
+          "ref": "T",
+          "gun": 0
+        },
+        {
+          "ad": "Set son gün",
+          "sorumlu": [
+            "mustafa"
+          ],
+          "ref": "TSON",
+          "gun": 0,
+          "cok_gun": true
+        },
+        {
+          "ad": "Set Sonrası Görüntülerin Alınması",
+          "sorumlu": [
+            "eren"
+          ],
+          "ref": "TSON",
+          "gun": 1
+        }
+      ]
+    },
+    {
+      "ad": "Post Prodüksiyon",
+      "sorumlu": [
+        "rukan",
+        "mustafa"
+      ],
+      "bitis": {
+        "ref": "TESLIM",
+        "gun": 7
+      },
+      "gorevler": [
+        {
+          "ad": "Görüntülerin Editöre İletilmesi",
+          "sorumlu": [
+            "eren"
+          ],
+          "ref": "TSON",
+          "gun": 1
+        },
+        {
+          "ad": "Offline Edit",
+          "sorumlu": [
+            "rukan"
+          ],
+          "ref": "OFFLINE",
+          "gun": 0
+        },
+        {
+          "ad": "Offline onay",
+          "sorumlu": [
+            "mustafa",
+            "rukan"
+          ],
+          "ref": "OFFLINE",
+          "gun": 0
+        },
+        {
+          "ad": "Revizyon Süreci",
+          "sorumlu": [
+            "rukan"
+          ],
+          "ref": "COLOR",
+          "gun": 0
+        },
+        {
+          "ad": "Color",
+          "sorumlu": [
+            "rukan"
+          ],
+          "ref": "COLOR",
+          "gun": 0
+        },
+        {
+          "ad": "Online",
+          "sorumlu": [
+            "rukan"
+          ],
+          "ref": "ONLINE",
+          "gun": 0
+        },
+        {
+          "ad": "Müşteri onayı",
+          "sorumlu": [
+            "mustafa"
+          ],
+          "ref": "ONLINE",
+          "gun": 0
+        },
+        {
+          "ad": "Teslim",
+          "sorumlu": [
+            "rukan",
+            "mustafa"
+          ],
+          "ref": "TESLIM",
+          "gun": 0,
+          "alt_kaynak": "teslimler"
+        },
+        {
+          "ad": "Final Distribution",
+          "sorumlu": [
+            "mustafa"
+          ],
+          "ref": "TESLIM",
+          "gun": 0
+        },
+        {
+          "ad": "Proje Faturasının Kalanının Kesilmesi",
+          "sorumlu": [
+            "mustafa"
+          ],
+          "ref": "TESLIM",
+          "gun": 3
+        },
+        {
+          "ad": "Ödeme Listesi Çıkarılması",
+          "sorumlu": [
+            "mustafa"
+          ],
+          "ref": "TESLIM",
+          "gun": 3
+        },
+        {
+          "ad": "Görüntülerin Arşive Aktarılması",
+          "sorumlu": [
+            "eren"
+          ],
+          "ref": "TESLIM",
+          "gun": 3
+        },
+        {
+          "ad": "Final Versiyonların Arşivlenmesi",
+          "sorumlu": [
+            "rukan"
+          ],
+          "ref": "TESLIM",
+          "gun": 3
+        },
+        {
+          "ad": "Video Library Organizasyonu",
+          "sorumlu": [
+            "rukan"
+          ],
+          "ref": "TESLIM",
+          "gun": 7
+        },
+        {
+          "ad": "Proje Kapamalarının Teslimi",
+          "sorumlu": [
+            "mustafa"
+          ],
+          "ref": "TESLIM",
+          "gun": 7
+        },
+        {
+          "ad": "Seslendirme (VO) kaydı",
+          "sorumlu": [
+            "rukan"
+          ],
+          "ref": "OFFLINE",
+          "gun": 1,
+          "yeni": "2026-12-08",
+          "kosul": "Dış ses ve seslendirme"
+        },
+        {
+          "ad": "Grafik, super ve yasal yazılar",
+          "sorumlu": [
+            "rukan"
+          ],
+          "ref": "COLOR",
+          "gun": 0,
+          "yeni": "2026-12-08"
+        },
+        {
+          "ad": "Ses tasarımı ve miks",
+          "sorumlu": [
+            "rukan"
+          ],
+          "ref": "ONLINE",
+          "gun": 0,
+          "yeni": "2026-12-08"
+        },
+        {
+          "ad": "Versiyonlar ve formatlar",
+          "sorumlu": [
+            "rukan"
+          ],
+          "ref": "ONLINE",
+          "gun": 0,
+          "yeni": "2026-12-08"
+        },
+        {
+          "ad": "QC ve yayın teknik isterleri",
+          "sorumlu": [
+            "rukan"
+          ],
+          "ref": "TESLIM",
+          "gun": -1,
+          "yeni": "2026-12-08"
+        },
+        {
+          "ad": "Paraşüt girişi",
+          "sorumlu": [
+            "mustafa"
+          ],
+          "ref": "TESLIM",
+          "gun": 3,
+          "yeni": "2026-12-08"
+        },
+        {
+          "ad": "Server aktarımı",
+          "sorumlu": [
+            "eren"
+          ],
+          "ref": "TESLIM",
+          "gun": 3,
+          "yeni": "2026-12-08"
+        },
+        {
+          "ad": "Proje post mortem",
+          "sorumlu": [
+            "mustafa"
+          ],
+          "ref": "TESLIM",
+          "gun": 7,
+          "yeni": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "_kaynak": "Görev adları fyz.fyi'nin Project Temp şablonundaki WorkFlow listesi ve gerçek projelerdeki (Esnaf Olan Anlar v2/v3, Bim) görevlerden alındı."
+}

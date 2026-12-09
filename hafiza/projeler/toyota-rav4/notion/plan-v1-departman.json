@@ -1,0 +1,309 @@
+{
+  "proje": {
+    "ad": "[TEST] Toyota RAV4 – Konforda Büyük Düşünenler",
+    "stage": "PRE",
+    "status": "Pre",
+    "owner": "07af9527-5ce3-4691-8f5e-b82d5370ad46",
+    "acc": "17ad872b-594c-8124-9fda-00022b00b806",
+    "baslangic": "2026-12-14",
+    "bitis": "2027-01-15",
+    "takvim": {
+      "preprod": "2026-12-14",
+      "ppm": "2026-12-24",
+      "cekim": "2026-12-28",
+      "cekim_son": "2026-12-29",
+      "offline": "2027-01-06",
+      "color": "2027-01-10",
+      "online": "2027-01-14",
+      "teslim": "2027-01-15"
+    }
+  },
+  "departmanlar": [
+    {
+      "ad": "Prodüksiyon",
+      "assigned": "07af9527-5ce3-4691-8f5e-b82d5370ad46",
+      "sorumlu": "Mustafa Cengiz",
+      "gorevler": [
+        {
+          "ad": "Breakdown, akış ve storyboard'un onaylanması",
+          "due": "2026-12-11",
+          "oncelik": "High",
+          "not": ""
+        },
+        {
+          "ad": "Akış v1'in reji ekibine teslimi",
+          "due": "2026-12-14",
+          "oncelik": "High",
+          "not": "Tek kaynak belge. Değişiklikler akışın yeni versiyonuyla yapılır."
+        },
+        {
+          "ad": "Açık soruların ajans ve reji ile netleştirilmesi",
+          "due": "2026-12-16",
+          "oncelik": "High",
+          "not": ""
+        },
+        {
+          "ad": "Ürün iddiaları ve yasal yazılar için müşteri onayı",
+          "due": "2026-12-18",
+          "oncelik": "High",
+          "not": ""
+        },
+        {
+          "ad": "Storyboard görsellerinin tamamlanması",
+          "due": "2026-12-21",
+          "oncelik": "Medium",
+          "not": ""
+        },
+        {
+          "ad": "PPM booklet'inin hazırlanması",
+          "due": "2026-12-22",
+          "oncelik": "High",
+          "not": ""
+        },
+        {
+          "ad": "PPM toplantısı",
+          "due": "2026-12-24",
+          "oncelik": "High",
+          "not": ""
+        },
+        {
+          "ad": "Call sheet'lerin finali ve ekibe dağıtımı",
+          "due": "2026-12-25",
+          "oncelik": "High",
+          "not": ""
+        }
+      ],
+      "due": "2026-12-25"
+    },
+    {
+      "ad": "Casting",
+      "assigned": "07af9527-5ce3-4691-8f5e-b82d5370ad46",
+      "sorumlu": "Mustafa Cengiz",
+      "gorevler": [
+        {
+          "ad": "Cast brief'inin casting ajansına gönderilmesi",
+          "due": "2026-12-14",
+          "oncelik": "High",
+          "not": "briefler/cast-brief.md"
+        },
+        {
+          "ad": "Aday listesinin gelmesi",
+          "due": "2026-12-18",
+          "oncelik": "High",
+          "not": "Sorumlu: casting ajansı"
+        },
+        {
+          "ad": "Callback",
+          "due": "2026-12-18",
+          "oncelik": "Medium",
+          "not": ""
+        },
+        {
+          "ad": "Cast'in müşteri ve reji onayı",
+          "due": "2026-12-24",
+          "oncelik": "High",
+          "not": ""
+        },
+        {
+          "ad": "Veli muvafakatnamelerinin toplanması",
+          "due": "2026-12-25",
+          "oncelik": "High",
+          "not": ""
+        }
+      ],
+      "due": "2026-12-25"
+    },
+    {
+      "ad": "Mekan",
+      "assigned": "17ad872b-594c-8124-9fda-00022b00b806",
+      "sorumlu": "Görkem Köse",
+      "gorevler": [
+        {
+          "ad": "Mekan brief'inin lokasyon ekibine gönderilmesi",
+          "due": "2026-12-14",
+          "oncelik": "High",
+          "not": "briefler/mekan-brief.md"
+        },
+        {
+          "ad": "Lokasyon önerilerinin gelmesi",
+          "due": "2026-12-18",
+          "oncelik": "High",
+          "not": "Sorumlu: lokasyon ekibi"
+        },
+        {
+          "ad": "Keşif",
+          "due": "2026-12-18",
+          "oncelik": "High",
+          "not": ""
+        },
+        {
+          "ad": "Lokasyon izinlerinin alınması",
+          "due": "2026-12-23",
+          "oncelik": "High",
+          "not": ""
+        },
+        {
+          "ad": "Drone uçuş izni",
+          "due": "2026-12-23",
+          "oncelik": "High",
+          "not": ""
+        }
+      ],
+      "due": "2026-12-23"
+    },
+    {
+      "ad": "Kostüm",
+      "assigned": "07af9527-5ce3-4691-8f5e-b82d5370ad46",
+      "sorumlu": "Mustafa Cengiz",
+      "gorevler": [
+        {
+          "ad": "Kostüm brief'inin gönderilmesi",
+          "due": "2026-12-16",
+          "oncelik": "Medium",
+          "not": "briefler/kostum-brief.md"
+        },
+        {
+          "ad": "Look önerilerinin gelmesi",
+          "due": "2026-12-22",
+          "oncelik": "Medium",
+          "not": "Sorumlu: kostüm ekibi"
+        },
+        {
+          "ad": "Fitting",
+          "due": "2026-12-25",
+          "oncelik": "High",
+          "not": ""
+        }
+      ],
+      "due": "2026-12-25"
+    },
+    {
+      "ad": "Sanat",
+      "assigned": "17ad872b-594c-8124-9fda-00022b00b806",
+      "sorumlu": "Görkem Köse",
+      "gorevler": [
+        {
+          "ad": "Sanat brief'inin gönderilmesi",
+          "due": "2026-12-16",
+          "oncelik": "Medium",
+          "not": "briefler/sanat-brief.md"
+        },
+        {
+          "ad": "Props seçeneklerinin gelmesi",
+          "due": "2026-12-22",
+          "oncelik": "Medium",
+          "not": "Sorumlu: sanat ekibi"
+        },
+        {
+          "ad": "Props ve set dekorunun sete hazır olması",
+          "due": "2026-12-25",
+          "oncelik": "High",
+          "not": ""
+        }
+      ],
+      "due": "2026-12-25"
+    },
+    {
+      "ad": "Araç ve ürün",
+      "assigned": "07af9527-5ce3-4691-8f5e-b82d5370ad46",
+      "sorumlu": "Mustafa Cengiz",
+      "gorevler": [
+        {
+          "ad": "Hero araç talebi ve donanım teyidi",
+          "due": "2026-12-14",
+          "oncelik": "High",
+          "not": ""
+        },
+        {
+          "ad": "Ekran arayüz dosyaları ve uyarı seslerinin müşteriden alınması",
+          "due": "2026-12-21",
+          "oncelik": "Medium",
+          "not": ""
+        },
+        {
+          "ad": "Sette müşteri teknik kişisinin teyidi",
+          "due": "2026-12-25",
+          "oncelik": "Medium",
+          "not": ""
+        },
+        {
+          "ad": "Aracın teslimi ve hazırlığı",
+          "due": "2026-12-25",
+          "oncelik": "High",
+          "not": ""
+        }
+      ],
+      "due": "2026-12-25"
+    },
+    {
+      "ad": "Kamera ve ekipman",
+      "assigned": "17ad872b-594c-8124-9fda-00022b00b806",
+      "sorumlu": "Görkem Köse",
+      "gorevler": [
+        {
+          "ad": "Ekipman listesinin DOP ile netleştirilmesi",
+          "due": "2026-12-21",
+          "oncelik": "Medium",
+          "not": ""
+        },
+        {
+          "ad": "Drone ekibinin teyidi",
+          "due": "2026-12-21",
+          "oncelik": "Medium",
+          "not": ""
+        },
+        {
+          "ad": "Araç rig'i, güvenlik aracı ve precision sürücü",
+          "due": "2026-12-23",
+          "oncelik": "High",
+          "not": ""
+        },
+        {
+          "ad": "Dublör koordinatörünün teyidi",
+          "due": "2026-12-23",
+          "oncelik": "High",
+          "not": ""
+        }
+      ],
+      "due": "2026-12-23"
+    },
+    {
+      "ad": "Post",
+      "assigned": "07af9527-5ce3-4691-8f5e-b82d5370ad46",
+      "sorumlu": "Mustafa Cengiz",
+      "gorevler": [
+        {
+          "ad": "Ekran değişimleri ve VFX planının post ekibiyle konuşulması",
+          "due": "2026-12-23",
+          "oncelik": "Medium",
+          "not": ""
+        },
+        {
+          "ad": "Offline kurgunun teslimi ve onayı",
+          "due": "2027-01-06",
+          "oncelik": "High",
+          "not": ""
+        },
+        {
+          "ad": "Color (renk düzeltme) teslimi",
+          "due": "2027-01-08",
+          "oncelik": "Medium",
+          "not": ""
+        },
+        {
+          "ad": "Online teslimi",
+          "due": "2027-01-14",
+          "oncelik": "High",
+          "not": ""
+        },
+        {
+          "ad": "Final teslim",
+          "due": "2027-01-15",
+          "oncelik": "High",
+          "not": ""
+        }
+      ],
+      "due": "2027-01-15"
+    }
+  ]
+}

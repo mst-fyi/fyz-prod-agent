@@ -1,0 +1,19 @@
+# Müşteri materyalleri gizlidir: repoya girmez
+ornekler/*
+!ornekler/README.md
+hafiza/projeler/*/senaryo*
+hafiza/projeler/*/*.docx
+hafiza/projeler/*/*.pdf
+evals/*/vakalar/*/senaryo*
+
+.DS_Store
+__pycache__/
+
+# Gizli anahtarlar
+.env
+.env.*
+!.env.ornek
+
+# Üretilen çıktılar
+hafiza/projeler/*/storyboard/storyboard.pdf
+hafiza/projeler/*/storyboard/gorseller/

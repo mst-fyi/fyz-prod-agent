@@ -1,0 +1,1070 @@
+{
+  "proje": {
+    "ad": "[TEST] Toyota RAV4",
+    "acc": "07af9527-5ce3-4691-8f5e-b82d5370ad46",
+    "status": "In progress",
+    "stage": "PRE",
+    "takvim": {
+      "preprod": "2026-12-14",
+      "ppm": "2026-12-24",
+      "t": "2026-12-28",
+      "tson": "2026-12-29",
+      "offline": "2027-01-06",
+      "color": "2027-01-10",
+      "online": "2027-01-14",
+      "teslim": "2027-01-15"
+    }
+  },
+  "asamalar": [
+    {
+      "ad": "[TEST] Toyota RAV4 - Conception",
+      "asama": "Conception",
+      "due": "2026-12-11",
+      "assigned": [
+        "24fde4eb-1160-48b5-b73b-c391f8ce8f75",
+        "07af9527-5ce3-4691-8f5e-b82d5370ad46"
+      ],
+      "sorumlu": "Kaan Ayce, Mustafa Cengiz",
+      "gorevler": [
+        {
+          "ad": "Senaryo",
+          "due": "2026-12-11",
+          "assigned": [
+            "24fde4eb-1160-48b5-b73b-c391f8ce8f75"
+          ],
+          "sorumlu": "Kaan",
+          "brief": null,
+          "neden": null,
+          "alt_gorevler": []
+        },
+        {
+          "ad": "Bütçe",
+          "due": "2026-12-11",
+          "assigned": [
+            "07af9527-5ce3-4691-8f5e-b82d5370ad46"
+          ],
+          "sorumlu": "Mustafa",
+          "brief": null,
+          "neden": null,
+          "alt_gorevler": []
+        },
+        {
+          "ad": "Breakdown, akış ve storyboard onayı",
+          "due": "2026-12-11",
+          "assigned": [
+            "07af9527-5ce3-4691-8f5e-b82d5370ad46"
+          ],
+          "sorumlu": "Mustafa",
+          "brief": null,
+          "neden": null,
+          "alt_gorevler": []
+        },
+        {
+          "ad": "Onay",
+          "due": "2026-12-11",
+          "assigned": [
+            "07af9527-5ce3-4691-8f5e-b82d5370ad46"
+          ],
+          "sorumlu": "Mustafa",
+          "brief": null,
+          "neden": null,
+          "alt_gorevler": []
+        },
+        {
+          "ad": "Avans Fatura",
+          "due": "2026-12-11",
+          "assigned": [
+            "07af9527-5ce3-4691-8f5e-b82d5370ad46"
+          ],
+          "sorumlu": "Mustafa",
+          "brief": null,
+          "neden": null,
+          "alt_gorevler": []
+        }
+      ]
+    },
+    {
+      "ad": "[TEST] Toyota RAV4 - Ön Prodüksiyon",
+      "asama": "Ön Prodüksiyon",
+      "due": "2026-12-25",
+      "assigned": [
+        "07af9527-5ce3-4691-8f5e-b82d5370ad46"
+      ],
+      "sorumlu": "Mustafa Cengiz",
+      "gorevler": [
+        {
+          "ad": "Akışı reji ekibine teslim et",
+          "due": "2026-12-14",
+          "assigned": [
+            "07af9527-5ce3-4691-8f5e-b82d5370ad46"
+          ],
+          "sorumlu": "Mustafa",
+          "brief": null,
+          "neden": null,
+          "alt_gorevler": []
+        },
+        {
+          "ad": "Cast brief'ini ajansa ilet",
+          "due": "2026-12-14",
+          "assigned": [
+            "07af9527-5ce3-4691-8f5e-b82d5370ad46"
+          ],
+          "sorumlu": "Mustafa",
+          "brief": "cast",
+          "neden": null,
+          "alt_gorevler": []
+        },
+        {
+          "ad": "Mekan brief'ini ilet",
+          "due": "2026-12-14",
+          "assigned": [
+            "07af9527-5ce3-4691-8f5e-b82d5370ad46"
+          ],
+          "sorumlu": "Mustafa",
+          "brief": "mekan",
+          "neden": null,
+          "alt_gorevler": []
+        },
+        {
+          "ad": "Araç talebi ve donanım teyidi",
+          "due": "2026-12-14",
+          "assigned": [
+            "07af9527-5ce3-4691-8f5e-b82d5370ad46"
+          ],
+          "sorumlu": "Mustafa",
+          "brief": null,
+          "neden": "Senaryoya bağlı görev (Araç): Yeni RAV4 üç filmde de kahraman ürün; T-Mate ve hibrit özellikleri çalışır halde olmalı Toyota'dan araç ve teknik kişi talebi, donanım teyidi, sete teslim ve temizlik",
+          "alt_gorevler": []
+        },
+        {
+          "ad": "Takvimin tedarikçilerle paylaşılması",
+          "due": "2026-12-14",
+          "assigned": [
+            "07af9527-5ce3-4691-8f5e-b82d5370ad46"
+          ],
+          "sorumlu": "Mustafa",
+          "brief": null,
+          "neden": null,
+          "alt_gorevler": []
+        },
+        {
+          "ad": "Kostüm brief'ini ilet",
+          "due": "2026-12-16",
+          "assigned": [
+            "07af9527-5ce3-4691-8f5e-b82d5370ad46"
+          ],
+          "sorumlu": "Mustafa",
+          "brief": "kostum",
+          "neden": null,
+          "alt_gorevler": []
+        },
+        {
+          "ad": "Sanat brief'ini ilet",
+          "due": "2026-12-16",
+          "assigned": [
+            "07af9527-5ce3-4691-8f5e-b82d5370ad46"
+          ],
+          "sorumlu": "Mustafa",
+          "brief": "sanat",
+          "neden": null,
+          "alt_gorevler": []
+        },
+        {
+          "ad": "Açık soruları ajans ve reji ile netleştir",
+          "due": "2026-12-16",
+          "assigned": [
+            "07af9527-5ce3-4691-8f5e-b82d5370ad46"
+          ],
+          "sorumlu": "Mustafa",
+          "brief": null,
+          "neden": null,
+          "alt_gorevler": []
+        },
+        {
+          "ad": "Set fotoğrafı ve kamera arkası talebi",
+          "due": "2026-12-16",
+          "assigned": [
+            "07af9527-5ce3-4691-8f5e-b82d5370ad46"
+          ],
+          "sorumlu": "Mustafa",
+          "brief": null,
+          "neden": null,
+          "alt_gorevler": []
+        },
+        {
+          "ad": "Ürün iddiaları için müşteri onayı",
+          "due": "2026-12-18",
+          "assigned": [
+            "07af9527-5ce3-4691-8f5e-b82d5370ad46"
+          ],
+          "sorumlu": "Mustafa",
+          "brief": null,
+          "neden": "Senaryoya bağlı görev (Ürün iddiaları ve yasal yazılar): \"Az yakıyor\", \"şarja gerek duymuyor\", \"194 beygir\", T-Mate özellikleri, çamur modu Müşteri ve hukuk onayı, yasal yazı metinleri çekim öncesi",
+          "alt_gorevler": []
+        },
+        {
+          "ad": "Aday listesi takip",
+          "due": "2026-12-18",
+          "assigned": [
+            "07af9527-5ce3-4691-8f5e-b82d5370ad46"
+          ],
+          "sorumlu": "Mustafa",
+          "brief": null,
+          "neden": null,
+          "alt_gorevler": []
+        },
+        {
+          "ad": "Lokasyon önerileri takip",
+          "due": "2026-12-18",
+          "assigned": [
+            "07af9527-5ce3-4691-8f5e-b82d5370ad46"
+          ],
+          "sorumlu": "Mustafa",
+          "brief": null,
+          "neden": null,
+          "alt_gorevler": []
+        },
+        {
+          "ad": "Callback",
+          "due": "2026-12-18",
+          "assigned": [
+            "07af9527-5ce3-4691-8f5e-b82d5370ad46"
+          ],
+          "sorumlu": "Mustafa",
+          "brief": null,
+          "neden": null,
+          "alt_gorevler": []
+        },
+        {
+          "ad": "Mekan gezisi planla",
+          "due": "2026-12-18",
+          "assigned": [
+            "07af9527-5ce3-4691-8f5e-b82d5370ad46"
+          ],
+          "sorumlu": "Mustafa",
+          "brief": null,
+          "neden": null,
+          "alt_gorevler": []
+        },
+        {
+          "ad": "Avans tahsilatı takibi",
+          "due": "2026-12-18",
+          "assigned": [
+            "07af9527-5ce3-4691-8f5e-b82d5370ad46"
+          ],
+          "sorumlu": "Mustafa",
+          "brief": null,
+          "neden": null,
+          "alt_gorevler": []
+        },
+        {
+          "ad": "Ekip",
+          "due": "2026-12-21",
+          "assigned": [
+            "07af9527-5ce3-4691-8f5e-b82d5370ad46"
+          ],
+          "sorumlu": "Mustafa",
+          "brief": null,
+          "neden": null,
+          "alt_gorevler": []
+        },
+        {
+          "ad": "Ekipman listesi",
+          "due": "2026-12-21",
+          "assigned": [
+            "17ad872b-594c-8124-9fda-00022b00b806"
+          ],
+          "sorumlu": "Görkem",
+          "brief": null,
+          "neden": null,
+          "alt_gorevler": []
+        },
+        {
+          "ad": "Ekran dosyaları ve uyarı sesleri",
+          "due": "2026-12-21",
+          "assigned": [
+            "07af9527-5ce3-4691-8f5e-b82d5370ad46"
+          ],
+          "sorumlu": "Mustafa",
+          "brief": null,
+          "neden": "Senaryoya bağlı görev (Ekran içerikleri ve VFX): Tablet, kokpit, hibrit ekranı, üç uyarı Post'ta ekran değişimi; Toyota'dan UI dosyaları ve teknik kişi",
+          "alt_gorevler": []
+        },
+        {
+          "ad": "Drone ekibi",
+          "due": "2026-12-21",
+          "assigned": [
+            "17ad872b-594c-8124-9fda-00022b00b806"
+          ],
+          "sorumlu": "Görkem",
+          "brief": null,
+          "neden": "Senaryoya bağlı görev (Özel ekipman ve uçuş): Drone (orman yolu, running shot) Drone uçuş izni ve lisanslı pilot",
+          "alt_gorevler": []
+        },
+        {
+          "ad": "Storyboard görselleri",
+          "due": "2026-12-21",
+          "assigned": [
+            "07af9527-5ce3-4691-8f5e-b82d5370ad46"
+          ],
+          "sorumlu": "Mustafa",
+          "brief": null,
+          "neden": null,
+          "alt_gorevler": []
+        },
+        {
+          "ad": "Role Planning",
+          "due": "2026-12-21",
+          "assigned": [
+            "07af9527-5ce3-4691-8f5e-b82d5370ad46"
+          ],
+          "sorumlu": "Mustafa",
+          "brief": null,
+          "neden": null,
+          "alt_gorevler": []
+        },
+        {
+          "ad": "Castın kostüm, saç, el fotoğrafları",
+          "due": "2026-12-21",
+          "assigned": [
+            "07af9527-5ce3-4691-8f5e-b82d5370ad46"
+          ],
+          "sorumlu": "Mustafa",
+          "brief": null,
+          "neden": null,
+          "alt_gorevler": []
+        },
+        {
+          "ad": "Look önerileri",
+          "due": "2026-12-22",
+          "assigned": [
+            "07af9527-5ce3-4691-8f5e-b82d5370ad46"
+          ],
+          "sorumlu": "Mustafa",
+          "brief": null,
+          "neden": null,
+          "alt_gorevler": []
+        },
+        {
+          "ad": "Props seçenekleri",
+          "due": "2026-12-22",
+          "assigned": [
+            "07af9527-5ce3-4691-8f5e-b82d5370ad46"
+          ],
+          "sorumlu": "Mustafa",
+          "brief": null,
+          "neden": null,
+          "alt_gorevler": []
+        },
+        {
+          "ad": "PPM Sunumu (CasCosLoc)",
+          "due": "2026-12-22",
+          "assigned": [
+            "07af9527-5ce3-4691-8f5e-b82d5370ad46"
+          ],
+          "sorumlu": "Mustafa",
+          "brief": null,
+          "neden": null,
+          "alt_gorevler": []
+        },
+        {
+          "ad": "Görünür marka ve telif kontrolü",
+          "due": "2026-12-22",
+          "assigned": [
+            "07af9527-5ce3-4691-8f5e-b82d5370ad46"
+          ],
+          "sorumlu": "Mustafa",
+          "brief": null,
+          "neden": "Senaryoya bağlı görev (Üçüncü parti marka ve telif): Meyve suyu, tablet, bisiklet, scooter görünüyor Markasız ya da kapatılmış props",
+          "alt_gorevler": []
+        },
+        {
+          "ad": "İzin süreci takip",
+          "due": "2026-12-23",
+          "assigned": [
+            "07af9527-5ce3-4691-8f5e-b82d5370ad46"
+          ],
+          "sorumlu": "Mustafa",
+          "brief": null,
+          "neden": "Senaryoya bağlı görev (Kamu alanı ve izinler): Şehir yolu ve orman alanı Belediye ve trafik izni, orman idaresi izni ve arazide araç kullanımı teyidi; erken başvuru",
+          "alt_gorevler": []
+        },
+        {
+          "ad": "Drone izni takip",
+          "due": "2026-12-23",
+          "assigned": [
+            "07af9527-5ce3-4691-8f5e-b82d5370ad46"
+          ],
+          "sorumlu": "Mustafa",
+          "brief": null,
+          "neden": "Senaryoya bağlı görev (Özel ekipman ve uçuş): Drone (orman yolu, running shot) Drone uçuş izni ve lisanslı pilot",
+          "alt_gorevler": []
+        },
+        {
+          "ad": "Araç rig'i, güvenlik aracı ve precision sürücü",
+          "due": "2026-12-23",
+          "assigned": [
+            "17ad872b-594c-8124-9fda-00022b00b806"
+          ],
+          "sorumlu": "Görkem",
+          "brief": null,
+          "neden": "Senaryoya bağlı görev (Hareketli araç): Film 1 şehir yolu ve Film 3 orman yolu hareket halinde Şehir yolu için low loader; orman için düşük hız, precision sürücü, güvenlik aracı",
+          "alt_gorevler": []
+        },
+        {
+          "ad": "Dublör koordinatörü",
+          "due": "2026-12-23",
+          "assigned": [
+            "07af9527-5ce3-4691-8f5e-b82d5370ad46"
+          ],
+          "sorumlu": "Mustafa",
+          "brief": null,
+          "neden": "Senaryoya bağlı görev (Stunt ve dublör): Scooter'lı genç aracın önüne atlıyor (1F) Scooter geçişi çocuksuz ayrı ünitede ya da birleştirme; dublör koordinatörü ve kapalı yol",
+          "alt_gorevler": []
+        },
+        {
+          "ad": "Hava durumuna göre çekim günü takibi",
+          "due": "2026-12-23",
+          "assigned": [
+            "07af9527-5ce3-4691-8f5e-b82d5370ad46"
+          ],
+          "sorumlu": "Mustafa",
+          "brief": null,
+          "neden": "Senaryoya bağlı görev (Hava durumu): Panoramik tavandan gökyüzü, manzara, orman Yedek gün ya da yedek lokasyon; gerekirse gökyüzü değişimi",
+          "alt_gorevler": []
+        },
+        {
+          "ad": "VFX planını post ile konuş",
+          "due": "2026-12-23",
+          "assigned": [
+            "07af9527-5ce3-4691-8f5e-b82d5370ad46",
+            "3f2d872b-594c-8173-8900-0002d811e53d"
+          ],
+          "sorumlu": "Mustafa, Rukan",
+          "brief": null,
+          "neden": "Senaryoya bağlı görev (Ekran içerikleri ve VFX): Tablet, kokpit, hibrit ekranı, üç uyarı Post'ta ekran değişimi; Toyota'dan UI dosyaları ve teknik kişi",
+          "alt_gorevler": []
+        },
+        {
+          "ad": "Lokasyon sözleşmesi",
+          "due": "2026-12-23",
+          "assigned": [
+            "07af9527-5ce3-4691-8f5e-b82d5370ad46"
+          ],
+          "sorumlu": "Mustafa",
+          "brief": null,
+          "neden": null,
+          "alt_gorevler": []
+        },
+        {
+          "ad": "Pedagog / çocuk sorumlusu",
+          "due": "2026-12-23",
+          "assigned": [
+            "07af9527-5ce3-4691-8f5e-b82d5370ad46"
+          ],
+          "sorumlu": "Mustafa",
+          "brief": null,
+          "neden": "Senaryoya bağlı görev (Çocuk oyuncu): Üç çocuk başrol ve bisikletli kız; çalışma saatleri günü kısaltır Veli muvafakatnameleri, refakatçi, çocuklu sahneler günün ilk yarısına, insert'ler çocuksuz",
+          "alt_gorevler": []
+        },
+        {
+          "ad": "PPM",
+          "due": "2026-12-24",
+          "assigned": [
+            "07af9527-5ce3-4691-8f5e-b82d5370ad46"
+          ],
+          "sorumlu": "Mustafa",
+          "brief": null,
+          "neden": null,
+          "alt_gorevler": []
+        },
+        {
+          "ad": "Cast onayı",
+          "due": "2026-12-24",
+          "assigned": [
+            "07af9527-5ce3-4691-8f5e-b82d5370ad46"
+          ],
+          "sorumlu": "Mustafa",
+          "brief": null,
+          "neden": null,
+          "alt_gorevler": []
+        },
+        {
+          "ad": "Müzik: lisans ya da beste",
+          "due": "2026-12-24",
+          "assigned": [
+            "07af9527-5ce3-4691-8f5e-b82d5370ad46",
+            "3f2d872b-594c-8173-8900-0002d811e53d"
+          ],
+          "sorumlu": "Mustafa, Rukan",
+          "brief": null,
+          "neden": null,
+          "alt_gorevler": []
+        },
+        {
+          "ad": "Teknik mekan gezisi",
+          "due": "2026-12-24",
+          "assigned": [
+            "07af9527-5ce3-4691-8f5e-b82d5370ad46",
+            "17ad872b-594c-8124-9fda-00022b00b806"
+          ],
+          "sorumlu": "Mustafa, Görkem",
+          "brief": null,
+          "neden": null,
+          "alt_gorevler": []
+        },
+        {
+          "ad": "Fitting",
+          "due": "2026-12-25",
+          "assigned": [
+            "07af9527-5ce3-4691-8f5e-b82d5370ad46"
+          ],
+          "sorumlu": "Mustafa",
+          "brief": null,
+          "neden": null,
+          "alt_gorevler": []
+        },
+        {
+          "ad": "Veli muvafakatnameleri",
+          "due": "2026-12-25",
+          "assigned": [
+            "07af9527-5ce3-4691-8f5e-b82d5370ad46"
+          ],
+          "sorumlu": "Mustafa",
+          "brief": null,
+          "neden": "Senaryoya bağlı görev (Çocuk oyuncu): Üç çocuk başrol ve bisikletli kız; çalışma saatleri günü kısaltır Veli muvafakatnameleri, refakatçi, çocuklu sahneler günün ilk yarısına, insert'ler çocuksuz",
+          "alt_gorevler": []
+        },
+        {
+          "ad": "Ulaşım Planı",
+          "due": "2026-12-25",
+          "assigned": [
+            "07af9527-5ce3-4691-8f5e-b82d5370ad46"
+          ],
+          "sorumlu": "Mustafa",
+          "brief": null,
+          "neden": null,
+          "alt_gorevler": []
+        },
+        {
+          "ad": "Call sheet",
+          "due": "2026-12-25",
+          "assigned": [
+            "07af9527-5ce3-4691-8f5e-b82d5370ad46"
+          ],
+          "sorumlu": "Mustafa",
+          "brief": null,
+          "neden": null,
+          "alt_gorevler": []
+        },
+        {
+          "ad": "Araç teslimi ve hazırlığı",
+          "due": "2026-12-25",
+          "assigned": [
+            "07af9527-5ce3-4691-8f5e-b82d5370ad46"
+          ],
+          "sorumlu": "Mustafa",
+          "brief": null,
+          "neden": "Senaryoya bağlı görev (Araç): Yeni RAV4 üç filmde de kahraman ürün; T-Mate ve hibrit özellikleri çalışır halde olmalı Toyota'dan araç ve teknik kişi talebi, donanım teyidi, sete teslim ve temizlik",
+          "alt_gorevler": []
+        },
+        {
+          "ad": "Prop Tedariği",
+          "due": "2026-12-25",
+          "assigned": [
+            "17ad872b-594c-8124-9fda-00022b00b806"
+          ],
+          "sorumlu": "Görkem",
+          "brief": null,
+          "neden": null,
+          "alt_gorevler": [
+            {
+              "ad": "Tablet ve kalem / Satın Alım",
+              "not": "Sahne 1A, 1G, 3B · Çocuk elinde orantılı, kılıflı; ekranda \"Aile Operasyon Planı\" (içerik post'ta değiştirilebilir) · Adet: 1 + 1 yedek"
+            },
+            {
+              "ad": "Oyuncak telsiz ve askısı / Satın Alım",
+              "not": "Sahne 1A, 1B · Renkli, gerçekçi görünümlü; boyuna asılabilir · Adet: 1 + 1"
+            },
+            {
+              "ad": "Bavullar / Satın Alım",
+              "not": "Sahne 1A · 2–3 büyük bavul, farklı renkler, kapıya çarpacak kadar büyük · Adet: 3"
+            },
+            {
+              "ad": "Annenin büyük çantası / Satın Alım",
+              "not": "Sahne 1A · Abartılı büyüklükte, komik etkili bir seyahat çantası · Adet: 1"
+            },
+            {
+              "ad": "İp / Satın Alım",
+              "not": "Sahne 1A · Zeki'nin babanın beline bağladığı; kamerada görünür kalınlıkta · Adet: 2"
+            },
+            {
+              "ad": "Renkli güneş gözlüğü / Satın Alım",
+              "not": "Sahne 1B, 2A–2G · Büyük, yuvarlak, renkli çerçeve; Duygu'nun imza aksesuarı · Adet: 1 + 1"
+            },
+            {
+              "ad": "Meyve suyu kutuları / Satın Alım",
+              "not": "Sahne 1B, 2A–2G · Markasız ya da etiketi kapatılmış, pipetli · Adet: 10+"
+            },
+            {
+              "ad": "Oyuncak pusula / Satın Alım",
+              "not": "Sahne 1B, 3A, 3G, 3H · Büyük, kamerada okunur, \"eski kaşif\" görünümlü · Adet: 1 + 1"
+            },
+            {
+              "ad": "Büyük dürbün / Satın Alım",
+              "not": "Sahne 3A, 3G · Çocuk boynunda abartılı büyüklükte · Adet: 1"
+            },
+            {
+              "ad": "Doğum günü balonları ve kapı süsü / Satın Alım",
+              "not": "Sahne 2A, 2G · Renkli balon kümesi, çelenk, \"İyi ki doğdun\" süsü · Adet: 1 set + yedek balon"
+            },
+            {
+              "ad": "Bisiklet / Satın Alım",
+              "not": "Sahne 2F, 2G · Çocuk boyu, markasız, parti temasına uygun renk; 3–4 seçenek · Adet: 1"
+            },
+            {
+              "ad": "Scooter / Satın Alım",
+              "not": "Sahne 1F · Elektrikli scooter, markasız ya da kapatılmış · Adet: 1"
+            }
+          ]
+        },
+        {
+          "ad": "Prod Malzeme Tedariği",
+          "due": "2026-12-25",
+          "assigned": [
+            "17ad872b-594c-8124-9fda-00022b00b806"
+          ],
+          "sorumlu": "Görkem",
+          "brief": null,
+          "neden": null,
+          "alt_gorevler": []
+        },
+        {
+          "ad": "1. Faz Ödeme Listesinin Muhasebeye İletilmesi",
+          "due": "2026-12-25",
+          "assigned": [
+            "07af9527-5ce3-4691-8f5e-b82d5370ad46"
+          ],
+          "sorumlu": "Mustafa",
+          "brief": null,
+          "neden": null,
+          "alt_gorevler": []
+        },
+        {
+          "ad": "Disk ayarlanacak",
+          "due": "2026-12-25",
+          "assigned": [
+            "3f2d872b-594c-8173-8900-0002d811e53d"
+          ],
+          "sorumlu": "Rukan",
+          "brief": null,
+          "neden": null,
+          "alt_gorevler": []
+        },
+        {
+          "ad": "Oyuncu sözleşmeleri ve kullanım hakları",
+          "due": "2026-12-25",
+          "assigned": [
+            "07af9527-5ce3-4691-8f5e-b82d5370ad46"
+          ],
+          "sorumlu": "Mustafa",
+          "brief": null,
+          "neden": null,
+          "alt_gorevler": []
+        },
+        {
+          "ad": "Prodüksiyon ve ekipman sigortası",
+          "due": "2026-12-25",
+          "assigned": [
+            "07af9527-5ce3-4691-8f5e-b82d5370ad46"
+          ],
+          "sorumlu": "Mustafa",
+          "brief": null,
+          "neden": null,
+          "alt_gorevler": []
+        },
+        {
+          "ad": "Catering ve set lojistiği",
+          "due": "2026-12-25",
+          "assigned": [
+            "17ad872b-594c-8124-9fda-00022b00b806"
+          ],
+          "sorumlu": "Görkem",
+          "brief": null,
+          "neden": null,
+          "alt_gorevler": []
+        },
+        {
+          "ad": "Muvafakatnamelerin basılması",
+          "due": "2026-12-25",
+          "assigned": [
+            "17ad872b-594c-8124-9fda-00022b00b806"
+          ],
+          "sorumlu": "Görkem",
+          "brief": null,
+          "neden": "Senaryoya bağlı görev (Çocuk oyuncu): Üç çocuk başrol ve bisikletli kız; çalışma saatleri günü kısaltır Veli muvafakatnameleri, refakatçi, çocuklu sahneler günün ilk yarısına, insert'ler çocuksuz",
+          "alt_gorevler": []
+        }
+      ]
+    },
+    {
+      "ad": "[TEST] Toyota RAV4 - Prodüksiyon",
+      "asama": "Prodüksiyon",
+      "due": "2026-12-30",
+      "assigned": [
+        "07af9527-5ce3-4691-8f5e-b82d5370ad46"
+      ],
+      "sorumlu": "Mustafa Cengiz",
+      "gorevler": [
+        {
+          "ad": "Standart Malzeme ve Ekip Check",
+          "due": "2026-12-25",
+          "assigned": [
+            "17ad872b-594c-8124-9fda-00022b00b806"
+          ],
+          "sorumlu": "Görkem",
+          "brief": null,
+          "neden": null,
+          "alt_gorevler": []
+        },
+        {
+          "ad": "Production Planning Day",
+          "due": "2026-12-25",
+          "assigned": [
+            "07af9527-5ce3-4691-8f5e-b82d5370ad46"
+          ],
+          "sorumlu": "Mustafa",
+          "brief": null,
+          "neden": null,
+          "alt_gorevler": []
+        },
+        {
+          "ad": "Set 1. gün",
+          "due": "2026-12-28",
+          "assigned": [
+            "07af9527-5ce3-4691-8f5e-b82d5370ad46"
+          ],
+          "sorumlu": "Mustafa",
+          "brief": null,
+          "neden": null,
+          "alt_gorevler": []
+        },
+        {
+          "ad": "Set son gün",
+          "due": "2026-12-29",
+          "assigned": [
+            "07af9527-5ce3-4691-8f5e-b82d5370ad46"
+          ],
+          "sorumlu": "Mustafa",
+          "brief": null,
+          "neden": null,
+          "alt_gorevler": []
+        },
+        {
+          "ad": "Set Sonrası Görüntülerin Alınması",
+          "due": "2026-12-30",
+          "assigned": [
+            "198d872b-594c-812d-9da2-00025fd5b5bd"
+          ],
+          "sorumlu": "Eren",
+          "brief": null,
+          "neden": null,
+          "alt_gorevler": []
+        }
+      ]
+    },
+    {
+      "ad": "[TEST] Toyota RAV4 - Post Prodüksiyon",
+      "asama": "Post Prodüksiyon",
+      "due": "2027-01-22",
+      "assigned": [
+        "3f2d872b-594c-8173-8900-0002d811e53d",
+        "07af9527-5ce3-4691-8f5e-b82d5370ad46"
+      ],
+      "sorumlu": "Rukan Akkan, Mustafa Cengiz",
+      "gorevler": [
+        {
+          "ad": "Görüntülerin Editöre İletilmesi",
+          "due": "2026-12-30",
+          "assigned": [
+            "198d872b-594c-812d-9da2-00025fd5b5bd"
+          ],
+          "sorumlu": "Eren",
+          "brief": null,
+          "neden": null,
+          "alt_gorevler": []
+        },
+        {
+          "ad": "Offline Edit",
+          "due": "2027-01-06",
+          "assigned": [
+            "3f2d872b-594c-8173-8900-0002d811e53d"
+          ],
+          "sorumlu": "Rukan",
+          "brief": null,
+          "neden": null,
+          "alt_gorevler": []
+        },
+        {
+          "ad": "Offline onay",
+          "due": "2027-01-06",
+          "assigned": [
+            "07af9527-5ce3-4691-8f5e-b82d5370ad46",
+            "3f2d872b-594c-8173-8900-0002d811e53d"
+          ],
+          "sorumlu": "Mustafa, Rukan",
+          "brief": null,
+          "neden": null,
+          "alt_gorevler": []
+        },
+        {
+          "ad": "Revizyon Süreci",
+          "due": "2027-01-08",
+          "assigned": [
+            "3f2d872b-594c-8173-8900-0002d811e53d"
+          ],
+          "sorumlu": "Rukan",
+          "brief": null,
+          "neden": null,
+          "alt_gorevler": []
+        },
+        {
+          "ad": "Color",
+          "due": "2027-01-08",
+          "assigned": [
+            "3f2d872b-594c-8173-8900-0002d811e53d"
+          ],
+          "sorumlu": "Rukan",
+          "brief": null,
+          "neden": null,
+          "alt_gorevler": []
+        },
+        {
+          "ad": "Grafik, super ve yasal yazılar",
+          "due": "2027-01-08",
+          "assigned": [
+            "3f2d872b-594c-8173-8900-0002d811e53d"
+          ],
+          "sorumlu": "Rukan",
+          "brief": null,
+          "neden": null,
+          "alt_gorevler": []
+        },
+        {
+          "ad": "Online",
+          "due": "2027-01-14",
+          "assigned": [
+            "3f2d872b-594c-8173-8900-0002d811e53d"
+          ],
+          "sorumlu": "Rukan",
+          "brief": null,
+          "neden": null,
+          "alt_gorevler": []
+        },
+        {
+          "ad": "Müşteri onayı",
+          "due": "2027-01-14",
+          "assigned": [
+            "07af9527-5ce3-4691-8f5e-b82d5370ad46"
+          ],
+          "sorumlu": "Mustafa",
+          "brief": null,
+          "neden": null,
+          "alt_gorevler": []
+        },
+        {
+          "ad": "Ses tasarımı ve miks",
+          "due": "2027-01-14",
+          "assigned": [
+            "3f2d872b-594c-8173-8900-0002d811e53d"
+          ],
+          "sorumlu": "Rukan",
+          "brief": null,
+          "neden": null,
+          "alt_gorevler": []
+        },
+        {
+          "ad": "Versiyonlar ve formatlar",
+          "due": "2027-01-14",
+          "assigned": [
+            "3f2d872b-594c-8173-8900-0002d811e53d"
+          ],
+          "sorumlu": "Rukan",
+          "brief": null,
+          "neden": null,
+          "alt_gorevler": []
+        },
+        {
+          "ad": "QC ve yayın teknik isterleri",
+          "due": "2027-01-14",
+          "assigned": [
+            "3f2d872b-594c-8173-8900-0002d811e53d"
+          ],
+          "sorumlu": "Rukan",
+          "brief": null,
+          "neden": null,
+          "alt_gorevler": []
+        },
+        {
+          "ad": "Teslim",
+          "due": "2027-01-15",
+          "assigned": [
+            "3f2d872b-594c-8173-8900-0002d811e53d",
+            "07af9527-5ce3-4691-8f5e-b82d5370ad46"
+          ],
+          "sorumlu": "Rukan, Mustafa",
+          "brief": null,
+          "neden": null,
+          "alt_gorevler": [
+            {
+              "ad": "Film 1 Defne – ana film · 45\" · 16:9",
+              "not": ""
+            },
+            {
+              "ad": "Film 2 Duygu – ana film · 45\" · 16:9",
+              "not": ""
+            },
+            {
+              "ad": "Film 3 Zeki – ana film · 45\" · 16:9",
+              "not": ""
+            },
+            {
+              "ad": "Film 1 Defne – ana film · 45\" · 9:16",
+              "not": ""
+            },
+            {
+              "ad": "Film 2 Duygu – ana film · 45\" · 9:16",
+              "not": ""
+            },
+            {
+              "ad": "Film 3 Zeki – ana film · 45\" · 9:16",
+              "not": ""
+            },
+            {
+              "ad": "Film 1 Defne – kısa (YT yönlendirme) · 15\" · 9:16",
+              "not": "Kanal: IG Reels"
+            },
+            {
+              "ad": "Film 2 Duygu – kısa (YT yönlendirme) · 15\" · 9:16",
+              "not": "Kanal: IG Reels"
+            },
+            {
+              "ad": "Film 3 Zeki – kısa (YT yönlendirme) · 15\" · 9:16",
+              "not": "Kanal: IG Reels"
+            }
+          ]
+        },
+        {
+          "ad": "Final Distribution",
+          "due": "2027-01-15",
+          "assigned": [
+            "07af9527-5ce3-4691-8f5e-b82d5370ad46"
+          ],
+          "sorumlu": "Mustafa",
+          "brief": null,
+          "neden": null,
+          "alt_gorevler": []
+        },
+        {
+          "ad": "Proje Faturasının Kalanının Kesilmesi",
+          "due": "2027-01-18",
+          "assigned": [
+            "07af9527-5ce3-4691-8f5e-b82d5370ad46"
+          ],
+          "sorumlu": "Mustafa",
+          "brief": null,
+          "neden": null,
+          "alt_gorevler": []
+        },
+        {
+          "ad": "Ödeme Listesi Çıkarılması",
+          "due": "2027-01-18",
+          "assigned": [
+            "07af9527-5ce3-4691-8f5e-b82d5370ad46"
+          ],
+          "sorumlu": "Mustafa",
+          "brief": null,
+          "neden": null,
+          "alt_gorevler": []
+        },
+        {
+          "ad": "Görüntülerin Arşive Aktarılması",
+          "due": "2027-01-18",
+          "assigned": [
+            "198d872b-594c-812d-9da2-00025fd5b5bd"
+          ],
+          "sorumlu": "Eren",
+          "brief": null,
+          "neden": null,
+          "alt_gorevler": []
+        },
+        {
+          "ad": "Final Versiyonların Arşivlenmesi",
+          "due": "2027-01-18",
+          "assigned": [
+            "3f2d872b-594c-8173-8900-0002d811e53d"
+          ],
+          "sorumlu": "Rukan",
+          "brief": null,
+          "neden": null,
+          "alt_gorevler": []
+        },
+        {
+          "ad": "Paraşüt girişi",
+          "due": "2027-01-18",
+          "assigned": [
+            "07af9527-5ce3-4691-8f5e-b82d5370ad46"
+          ],
+          "sorumlu": "Mustafa",
+          "brief": null,
+          "neden": null,
+          "alt_gorevler": []
+        },
+        {
+          "ad": "Server aktarımı",
+          "due": "2027-01-18",
+          "assigned": [
+            "198d872b-594c-812d-9da2-00025fd5b5bd"
+          ],
+          "sorumlu": "Eren",
+          "brief": null,
+          "neden": null,
+          "alt_gorevler": []
+        },
+        {
+          "ad": "Video Library Organizasyonu",
+          "due": "2027-01-22",
+          "assigned": [
+            "3f2d872b-594c-8173-8900-0002d811e53d"
+          ],
+          "sorumlu": "Rukan",
+          "brief": null,
+          "neden": null,
+          "alt_gorevler": []
+        },
+        {
+          "ad": "Proje Kapamalarının Teslimi",
+          "due": "2027-01-22",
+          "assigned": [
+            "07af9527-5ce3-4691-8f5e-b82d5370ad46"
+          ],
+          "sorumlu": "Mustafa",
+          "brief": null,
+          "neden": null,
+          "alt_gorevler": []
+        },
+        {
+          "ad": "Proje post mortem",
+          "due": "2027-01-22",
+          "assigned": [
+            "07af9527-5ce3-4691-8f5e-b82d5370ad46"
+          ],
+          "sorumlu": "Mustafa",
+          "brief": null,
+          "neden": null,
+          "alt_gorevler": []
+        }
+      ]
+    }
+  ]
+}
