@@ -27,8 +27,7 @@ a{color:#FF8A57;text-decoration:none}a:hover{color:#FFB08C}
 </head>
 <body>
 <style>
-header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding:16px max(4vw,16px);border-bottom:3px solid var(--acc);app-region:drag}
-header .btn,header a{app-region:no-drag}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding:16px max(4vw,16px);border-bottom:3px solid var(--acc)}
 .brand{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px}
 .brand b{font:700 22px 'Space Grotesk'}.brand span{font:500 22px 'Space Grotesk';color:var(--acc)}
 #status{font-size:13px;color:var(--mute)}
@@ -47,6 +46,7 @@ main{max-width:1376px;margin:0 auto;padding:22px max(4vw,16px) 40px;display:flex
     <a class="btn acc" href="https://claude.ai/code" target="_blank" rel="noopener">+ Yeni senaryo</a>
     <a class="btn" id="durum" href="https://app.notion.com/p/4305c46a49fe8190b2ccd41d2b29b22a" target="_blank" rel="noopener">Günlük Durum</a>
     <button class="btn" id="yenile" type="button">Yenile</button>
+    <button class="btn" id="menubar" type="button" hidden>Menü çubuğunda göster</button>
     <button class="btn" id="kur" type="button" hidden>Mac uygulaması olarak kur</button>
   </div>
 </header>
@@ -121,7 +121,7 @@ function kodMesaj(e,srv){
   if(c==='blocked_by_policy')return srv+' bu panelde kullanılamıyor.';
   if(c==='server_unavailable')return srv+' şu an yanıt vermiyor; birazdan Yenile.';
   if(c==='held_export')return e.message||'Bağlantılar bu görünümde çalışmıyor.';
-  return srv+' okunamadı ('+(c||'hata')+').';
+  return srv+' okunamadı: '+(c||'')+' '+String((e&&e.message)||e||'').slice(0,200)+" · Yenile'ye bas, izin penceresi çıkarsa izin ver.";
 }
 
 async function notion(tool,input){const r=await mcp.callTool('Notion',tool,input);return r.payload}
@@ -199,7 +199,7 @@ function cizProje(a,miles,klasor){
 }
 
 async function yukle(){
-  if(!mcp){$('status').textContent='Notion bağlantısı bu görünümde yok';return}
+  if(!mcp){$('status').textContent='Notion bağlantısı yüklenemedi';hata("Bu pencerede Notion bağlantısı açılamadı (mcp yok). Claude ayarlarında Notion bağlı mı ve bu panele izin verildi mi kontrol et, sonra Yenile.");return}
   $('status').textContent='Notion\'dan okunuyor…';hata('');
   let durum;
   try{durum=await notion('notion-fetch',{id:DURUM_SAYFA})}catch(e){hata(kodMesaj(e,'Notion'));$('status').textContent='Okunamadı';return}
@@ -238,7 +238,9 @@ async function menuBar(){
   if(!desk||!desk.tray)return;
   const g=son?son.sonuc.reduce((s,a)=>s+a.gec,0):0;
   desk.app.dock.setBadge(g?String(g):'').catch(()=>{});
-  try{if(await desk.permissions.state('menu-bar')==='denied')return;
+  try{const st=await desk.permissions.state('menu-bar');
+    if(st==='prompt'){const b=$('menubar');b.hidden=false;b.onclick=async()=>{b.hidden=true;await desk.permissions.request(['menu-bar']).catch(()=>{});menuBar()};return}
+    if(st!=='granted')return;
     await desk.tray.set({title:ozet(),toolTip:'fyz Prodüksiyon paneli',menu:[
       {label:'Paneli aç',click:()=>desk.window.show()},
       {label:'Yenile',click:()=>yukle()},
@@ -259,12 +261,15 @@ $('yenile').onclick=()=>yukle();
 
 (async()=>{
   claude.use('desktop').then(async d=>{desk=d;
-    if(d&&d.tray){d.app.dock.setIcon(ikon()).catch(()=>{});d.window.setOptions({titleBarStyle:'hiddenInset',dragHeight:56,backgroundColor:'#0B0B0B',width:1280,height:860}).catch(()=>{});menuBar()}
+    if(d&&d.tray){d.app.dock.setIcon(ikon()).catch(()=>{});d.window.setOptions({titleBarStyle:'default',backgroundColor:'#0B0B0B',width:1280,height:860}).catch(()=>{});menuBar()}
     else if(d&&d.install){const s=await d.install.state().catch(()=>'unavailable');
       if(s==='available'||(s==='installed'&&d.install.open)){const b=$('kur');b.hidden=false;b.textContent=s==='installed'?'Mac uygulamasını aç':'Mac uygulaması olarak kur';
-        b.onclick=()=>(s==='installed'?d.install.open():d.install.request()).catch(()=>{})}}
+        b.onclick=()=>(s==='installed'?d.install.open():d.install.request()).catch(()=>{})}
+      else{const k=$('kur');k.hidden=false;k.disabled=true;k.textContent='Kurulum: '+s}}
+    else{const k=$('kur');k.hidden=false;k.disabled=true;k.textContent='Kurulum bu görünümde yok'}
   }).catch(()=>{});
   mcp=await claude.use('mcp').catch(()=>null);
+  $('yenile').onclick=async()=>{if(!mcp)mcp=await claude.use('mcp').catch(()=>null);yukle()};
   await yukle();
   setInterval(()=>{if(document.visibilityState==='visible')yukle()},10*60*1000);
 })();
