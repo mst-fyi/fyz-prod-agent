@@ -126,12 +126,18 @@ function kodMesaj(e,srv){
 
 async function notion(tool,input){const r=await mcp.callTool('Notion',tool,input);return r.payload}
 
-async function gorevler(projeUrl){
-  const q=dir=>notion('notion-query-data-sources',{data:{mode:'rows',data_source_url:TASKS,limit:100,
-    filter:{type:'group',operator:'and',filters:[{type:'property',property:'Project',propertyType:'relation',operator:'relation_contains',value:{type:'exact',value:projeUrl}}]},
-    sort:[{property:'Due Date',direction:dir}],filter_properties:['Tasks','Status','Assigned','Due Date','Parent-task']}});
-  const a=await q('ascending');let rows=a.results||[];
-  if(a.has_more){const b=await q('descending');const seen=new Set(rows.map(r=>r.url));for(const r of b.results||[])if(!seen.has(r.url))rows.push(r)}
+const metin=x=>typeof x==='string'?x:(x&&x.text)||'';
+// SQL/rows kotası tüm çalışma alanında ortak ve dolabiliyor; kaydedilmiş görünüm (view) kota harcamıyor.
+async function gorevler(sayfaTxt){
+  const db=(sayfaTxt.match(/<database url="(https:\/\/[^"]+)"[^>]*>\s*Tasks/)||[])[1];
+  if(!db)throw {code:'view_yok',message:'Proje sayfasında Tasks görünümü bulunamadı.'};
+  const v=(metin(await notion('notion-fetch',{id:db})).match(/view:\/\/[0-9a-f-]{36}/)||[])[0];
+  if(!v)throw {code:'view_yok',message:'Tasks görünümü okunamadı.'};
+  let rows=[],cursor=null,n=0;
+  do{const d={mode:'view',view_url:v,page_size:100,filter_properties:['Tasks','Status','Assigned','Due Date','Parent-task']};
+    if(cursor)d.start_cursor=cursor;
+    const r=await notion('notion-query-data-sources',{data:d});
+    rows=rows.concat(r.results||[]);cursor=r.has_more?r.next_cursor:null}while(cursor&&++n<10);
   return rows.map(r=>({id:idOf(r.url),url:r.url,ad:r.Tasks||'',st:r.Status||'',kim:arr(r.Assigned).map(idOf).map(u=>{for(const k in EKIP)if(k.replace(/-/g,'')===u)return EKIP[k];return 'diğer'}),due:r['date:Due Date:start']||'',ust:arr(r['Parent-task']).map(idOf)[0]||''}));
 }
 
@@ -209,8 +215,8 @@ async function yukle(){
   const t=bugun(),sonuc=[];let html='';
   for(const p of projeler){
     try{
-      const [rows,sayfa]=await Promise.all([gorevler(p.url),notion('notion-fetch',{id:p.id})]);
-      const st=typeof sayfa==='string'?sayfa:(sayfa.text||'');
+      const st=metin(await notion('notion-fetch',{id:p.id}));
+      const rows=await gorevler(st);
       const a=analiz(p,rows,t);const tt=teslimTablo(st);if(tt.length)a.teslim=tt;sonuc.push(a);
       html+=cizProje(a,takvim(st),KLASOR[p.id]);
     }catch(e){html+=`<section class="card"><h2>${esc(p.ad)}</h2><div class="sub">${esc(kodMesaj(e,'Notion'))}</div></section>`}
