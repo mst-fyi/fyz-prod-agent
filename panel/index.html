@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>fyz Prodüksiyon</title>
+<meta name="claude:search" content="fyz.fyi prodüksiyon paneli: agent'ın açtığı reklam prodüksiyonlarını Notion'dan canlı okur. Aşamalar, takvim, kişi başı yaklaşan ve geciken işler, satın alma ve teslimler tek ekranda. Siyah zemin, turuncu vurgu; Mac'te menü çubuğu uygulaması olarak kurulabilir.">
+<script type="application/json" id="claude-artifacts-manifest">{"permissions": ["menu-bar"]}</script>
+<style>
+/* VOICE: kontrol odası, sakin ve net. IDEA: set programı/call sheet gibi okunan bir pano.
+   PICTURE: aşama kartları + kişi kolonları. COLOUR: siyah zemin, turuncu tek vurgu, yeşil yalnız "yapıldı".
+   TYPE: Space Grotesk başlık, Inter metin. LAYOUT: göstergeler, proje kartı, ekip tablosu, satın alma/teslim. */
+:root{color-scheme:dark;--bg:#0B0B0B;--card:#161616;--deep:#0F0F0F;--line:#2A2A2A;--ink:#F5F5F5;--soft:#C8C8C8;--mute:#9A9A9A;--acc:#FF6A2B;--ok:#7FD18B}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.num{font-family:'Space Grotesk',sans-serif}
+h2{margin:0 0 10px;font-size:16px}
+a{color:#FF8A57;text-decoration:none}a:hover{color:#FFB08C}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+.sub{color:var(--mute);font-size:12px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;border:1px solid #3A3A3A;background:#1F1F1F;color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer}
+.btn.acc{background:var(--acc);border-color:var(--acc);color:#0B0B0B;font-weight:600}
+.btn:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.bar{height:6px;background:#262626;border-radius:3px;overflow:hidden;display:flex}.bar>i{display:block;height:100%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding:16px max(4vw,16px);border-bottom:3px solid var(--acc);app-region:drag}
+header .btn,header a{app-region:no-drag}
+.brand{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px}
+.brand b{font:700 22px 'Space Grotesk'}.brand span{font:500 22px 'Space Grotesk';color:var(--acc)}
+#status{font-size:13px;color:var(--mute)}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+main{max-width:1376px;margin:0 auto;padding:22px max(4vw,16px) 40px;display:flex;flex-direction:column;gap:20px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+.stat .num{font-size:clamp(24px,3vw,32px);font-weight:700}
+.lbl{color:var(--mute);font-size:12px}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#msg{display:none;padding:12px 16px;border-radius:10px;background:#2A1810;border:1px solid var(--acc);font-size:13px}
+</style>
+<header>
+  <div class="brand"><b>fyz.fyi</b><span>Prodüksiyon</span><span id="status" role="status">Notion'dan okunuyor…</span></div>
+  <div class="acts">
+    <a class="btn acc" href="https://claude.ai/code" target="_blank" rel="noopener">+ Yeni senaryo</a>
+    <a class="btn" id="durum" href="https://app.notion.com/p/4305c46a49fe8190b2ccd41d2b29b22a" target="_blank" rel="noopener">Günlük Durum</a>
+    <button class="btn" id="yenile" type="button">Yenile</button>
+    <button class="btn" id="kur" type="button" hidden>Mac uygulaması olarak kur</button>
+  </div>
+</header>
+<main>
+  <div id="msg" role="alert"></div>
+  <section class="stats" aria-label="Özet">
+    <div class="stat"><div class="lbl">Aktif proje</div><div class="num" id="s-proj">–</div><div class="sub" id="s-proj-sub">&nbsp;</div></div>
+    <div class="stat"><div class="lbl">Geciken</div><div class="num" id="s-late">–</div><div class="sub">son tarihi geçmiş, Done değil</div></div>
+    <div class="stat"><div class="lbl">3 gün içinde</div><div class="num" id="s-soon" style="color:var(--acc)">–</div><div class="sub" id="s-soon-sub">&nbsp;</div></div>
+    <div class="stat"><div class="lbl">Yapıldı</div><div class="num" id="s-done">–</div><div class="sub">Done işaretli</div></div>
+  </section>
+  <div id="projects"></div>
+</main>
+
+<style>
+.proj{display:flex;flex-direction:column;gap:20px}
+.phead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:10px}
+.phead h1{margin:2px 0 0;font-size:clamp(22px,3vw,30px)}
+.pill{background:#2A1810;color:var(--acc);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:600}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.g5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.ph{background:var(--deep);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.ph.now{background:#2A1810;border-color:var(--acc)}
+.row{display:flex;justify-content:space-between;gap:8px}
+.miles{display:flex;flex-wrap:wrap;border-top:2px solid #3A3A3A}
+.miles div{flex:1 1 110px;padding:8px 8px 0;border-left:2px solid #3A3A3A;font-size:12px}
+.miles b{display:block}
+.person{background:var(--deep);border:1px solid #262626;border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:7px}
+.av{width:30px;height:30px;flex:none;border-radius:50%;background:#262626;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:12px}
+.tk{display:flex;gap:8px;font-size:12px}.tk span:first-child{flex:none;width:48px;font-weight:600;color:var(--mute)}
+.tk.hot span:first-child{color:var(--acc)}.tk.late span:first-child{color:#FF4D4D}
+.docs{display:flex;flex-wrap:wrap;gap:8px}
+.docs a{background:var(--deep);border:1px solid #262626;border-radius:10px;padding:9px 12px;color:var(--ink);font-size:13px;font-weight:600}
+@media(max-width:1000px){.g5{grid-template-columns:repeat(2,minmax(0,1fr))}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.g5,.g4{grid-template-columns:minmax(0,1fr)}}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{color:var(--mute);font-weight:500;font-size:12px;text-align:right;padding:0 0 6px}th:first-child,td:first-child{text-align:left}
+td{text-align:right;padding:8px 0 2px;font-variant-numeric:tabular-nums}
+tr.b td{padding:0 0 8px;border-bottom:1px solid #222}
+.chk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px;font-size:13px;color:var(--soft)}
+.chk div{display:flex;gap:7px;align-items:center}.chk i{width:11px;height:11px;flex:none;border:1.5px solid #5A5A5A;border-radius:3px}
+.chk .y{color:var(--mute);text-decoration:line-through}.chk .y i{background:var(--ok);border-color:var(--ok)}
+</style>
+
+<script>
+{
+const DURUM_SAYFA='4305c46a49fe8190b2ccd41d2b29b22a';
+const TASKS='collection://1745c46a-49fe-8184-94b8-000b75d775e9';
+const REPO='https://github.com/mst-fyi/fyz-prod-agent/tree/main/hafiza/projeler/';
+const KLASOR={'4305c46a49fe814ba525c1e47f401d88':'toyota-rav4'}; // notion-kurulum yeni projede ekler
+const EKIP={'07af9527-5ce3-4691-8f5e-b82d5370ad46':'Mustafa','24fde4eb-1160-48b5-b73b-c391f8ce8f75':'Kaan','17ad872b-594c-8124-9fda-00022b00b806':'Görkem','3f2d872b-594c-8173-8900-0002d811e53d':'Rukan','198d872b-594c-812d-9da2-00025fd5b5bd':'Eren'};
+const ASAMA=[['Conception','Conception'],['Ön Prodüksiyon','Pre Production'],['Prodüksiyon','Production'],['Post Prodüksiyon','Post Production']];
+const AY=['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'];
+const GUN=['Paz','Pzt','Sal','Çar','Per','Cum','Cmt'];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const bugun=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const gun=(a,b)=>Math.round((Date.UTC(...b.split('-').map((x,i)=>i==1?x-1:+x))-Date.UTC(...a.split('-').map((x,i)=>i==1?x-1:+x)))/864e5);
+const kisa=d=>{if(!d)return '–';const [y,m,g]=d.split('-');return (+g)+' '+AY[m-1]};
+const idOf=u=>(String(u).match(/[0-9a-f]{32}/)||[''])[0];
+const arr=v=>{try{return JSON.parse(v||'[]')}catch(e){return []}};
+let mcp=null,desk=null,son=null;
+
+function hata(t){const m=$('msg');m.style.display=t?'block':'none';m.textContent=t||''}
+function kodMesaj(e,srv){
+  const c=e&&e.code;
+  if(c==='needs_reauth')return srv+" bağlantısının süresi dolmuş: claude.ai Ayarlar → Connectors'tan yeniden bağla.";
+  if(c==='server_not_connected'||c==='selection_required')return srv+" bağlı değil: claude.ai Ayarlar → Connectors'tan ekle.";
+  if(c==='not_in_manifest'||c==='approval_required')return srv+' için bu panele izin verilmedi. Yenile\'ye basınca tekrar sorulur.';
+  if(c==='blocked_by_policy')return srv+' bu panelde kullanılamıyor.';
+  if(c==='server_unavailable')return srv+' şu an yanıt vermiyor; birazdan Yenile.';
+  if(c==='held_export')return e.message||'Bağlantılar bu görünümde çalışmıyor.';
+  return srv+' okunamadı ('+(c||'hata')+').';
+}
+
+async function notion(tool,input){const r=await mcp.callTool('Notion',tool,input);return r.payload}
+
+async function gorevler(projeUrl){
+  const q=dir=>notion('notion-query-data-sources',{data:{mode:'rows',data_source_url:TASKS,limit:100,
+    filter:{type:'group',operator:'and',filters:[{type:'property',property:'Project',propertyType:'relation',operator:'relation_contains',value:{type:'exact',value:projeUrl}}]},
+    sort:[{property:'Due Date',direction:dir}],filter_properties:['Tasks','Status','Assigned','Due Date','Parent-task']}});
+  const a=await q('ascending');let rows=a.results||[];
+  if(a.has_more){const b=await q('descending');const seen=new Set(rows.map(r=>r.url));for(const r of b.results||[])if(!seen.has(r.url))rows.push(r)}
+  return rows.map(r=>({id:idOf(r.url),url:r.url,ad:r.Tasks||'',st:r.Status||'',kim:arr(r.Assigned).map(idOf).map(u=>{for(const k in EKIP)if(k.replace(/-/g,'')===u)return EKIP[k];return 'diğer'}),due:r['date:Due Date:start']||'',ust:arr(r['Parent-task']).map(idOf)[0]||''}));
+}
+
+function analiz(p,rows,t){
+  const by=Object.fromEntries(rows.map(r=>[r.id,r]));
+  const faz={};for(const r of rows){const m=ASAMA.find(([tr])=>!r.ust&&r.ad.endsWith(' - '+tr));if(m)faz[r.id]=m}
+  const fazOf=r=>{let x=r,n=0;while(x&&x.ust&&n++<5){if(faz[x.ust])return x.ust;x=by[x.ust]}return ''};
+  const isler=rows.filter(r=>!faz[r.id]).map(r=>{const f=fazOf(r);return {...r,faz:f,kalem:!!(r.ust&&!faz[r.ust]),done:r.st==='Done',gec:r.due&&r.due<t&&r.st!=='Done'}});
+  const fazlar=Object.entries(faz).map(([id,[tr,en]])=>{const k=isler.filter(i=>i.faz===id);return {en,due:by[id].due,kim:by[id].kim,total:k.length,done:k.filter(i=>i.done).length,gec:k.filter(i=>i.gec).length}})
+    .sort((a,b)=>ASAMA.findIndex(x=>x[1]===a.en)-ASAMA.findIndex(x=>x[1]===b.en));
+  const simdi=fazlar.find(f=>f.done<f.total)||fazlar[fazlar.length-1];
+  const kisiler=Object.values(EKIP).map(ad=>{const k=isler.filter(i=>i.kim.includes(ad));const acik=k.filter(i=>!i.done);
+    return {ad,total:k.length,done:k.length-acik.length,acik:acik.length,gec:k.filter(i=>i.gec).length,
+      sira:acik.filter(i=>!i.kalem).sort((a,b)=>(a.due||'9').localeCompare(b.due||'9')).slice(0,4),gorev:acik.filter(i=>!i.kalem).length}});
+  const satin=isler.filter(i=>/ \/ Satın Alım$/.test(i.ad));
+  const teslimId=(isler.find(i=>i.ad==='Teslim')||{}).id;
+  const teslim=isler.filter(i=>i.ust&&i.ust===teslimId);
+  const acik=isler.filter(i=>!i.done);
+  return {p,isler,fazlar,simdi,kisiler,satin,teslim,
+    gec:acik.filter(i=>i.gec).length,yakin:acik.filter(i=>i.due&&i.due>=t&&gun(t,i.due)<=3),done:isler.length-acik.length};
+}
+
+function takvim(txt){
+  const l=(txt.split('\n').find(s=>/Pre-prod/i.test(s))||'').replace(/^[-*\s]+/,'');
+  return l?l.split(' · ').map(s=>{const m=s.match(/^(.+?)\s+(\d.*)$/);return m?{ad:m[1],tarih:m[2]}:{ad:s,tarih:''}}):[];
+}
+
+function teslimTablo(txt){
+  const b=(txt.split('## Teslim listesi')[1]||'').split('\n## ')[0];
+  return b.split('\n').filter(l=>/^\|\s*\d+\s*\|/.test(l)).map(l=>{const c=l.split('|').map(x=>x.trim());return {ad:c[2]+' · '+c[3],done:/teslim edildi/i.test(c[4]||'')}});
+}
+function cizProje(a,miles,klasor){
+  const t=bugun(),kim=k=>k.map(esc).join(', ');
+  const ph=a.fazlar.map(f=>`<div class="ph${f===a.simdi?' now':''}"><div class="row"><b>${esc(f.en)}</b><span class="sub" style="color:${f===a.simdi?'var(--acc)':'var(--mute)'};font-weight:600">${f===a.simdi?'şu an':f.done===f.total&&f.total?'bitti':'sırada'}</span></div>
+    <div class="sub">→ ${esc(kisa(f.due))} · ${kim(f.kim)}</div>
+    <div class="bar" style="margin-top:10px"><i style="width:${f.total?Math.round(f.done/f.total*100):0}%;background:var(--ok)"></i><i style="width:${f.total?Math.round(f.gec/f.total*100):0}%;background:var(--acc)"></i></div>
+    <div class="row sub" style="margin-top:4px"><span style="color:var(--soft)">${f.done} / ${f.total} yapıldı</span><span>${f.total-f.done} açık${f.gec?' · '+f.gec+' geciken':''}</span></div></div>`).join('');
+  const ml=miles.map(m=>`<div><b>${esc(m.tarih)}</b><span style="color:var(--soft)">${esc(m.ad)}</span></div>`).join('');
+  const ps=a.kisiler.map(k=>`<div class="person"><div style="display:flex;gap:10px;align-items:center"><div class="av">${esc(k.ad[0])}</div><div><b>${esc(k.ad)}</b><div class="sub">${k.gorev} açık görev</div></div></div>
+    ${k.sira.map(i=>`<div class="tk${i.gec?' late':i.due&&gun(t,i.due)<=3?' hot':''}"><span>${esc(kisa(i.due))}</span><span style="color:#D6D6D6">${esc(i.ad)}</span></div>`).join('')||'<div class="sub">Açık iş yok</div>'}
+    ${k.gorev>k.sira.length?`<div class="sub">+${k.gorev-k.sira.length} iş daha</div>`:''}</div>`).join('');
+  const proje=a.p.url.startsWith('https://')?a.p.url:'#';
+  return `<section class="card proj" aria-label="${esc(a.p.ad)}">
+  <div class="phead"><div><div class="sub" style="text-transform:uppercase;letter-spacing:.06em">Teslim ${esc(kisa(a.p.teslim))}</div><h1>${esc(a.p.ad)}</h1></div><span class="pill">${esc(a.simdi?a.simdi.en:'')} · ${a.isler.length} iş</span></div>
+  <div><h2>Aşamalar</h2><div class="g4">${ph}</div></div>
+  ${ml?`<div><h2>Takvim</h2><div class="miles"><div style="border-left-color:var(--acc)"><b style="color:var(--acc)">${esc(kisa(t))}</b><span style="color:var(--soft)">Bugün</span></div>${ml}</div></div>`:''}
+  <div><h2>Yaklaşanlar · kişiye göre</h2><div class="g5">${ps}</div><div class="sub" style="margin-top:8px">Turuncu: 3 gün içinde · kırmızı: gecikti</div></div>
+  <div><h2>Belgeler</h2><div class="docs"><a href="${esc(proje)}" target="_blank" rel="noopener">Notion projesi</a>${klasor?['breakdown.md','akis-v1.md','storyboard','briefler'].map(f=>`<a href="${esc(REPO+klasor+'/'+f)}" target="_blank" rel="noopener">${esc({'breakdown.md':'Breakdown','akis-v1.md':'Çekim akışı','storyboard':'Storyboard','briefler':"Brief'ler"}[f])}</a>`).join(''):''}<a href="https://app.notion.com/p/${DURUM_SAYFA}" target="_blank" rel="noopener">Günlük Durum</a></div></div>
+  </section>
+  <div class="two">
+  <section class="card" aria-label="Ekip"><h2>Ekip · yapılan ve yapılmayan</h2><div class="sub" style="margin-bottom:10px">Notion'daki Status'a göre · kalemler dahil</div>
+   <table><thead><tr><th>Kişi</th><th>Toplam</th><th>Yapıldı</th><th>Açık</th><th>Geciken</th></tr></thead><tbody>
+   ${a.kisiler.map(k=>`<tr><td><b>${esc(k.ad)}</b></td><td>${k.total}</td><td style="color:var(--ok)">${k.done}</td><td>${k.acik}</td><td style="color:${k.gec?'#FF4D4D':'var(--mute)'}">${k.gec}</td></tr>
+   <tr class="b"><td colspan="5"><div class="bar"><i style="width:${k.total?Math.round(k.done/k.total*100):0}%;background:var(--ok)"></i><i style="width:${k.total?Math.round(k.gec/k.total*100):0}%;background:var(--acc)"></i></div></td></tr>`).join('')}
+   </tbody></table><div class="sub" style="margin-top:10px">Son tarihi geçip Done işaretlenmeyen iş "geciken" sayılır.</div></section>
+  <div style="display:flex;flex-direction:column;gap:20px">
+  <section class="card" aria-label="Satın alma"><h2>Satın alma</h2><div class="sub" style="margin-bottom:8px">Notion: "/ Satın Alım" kalemleri</div>
+   <div class="bar"><i style="width:${a.satin.length?Math.round(a.satin.filter(i=>i.done).length/a.satin.length*100):0}%;background:var(--acc)"></i></div>
+   <div class="sub" style="margin:4px 0 10px;color:var(--soft)">${a.satin.filter(i=>i.done).length} / ${a.satin.length} alındı</div>
+   <div class="chk">${a.satin.map(i=>`<div class="${i.done?'y':''}"><i></i><span>${esc(i.ad.replace(/ \/ Satın Alım$/,''))}</span></div>`).join('')||'<span class="sub">Henüz kalem yok</span>'}</div></section>
+  <section class="card" aria-label="Teslimler"><h2>Teslimler · ${esc(kisa(a.p.teslim))}</h2>
+   <div class="chk" style="grid-template-columns:minmax(0,1fr)">${a.teslim.map(i=>`<div class="${i.done?'y':''}"><i></i><span>${esc(i.ad)}</span></div>`).join('')||'<span class="sub">Teslim listesi yok</span>'}</div>
+   <div class="sub" style="margin-top:8px">${a.teslim.filter(i=>i.done).length} / ${a.teslim.length} teslim edildi</div></section>
+  </div></div>`;
+}
+
+async function yukle(){
+  if(!mcp){$('status').textContent='Notion bağlantısı bu görünümde yok';return}
+  $('status').textContent='Notion\'dan okunuyor…';hata('');
+  let durum;
+  try{durum=await notion('notion-fetch',{id:DURUM_SAYFA})}catch(e){hata(kodMesaj(e,'Notion'));$('status').textContent='Okunamadı';return}
+  const txt=typeof durum==='string'?durum:(durum.text||JSON.stringify(durum));
+  const bolum=(txt.split('## Takip edilen projeler')[1]||'').split('## ')[0];
+  const projeler=[...bolum.matchAll(/<mention url="(https:\/\/[^"]+)">([^<]+)<\/mention>[^\n]*?teslim (\d{4}-\d{2}-\d{2})?/g)].map(m=>({url:m[1],id:idOf(m[1]),ad:m[2].replace(/^\\?\[TEST\\?\]\s*/,''),test:/TEST/.test(m[2]),teslim:m[3]||''}));
+  const t=bugun(),sonuc=[];let html='';
+  for(const p of projeler){
+    try{
+      const [rows,sayfa]=await Promise.all([gorevler(p.url),notion('notion-fetch',{id:p.id})]);
+      const st=typeof sayfa==='string'?sayfa:(sayfa.text||'');
+      const a=analiz(p,rows,t);const tt=teslimTablo(st);if(tt.length)a.teslim=tt;sonuc.push(a);
+      html+=cizProje(a,takvim(st),KLASOR[p.id]);
+    }catch(e){html+=`<section class="card"><h2>${esc(p.ad)}</h2><div class="sub">${esc(kodMesaj(e,'Notion'))}</div></section>`}
+  }
+  $('projects').innerHTML=html||'<section class="card"><h2>Takip edilen proje yok</h2><div class="sub">Yeni bir senaryodan proje açıldığında burada görünür.</div></section>';
+  const top=k=>sonuc.reduce((s,a)=>s+k(a),0);
+  const yakin=sonuc.flatMap(a=>a.yakin);
+  $('s-proj').textContent=projeler.length;$('s-proj-sub').textContent=projeler.map(p=>p.ad+(p.test?' (test)':'')).join(', ')||'–';
+  $('s-late').textContent=top(a=>a.gec);$('s-late').style.color=top(a=>a.gec)?'#FF4D4D':'';
+  $('s-soon').textContent=yakin.length;
+  const ilk=yakin.map(i=>i.due).sort()[0];$('s-soon-sub').textContent=ilk?'ilk: '+kisa(ilk)+' '+GUN[new Date(ilk+'T12:00').getDay()]:'yok';
+  $('s-done').textContent=top(a=>a.done)+' / '+top(a=>a.isler.length);
+  const saat=new Date();$('status').textContent='Güncellendi '+String(saat.getHours()).padStart(2,'0')+':'+String(saat.getMinutes()).padStart(2,'0');
+  son={sonuc,yakin};menuBar();
+}
+
+function ozet(){
+  if(!son||!son.sonuc.length)return 'Proje yok';
+  const a=son.sonuc[0],ad=a.p.ad.split(' ').pop();
+  const ilk=son.yakin.map(i=>i.due).sort()[0];
+  return (ad+' · '+a.gec+' geciken'+(son.yakin.length?' · '+GUN[new Date(ilk+'T12:00').getDay()]+' '+son.yakin.length+' iş':'')).slice(0,30);
+}
+
+async function menuBar(){
+  if(!desk||!desk.tray)return;
+  const g=son?son.sonuc.reduce((s,a)=>s+a.gec,0):0;
+  desk.app.dock.setBadge(g?String(g):'').catch(()=>{});
+  try{if(await desk.permissions.state('menu-bar')==='denied')return;
+    await desk.tray.set({title:ozet(),toolTip:'fyz Prodüksiyon paneli',menu:[
+      {label:'Paneli aç',click:()=>desk.window.show()},
+      {label:'Yenile',click:()=>yukle()},
+      {type:'separator'},
+      {label:'Günlük Durum (Notion)',href:'https://app.notion.com/p/'+DURUM_SAYFA},
+      {label:'Claude Code',href:'https://claude.ai/code'}]});
+  }catch(e){}
+}
+
+function ikon(){const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');
+  x.fillStyle='#0B0B0B';x.beginPath();x.roundRect(8,8,240,240,56);x.fill();
+  x.fillStyle='#FF6A2B';x.fillRect(48,176,160,14);
+  x.fillStyle='#F5F5F5';x.font='700 96px "Space Grotesk",sans-serif';x.textAlign='center';x.fillText('fyz',128,150);
+  return c.toDataURL('image/png')}
+
+$('yenile').onclick=()=>yukle();
+
+
+(async()=>{
+  claude.use('desktop').then(async d=>{desk=d;
+    if(d&&d.tray){d.app.dock.setIcon(ikon()).catch(()=>{});d.window.setOptions({titleBarStyle:'hiddenInset',dragHeight:56,backgroundColor:'#0B0B0B',width:1280,height:860}).catch(()=>{});menuBar()}
+    else if(d&&d.install){const s=await d.install.state().catch(()=>'unavailable');
+      if(s==='available'||(s==='installed'&&d.install.open)){const b=$('kur');b.hidden=false;b.textContent=s==='installed'?'Mac uygulamasını aç':'Mac uygulaması olarak kur';
+        b.onclick=()=>(s==='installed'?d.install.open():d.install.request()).catch(()=>{})}}
+  }).catch(()=>{});
+  mcp=await claude.use('mcp').catch(()=>null);
+  await yukle();
+  setInterval(()=>{if(document.visibilityState==='visible')yukle()},10*60*1000);
+})();
+}
+</script>
+</body>
+</html>
