@@ -1,0 +1,82 @@
+{
+  "Casting": [
+    "FKT: gerçek esnaf, oyuncu değil; ön görüşme / test çekimi",
+    "FKT ve dükkân için görüntü-ses muvafakatnamesi",
+    "POV elleri: operatör mü, rig'li el dublörü mü? (karar)",
+    "Precision sürücü: 7C araç yolda planı için (gerekirse)",
+    "Figüran: teslimat kapılarında müşteri görünecekse 2–3 kişi",
+    "18 yaş altı oyuncu yok"
+  ],
+  "Araç": [
+    "1 hero Proace Cargo: renk + versiyon teyidi (6,6 m³ / 1.360 kg)",
+    "Çalışır olmalı: 180° arka kapı, sağ-sol sürgülü kapı, Smart Cargo",
+    "Çalışır olmalı: koltuk altı saklama, katlanabilir masa, multimedya",
+    "Göstergeler: şerit takip, ön çarpışma uyarı, 180° geri görüş",
+    "Kirli lastik hazırlığı + tekrarlar için yeniden kirletme (4 lastik)",
+    "Yedek araç paspası (2–3), kum yüklenebilir",
+    "Sette Toyota teknisyeni / teslim yetkilisi; plaka kararı"
+  ],
+  "Sanat": [
+    "Dükkân: FKT'nin kendi dekoru, minimum müdahale",
+    "Askılı ütülü gömlekler (naylon kılıflı, çok sayıda), askı rayı",
+    "Rulo halılar (biri katlanmaz uzunlukta), katlı yorganlar, sabitleme kayışı",
+    "Teslimat paketleri: paketli halı, kıyafet poşetleri",
+    "Kova, sabunlu su, lastik fırçası, halı fırçası, kum, beyaz bezler",
+    "Termos, iki çay bardağı, simit, peçete, sıcak çay (yedek termos)",
+    "Markasızlaştırma: termos, ambalaj, etiket, kova, telefon ekranı",
+    "Yük alanı devamlılığı: 3A > 3C > 5A > 5B > 7A sırası"
+  ],
+  "Kostüm": [
+    "FKT: kendi iş kıyafeti mi? Tek görünüm, iki gün devamlılık + yedek",
+    "Eller: kol devamlılığı, saat/yüzük yok",
+    "Çay lekesi için aynı açık renk pantolondan 3–4 adet",
+    "Lastik sahnesi için ıslanma yedeği"
+  ],
+  "Makyaj ve saç": [
+    "FKT: doğal, parlama kontrolü (uzun dış mekân günü)",
+    "El dublörü: el bakımı, dövme/kıl devamlılığı, kum ve lastik sonrası temizlik"
+  ],
+  "Lokasyon": [
+    "Freedom Kuru Temizleme (Tekirdağ): iç + önü (yükleme, kaldırım)",
+    "Tekirdağ içi sürüş güzergâhı (şerit çizgili yol bölümü)",
+    "Dar sokak: sürgülü kapıyla kaldırıma yanaşma",
+    "5 katlı eski apartman önü",
+    "Son teslimat adresi (uzun halı girişi)",
+    "Uçmakdere: denize bakan, geri geri park edilebilir düz alan (dükkâna uzaklık?)",
+    "İzinler: Tekirdağ belediyesi, Uçmakdere için Şarköy, özel mülk sahipleri"
+  ],
+  "Kamera ve grip": [
+    "POV rig (göğüs / kafa), elleri serbest bırakmalı",
+    "Yolcu koltuğuna sabit kamera; kabin için kompakt kamera/lens",
+    "Insert ünitesi: tripod, slider, makro (kum, gösterge)",
+    "5C için yüksek açı: pole / crane / yüksek nokta",
+    "Hızlandırılmış lastik için sabit kamera",
+    "7C için takip aracı ya da yol kenarı kamera; drone yok"
+  ],
+  "Işık": [
+    "Dış gün ışığı: reflektör / difüzör",
+    "Dükkân içi: mevcut ışık + destek, renk dengesi",
+    "Kabin içi küçük destek ışıkları, cam yansıma kontrolü",
+    "7B ve 8A için gün batımı penceresi"
+  ],
+  "Ses": [
+    "FKT'ye yaka mikrofonu; araç ve dükkân gürültüsü",
+    "Kamera arkası sorular (7B): kayıt dışı mı, VO mu?",
+    "6C: müzik kesilir, fırça ve kum sesi tasarımı",
+    "Müzik lisansı / beste kararı"
+  ],
+  "Post ve VFX": [
+    "1B başlık grafiği + 11 ürün süperi",
+    "Gösterge / multimedya ekran değişimi gerekebilir",
+    "Hızlandırılmış lastik, yorgan geçiş kesmeleri",
+    "Garanti ON yasal yazısı (metin müşteriden)",
+    "Format versiyonları ve süre: teslim listesi Mustafa'dan",
+    "Final logo / packshot kararı"
+  ],
+  "Güvenlik ve set": [
+    "Gerçek trafikte sürüş: ehliyet, rig sabitleme, minimum ekip",
+    "Islak zemin (lastik) ve sıcak çay: kontrollü, ılık çay",
+    "Uzun halı taşıma: eldiven",
+    "Ekip konaklaması / ulaşımı Tekirdağ'a göre; Uçmakdere dönüş saatleri"
+  ]
+}

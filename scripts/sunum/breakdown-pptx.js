@@ -25,7 +25,7 @@ const THEME = {
 const pres = new pptxgen();
 pres.layout = "LAYOUT_16x9"; // 10 x 5.625
 pres.theme = { headFontFace: THEME.headFontFace, bodyFontFace: THEME.bodyFontFace };
-pres.title = "Proace Cargo · FKT · Breakdown v0.1";
+pres.title = "Proace Cargo · FKT · Breakdown v0.2";
 pres.author = "fyz.fyi prodüksiyon";
 pres.company = "fyz.fyi";
 const C = pres.SchemeColor;
@@ -60,7 +60,7 @@ pres.defineSlideMaster({
   margin: [0.5, 0.5, 0.6, 0.5],
   objects: [
     { text: { text: "fyz(·)fyi", options: { x: 0.5, y: 5.13, w: 1.4, h: 0.28, fontSize: 9, color: SOFT, margin: 0 } } },
-    { text: { text: PROJ + " · breakdown v0.1", options: { x: 1.9, y: 5.13, w: 6.8, h: 0.28, fontSize: 8, color: SOFT, margin: 0 } } },
+    { text: { text: PROJ + " · breakdown v0.2 · set Tekirdağ", options: { x: 1.9, y: 5.13, w: 6.8, h: 0.28, fontSize: 8, color: SOFT, margin: 0 } } },
     { placeholder: { options: { name: "etiket", type: "body", x: 0.5, y: 0.3, w: 6, h: 0.28, fontSize: 10, color: ACC, margin: 0 }, text: "" } },
     { placeholder: { options: { name: "title", type: "title", x: 0.5, y: 0.55, w: 9, h: 0.6, fontSize: 24, bold: true, color: INK, margin: 0, valign: "top", align: "left" }, text: "" } },
   ],
@@ -118,104 +118,88 @@ function kareAraligi(id) {
   return parts.join(", ");
 }
 
-// ================= KAPAK =================
-pres.addSection({ title: "Kapak" });
-{
-  const s = pres.addSlide({ masterName: "KAPAK", sectionTitle: "Kapak" });
-  s.addText("fyz(·)fyi", { x: 0.6, y: 0.5, w: 4, h: 0.5, fontSize: 22, color: INK, margin: 0, isTextBox: true, objectName: "logo" });
-  s.addText("fyz(breakdown)fyi", { x: 0.6, y: 1.55, w: 8.8, h: 0.8, fontSize: 40, bold: true, color: INK, margin: 0, isTextBox: true, objectName: "kapak-baslik" });
-  s.addText("Toyota Proace Cargo", { x: 0.6, y: 2.45, w: 8.8, h: 0.45, fontSize: 20, color: ACC, margin: 0, isTextBox: true, objectName: "kapak-musteri" });
-  s.addText("Esnaflar Test Ediyor // Freedom Kuru Temizleme", { x: 0.6, y: 2.9, w: 8.8, h: 0.4, fontSize: 16, color: SOFT, margin: 0, isTextBox: true, objectName: "kapak-is" });
-  s.addText([
-    { text: "senaryo breakdown v0.1 · 17.12.2026", options: { breakLine: true } },
-    { text: "sette takip: her sahnede [ ] kutularını [x] yap" },
-  ], { x: 0.6, y: 4.3, w: 8.8, h: 0.6, fontSize: 11, color: SOFT, margin: 0, isTextBox: true, objectName: "kapak-alt" });
-  s.addText("( · )", { x: 7.2, y: 0.35, w: 2.3, h: 0.7, fontSize: 32, color: ELEC, align: "right", margin: 0, isTextBox: true, objectName: "ikon" });
-}
+const SM = JSON.parse(fs.readFileSync(__dirname + "/sahne-metin.json", "utf8"));
 
-// ================= ÖZET =================
-pres.addSection({ title: "Özet" });
-{
-  const s = icerik("Özet", "> özet", "Tek film, gerçek esnaf, POV");
-  s.addText("Kamera esnafın yeni yardımcısı: ellerimiz kadrajda, hiç konuşmayız. Replikler örnek; FKT kendi sözleriyle söyler.", {
-    x: 0.5, y: 1.2, w: 9, h: 0.5, fontSize: 13, color: SOFT, margin: 0, isTextBox: true, objectName: "ozet-metin" });
-  const stats = [
-    ["19", "sahne satırı", "14 hikâye + 5 insert"],
-    ["2 + 0,5", "çekim günü", "İstanbul, Uçmakdere, insert"],
-    ["11", "ürün süperi", "hepsi Toyota teyidi ister"],
-    ["16", "açık soru", "çekim öncesi kapanmalı"],
-  ];
-  stats.forEach(([n, l, a], i) => {
-    const x = 0.5 + i * 2.3;
-    kart(s, x, 1.9, 2.1, 1.45);
-    s.addText(n, { x: x + 0.15, y: 2.0, w: 1.8, h: 0.6, fontSize: 30, bold: true, color: ACC, margin: 0, isTextBox: true, objectName: nm("stat") });
-    s.addText(l, { x: x + 0.15, y: 2.6, w: 1.8, h: 0.3, fontSize: 12, color: INK, margin: 0, isTextBox: true, objectName: nm("stat-etiket") });
-    s.addText(a, { x: x + 0.15, y: 2.9, w: 1.85, h: 0.35, fontSize: 9, color: SOFT, margin: 0, isTextBox: true, objectName: nm("stat-alt") });
+// metin akışı: aksiyon soluk, replik parlak (konuşan adı vurgulu), ekran yazısı vurgu renginde
+function akisRuns(items) {
+  const runs = [];
+  items.forEach(([tur, t], i) => {
+    const son = i === items.length - 1;
+    const ps = { paraSpaceAfter: 5 };
+    if (tur === "replik") {
+      const m = t.match(/^(FKT|SORU):\s*(.*)$/);
+      runs.push({ text: m[1] + ": ", options: { bold: true, color: ACC } });
+      runs.push({ text: m[2], options: { color: INK, breakLine: !son, ...ps } });
+    } else if (tur === "super") {
+      runs.push({ text: t, options: { color: C.accent3, bold: true, breakLine: !son, ...ps } });
+    } else {
+      runs.push({ text: t, options: { color: SOFT, italic: true, breakLine: !son, ...ps } });
+    }
   });
-  kutuBaslik(s, "en kritik 3 risk", 0.5, 3.6, 4);
-  const riskler = [
-    "Esnaf oyuncu değil ve gerçek trafikte sürerek konuşuyor",
-    "11 ürün iddiası: değerler araç versiyonuna bağlı, yazılı teyit",
-    "Uçmakdere uzak (2–2,5 saat): ayrı gün, aralıkta hava riski",
-  ];
-  s.addText(riskler.map((t, i) => ({ text: `0${i + 1}  ${t}`, options: { breakLine: i < 2, paraSpaceAfter: 4 } })), {
-    x: 0.5, y: 3.9, w: 9, h: 1.0, fontSize: 12, color: INK, margin: 0, valign: "top", isTextBox: true, objectName: "ozet-riskler" });
+  return runs;
 }
-
-// ================= GÜN PLANI =================
-{
-  const s = icerik("Özet", "> gün tahmini", "2 gün + yarım gün insert");
-  D.days.forEach((d, i) => {
-    const x = 0.5 + i * 3.05, y = 1.3, w = 2.85, h = 3.6;
-    kart(s, x, y, w, h, i === 2 ? PAL : CARD);
-    s.addText(gunAdi(d[0]), { x: x + 0.2, y: y + 0.15, w: w - 0.4, h: 0.4, fontSize: 18, bold: true, color: ACC, margin: 0, isTextBox: true, objectName: nm("gun") });
-    s.addText(d[1], { x: x + 0.2, y: y + 0.55, w: w - 0.4, h: 0.5, fontSize: 10, color: SOFT, margin: 0, isTextBox: true, objectName: nm("gun-lok") });
-    const ids = d[2].split(",").map((t) => t.trim());
-    s.addText(ids.map((id, j) => ({ text: `${id}  ${KISA[id]}`, options: { breakLine: j < ids.length - 1, paraSpaceAfter: 2 } })), {
-      x: x + 0.2, y: y + 1.1, w: w - 0.35, h: 2.35, fontSize: 10.5, color: INK, margin: 0, valign: "top", isTextBox: true, objectName: nm("gun-sahne") });
+// kaba satır tahmini (Kode Mono, 10 pt ≈ 0,083 in/karakter)
+function satir(items, cpl) {
+  return items.reduce((n, [, t]) => n + Math.ceil(t.length / cpl) + 0.35, 0);
+}
+function sayfala(items, ilkKapasite, ilkCpl, devamKapasite, devamCpl) {
+  const sayfalar = [[]];
+  let kap = ilkKapasite, cpl = ilkCpl, dolu = 0;
+  items.forEach((it) => {
+    const n = Math.ceil(it[1].length / cpl) + 0.35;
+    if (dolu + n > kap && sayfalar[sayfalar.length - 1].length) {
+      sayfalar.push([]); kap = devamKapasite; cpl = devamCpl; dolu = 0;
+    }
+    sayfalar[sayfalar.length - 1].push(it);
+    dolu += n;
   });
+  return sayfalar;
 }
 
-// ================= SAHNELER =================
 pres.addSection({ title: "Sahneler" });
-{
-  const s = icerik("Sahneler", "> sahneler", "Sahne listesi ve storyboard kareleri");
-  const rows = [[
-    { text: "", options: { bold: true } }, { text: "#", options: { bold: true } }, { text: "sahne", options: { bold: true } },
-    { text: "zaman", options: { bold: true } }, { text: "gün", options: { bold: true } }, { text: "kareler", options: { bold: true } },
-  ]];
-  D.scenes.forEach((r) => rows.push(["[ ]", r[0], KISA[r[0]], r[2].replace("İç · ", "İç ").replace("Dış · ", "Dış "), gunAdi(GUN[r[0]] || "–"), kareAraligi(r[0])]));
-  s.addTable(rows, {
-    x: 0.5, y: 1.25, w: 9, colW: [0.45, 0.5, 2.9, 2.35, 0.8, 2.0], fontSize: 8.5, color: INK,
-    fill: { color: BG }, border: { type: "solid", pt: 0.5, color: HEX.zaffre }, rowH: 0.18, margin: [1, 4, 1, 4],
-    objectName: "sahne-tablosu",
-  });
-}
-
 D.scenes.forEach((r) => {
   const [id, tanim, zaman, cast, props, teknik, post] = r;
-  const s = icerik("Sahneler", `> sahne · ${gunAdi(GUN[id] || "–")} · storyboard ${kareAraligi(id)}`, KISA[id]);
-  // sol: numara ve tanım
-  s.addText(id, { x: 0.5, y: 1.2, w: 1.6, h: 0.85, fontSize: 46, bold: true, color: ACC, margin: 0, isTextBox: true, objectName: nm("sahne-no") });
-  s.addText(zaman, { x: 2.1, y: 1.35, w: 2.4, h: 0.55, fontSize: 11, color: INK, margin: 0, valign: "middle", isTextBox: true, objectName: nm("zaman") });
-  s.addText(tanim, { x: 0.5, y: 2.15, w: 4.0, h: 1.75, fontSize: 12, color: INK, margin: 0, valign: "top", isTextBox: true, fit: "shrink", objectName: nm("tanim") });
-  kutuBaslik(s, "cast", 0.5, 4.05, 4);
-  s.addText(cast, { x: 0.5, y: 4.32, w: 4.0, h: 0.6, fontSize: 11, color: SOFT, margin: 0, valign: "top", isTextBox: true, objectName: nm("cast") });
-  // sağ: kartlar
-  kart(s, 4.8, 1.2, 4.7, 1.85);
-  kutuBaslik(s, "props / sanat", 5.0, 1.3, 4.3);
-  if (/^[–-]/.test(props)) {
-    s.addText("Gerekmiyor", { x: 5.0, y: 1.6, w: 4.35, h: 0.3, fontSize: 10.5, color: SOFT, margin: 0, isTextBox: true, objectName: nm("props-yok") });
-  } else {
-    const items = props.split(/,\s*(?![^()]*\))/).map((t) => t.trim()).filter(Boolean);
-    checklist(s, items, 5.0, 1.6, 4.35, 1.38, 10.5);
-  }
-  kart(s, 4.8, 3.15, 2.3, 1.75);
-  kutuBaslik(s, "teknik / kamera", 4.95, 3.25, 2.1);
-  s.addText(teknik, { x: 4.95, y: 3.52, w: 2.05, h: 1.3, fontSize: 9.5, color: INK, margin: 0, valign: "top", isTextBox: true, fit: "shrink", objectName: nm("teknik") });
-  kart(s, 7.2, 3.15, 2.3, 1.75);
-  kutuBaslik(s, "post", 7.35, 3.25, 2.1);
-  s.addText(post, { x: 7.35, y: 3.52, w: 2.05, h: 1.3, fontSize: 9.5, color: INK, margin: 0, valign: "top", isTextBox: true, fit: "shrink", objectName: nm("post") });
+  const metin = SM[id] || [];
+  const sayfalar = sayfala(metin, 22, 56, 22, 110);
+  const etiket = `> ${gunAdi(GUN[id] || "–")} · ${zaman} · storyboard ${kareAraligi(id)}`;
+  sayfalar.forEach((parca, pi) => {
+    const devam = pi > 0;
+    const s = icerik("Sahneler", etiket, `${id} · ${KISA[id]}` + (devam ? ` (devam ${pi + 1}/${sayfalar.length})` : ""));
+    if (!devam) {
+      // sol: senaryo ve replikler
+      kutuBaslik(s, "senaryo ve replikler" + (sayfalar.length > 1 ? ` · 1/${sayfalar.length}` : ""), 0.5, 1.22, 4.6);
+      s.addText(akisRuns(parca), { x: 0.5, y: 1.52, w: 4.6, h: 3.45, fontSize: 10, margin: 0, valign: "top", isTextBox: true, fit: "shrink", objectName: nm("akis") });
+      // sağ: ihtiyaçlar
+      const X = 5.3, W = 4.2;
+      kart(s, X, 1.22, W, 1.72);
+      kutuBaslik(s, "props / sanat", X + 0.15, 1.3, W - 0.3);
+      if (/^[–-]/.test(props)) {
+        s.addText("Gerekmiyor", { x: X + 0.15, y: 1.6, w: W - 0.3, h: 0.3, fontSize: 10, color: SOFT, margin: 0, isTextBox: true, objectName: nm("props-yok") });
+      } else {
+        const items = props.split(/,\s*(?![^()]*\))/).map((t) => t.trim()).filter(Boolean);
+        if (items.length > 6) {
+          const yari = Math.ceil(items.length / 2), cw = (W - 0.4) / 2;
+          checklist(s, items.slice(0, yari), X + 0.15, 1.58, cw, 1.3, 9.5);
+          checklist(s, items.slice(yari), X + 0.25 + cw, 1.58, cw, 1.3, 9.5);
+        } else {
+          checklist(s, items, X + 0.15, 1.58, W - 0.3, 1.3, 10);
+        }
+      }
+      kart(s, X, 3.02, W, 0.5, BG);
+      s.addText([{ text: "cast  ", options: { bold: true, color: ACC } }, { text: cast, options: { color: INK } }], {
+        x: X, y: 3.02, w: W, h: 0.42, fontSize: 10, margin: 0, valign: "top", isTextBox: true, objectName: nm("cast") });
+      kart(s, X, 3.5, (W - 0.1) / 2, 1.45);
+      kutuBaslik(s, "teknik / kamera", X + 0.12, 3.58, (W - 0.1) / 2 - 0.2);
+      s.addText(teknik, { x: X + 0.12, y: 3.85, w: (W - 0.1) / 2 - 0.2, h: 1.05, fontSize: 8.5, color: INK, margin: 0, valign: "top", isTextBox: true, fit: "shrink", objectName: nm("teknik") });
+      const X2 = X + (W - 0.1) / 2 + 0.1;
+      kart(s, X2, 3.5, (W - 0.1) / 2, 1.45);
+      kutuBaslik(s, "post", X2 + 0.12, 3.58, (W - 0.1) / 2 - 0.2);
+      s.addText(post, { x: X2 + 0.12, y: 3.85, w: (W - 0.1) / 2 - 0.2, h: 1.05, fontSize: 8.5, color: INK, margin: 0, valign: "top", isTextBox: true, fit: "shrink", objectName: nm("post") });
+    } else {
+      kutuBaslik(s, `senaryo ve replikler · ${pi + 1}/${sayfalar.length}`, 0.5, 1.22, 9);
+      s.addText(akisRuns(parca), { x: 0.5, y: 1.52, w: 9, h: 3.45, fontSize: 10, margin: 0, valign: "top", isTextBox: true, fit: "shrink", objectName: nm("akis") });
+    }
+  });
 });
 
 // ================= DEPARTMANLAR =================
@@ -264,24 +248,8 @@ for (let p = 0; p < D.qs.length; p += 8) {
   checklist(s, D.qs.slice(p, p + 8), 0.5, 1.3, 9, 3.6, 12);
 }
 
-// ================= KAPANIŞ =================
-{
-  const s = pres.addSlide({ masterName: "KAPAK", sectionTitle: "Açık sorular" });
-  s.addText("fyz(sıradaki)fyi", { x: 0.6, y: 1.3, w: 8.8, h: 0.7, fontSize: 32, bold: true, color: INK, margin: 0, isTextBox: true, objectName: "son-baslik" });
-  const adim = [
-    "Açık soruların cevapları > breakdown v0.2",
-    "Çekim akışı (gün gün set programı)",
-    "Departman brief taslakları",
-    "Storyboard görselleri (53 kare, onayla)",
-    "Takvim ve teslim listesi > Notion",
-  ];
-  s.addText(adim.map((t, i) => ({ text: `0${i + 1}  ${t}`, options: { breakLine: i < adim.length - 1, paraSpaceAfter: 6 } })), {
-    x: 0.6, y: 2.2, w: 8.8, h: 2.2, fontSize: 15, color: INK, margin: 0, valign: "top", isTextBox: true, objectName: "son-adimlar" });
-  s.addText("fyz(·)fyi", { x: 0.6, y: 4.85, w: 3, h: 0.35, fontSize: 12, color: ACC, margin: 0, isTextBox: true, objectName: "son-logo" });
-}
-
 (async () => {
-  const out = __dirname + "/Proace FKT breakdown v0.1.pptx";
+  const out = __dirname + "/Proace FKT breakdown v0.2.pptx";
   await pres.writeFile({ fileName: out });
   await applyTheme(out, THEME);
   console.log("ok");

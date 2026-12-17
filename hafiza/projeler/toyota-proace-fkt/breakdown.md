@@ -1,14 +1,14 @@
 # Toyota – Proace Cargo "Esnaflar Test Ediyor // Freedom Kuru Temizleme" – Senaryo Breakdown
 
-Versiyon: v0.1 · Tarih: 2026-12-17 · Senaryo versiyonu: Google Docs "Esnaflar Test Ediyor // Freedom Kuru Temizleme" (17.12.2026 okundu)
+Versiyon: v0.2 · Tarih: 2026-12-17 (v0.2: set Tekirdağ'da, FKT'nin dükkânı Tekirdağ'da; önceki v0.1 İstanbul varsayıyordu) · Senaryo versiyonu: Google Docs "Esnaflar Test Ediyor // Freedom Kuru Temizleme" (17.12.2026 okundu)
 
 ## Özet ve varsayımlar
 
-Tek film, gerçek bir esnafla (Freedom Kuru Temizleme sahibi, metinde FKT) bir iş günü boyunca POV çekim: kamera esnafın yeni yardımcısıdır, ellerimiz kadrajda görünür, hiç konuşmayız. Planı belirleyen üç şey: (1) POV dili — kamera operatörünün elleri sürekli oyunda, bu da özel bir rig ve el dublörü kararı ister; (2) esnaf oyuncu değil ve replikler "kendi yorumuna yer bırakacak" örnek metin, yani çekim belgesel/yarı doğaçlama ilerler; (3) Uçmakdere sahneleri İstanbul'dan uzak, hikâye tek gün gibi akarken çekim en az 2 gün ister. Tahmin: 2 çekim günü + yarım gün ürün insert'i.
+Tek film, gerçek bir esnafla (Freedom Kuru Temizleme sahibi, metinde FKT) bir iş günü boyunca POV çekim: kamera esnafın yeni yardımcısıdır, ellerimiz kadrajda görünür, hiç konuşmayız. Planı belirleyen üç şey: (1) POV dili — kamera operatörünün elleri sürekli oyunda, bu da özel bir rig ve el dublörü kararı ister; (2) esnaf oyuncu değil ve replikler "kendi yorumuna yer bırakacak" örnek metin, yani çekim belgesel/yarı doğaçlama ilerler; (3) bütün set Tekirdağ'da (FKT'nin dükkânı orada); hikâye tek gün gibi akıyor ama sahne sayısı ve gün batımı planları yüzünden çekim 2 gün ister (önceki: Uçmakdere'nin İstanbul'a uzaklığı gerekçe gösterilmişti). Tahmin: 2 çekim günü + yarım gün ürün insert'i.
 
 | Film | Ana karakter | Sahnedeki cast | Lokasyonlar | Ana ürün özellikleri |
 | --- | --- | --- | --- | --- |
-| 1 – Esnaflar Test Ediyor: Freedom Kuru Temizleme | FKT (gerçek esnaf) | FKT, "biz" (POV kamera / el dublörü) | FKT dükkânı ve önü, şehir içi yollar, dar sokak, 5 katlı apartman önü, son teslimat adresi, Uçmakdere manzaralı alan | 180° arka kapılar, 6,6 m³ hacim, 1.360 kg kapasite, Smart Cargo (116 cm), şerit takip, aktif fren destekli ön çarpışma uyarı, sağ-sol sürgülü kapılar, 180° geri görüş kamerası, katlanabilir masa, ön yolcu koltuğu altı saklama, Toyota Garanti ON |
+| 1 – Esnaflar Test Ediyor: Freedom Kuru Temizleme | FKT (gerçek esnaf) | FKT, "biz" (POV kamera / el dublörü) | FKT dükkânı ve önü (Tekirdağ), Tekirdağ içi yollar, dar sokak, 5 katlı apartman önü, son teslimat adresi, Uçmakdere manzaralı alan | 180° arka kapılar, 6,6 m³ hacim, 1.360 kg kapasite, Smart Cargo (116 cm), şerit takip, aktif fren destekli ön çarpışma uyarı, sağ-sol sürgülü kapılar, 180° geri görüş kamerası, katlanabilir masa, ön yolcu koltuğu altı saklama, Toyota Garanti ON |
 
 Varsayımlar:
 - Açılış (1A, paspas silkeleme) hikâyenin sonundaki iddia sahnesinin (6C) ileri sarılmış hali; aynı lokasyonda (Uçmakdere) aynı seansta çekilir.
@@ -30,7 +30,7 @@ Varsayımlar:
 | 3A | Dükkân önü: araç yanında halı ve yorganlar, arka kapılar açılır, yükleme; uzun halı ve Smart Cargo bölmesi; gömlekler asılır, yük sabitlenir; FKT temiz bezleri ön yolcu koltuğu altına koyar | Dış · Gün (park) | FKT, biz | Rulo halılar (biri çok uzun, katlanmaz), katlı yorganlar, askılı gömlekler, gömlek askı rayı/askılık, yük sabitleme kayışı, temiz beyaz bezler | POV; yorgan kaldırma = kadraj kapanma geçişleri (her geçişte araç biraz daha dolu: devamlılık), aracın içinden ve kabinden açılar | Geçiş kurgusu |
 | 3B | Lastik temizliği: FKT lastiğin yanağına parmak sürer, kova ve fırça bize verilir, yarım lastik, kalkarız, hızlandırılmış kalan lastikler | Dış · Gün (park) | FKT, biz | Kova, hafif sabunlu su, lastik fırçası, durulama suyu (hortum ya da ikinci kova), tozlu/kirli lastikler, havlu | POV alçak açı; "iki yarı aynı kadrajda" planı; hızlandırılmış için sabit kamera; zemin ıslanır | Hızlandırma (timelapse/speed ramp) |
 | 3C | Ürün insert'leri (yükleme): 180° açık arka kapılar ve dolu yük alanı; Smart Cargo kesiti; ön yolcu koltuğu altı bez detayı | Dış · Gün (park) | – (insert) | Dolu yük alanı düzeni (3A ile aynı), temiz bezler | Insert ünitesi, tripod/slider | Süperler: 180° kapılar • 6,6 m³ • 1.360 kg; Smart Cargo / 116 cm |
-| 4A | Yola çıkış: FKT telefonunu multimedya ekranına bağlar, şehir trafiğinde sürüş, yolcu koltuğundan FKT ve gösterge paneli | İç · Gün (hareket) | FKT | FKT'nin telefonu, kablo | Yolcu koltuğundan POV, araç içi sabitlenmiş kamera; gerçek trafikte FKT sürer | – |
+| 4A | Yola çıkış: FKT telefonunu multimedya ekranına bağlar, Tekirdağ trafiğinde sürüş, yolcu koltuğundan FKT ve gösterge paneli | İç · Gün (hareket) | FKT | FKT'nin telefonu, kablo | Yolcu koltuğundan POV, araç içi sabitlenmiş kamera; gerçek trafikte FKT sürer | – |
 | 4B | Ürün insert'leri (sürüş): multimedya ekranında navigasyon, göstergede şerit takip ve ön çarpışma uyarısı | İç · Gün (hareket) | – (insert, el dublörü gerekebilir) | Navigasyon içeriği (markasız/örnek adres) | Insert ünitesi, makro; uyarılar sette tetiklenemeyebilir | Gösterge/ekran değişimi gerekebilir; süper: Şerit Takip Sistemi / Aktif Fren Destekli Ön Çarpışma Uyarı Sistemi |
 | 5A | Dar sokakta park, arka kapıya gitmeden yan sürgülü kapıdan gömlekleri alırız, halılar yerinde | Dış · Gün (park) | FKT, biz | Askılı gömlekler, arkada yerinde duran halı/yorgan | Dar sokak, POV; araç kaldırıma yakın park | – |
 | 5B | İkinci adres: 5 katlı apartman önü, arka kapılar açılır, ürünler çıkar, "Beşinci kat, asansör yok" şakası, binaya alttan bakış | Dış · Gün (park) | FKT, biz | Paketli halı, temiz kıyafet poşeti/askılar | POV; binaya alt açı (tilt up) | Süper: 180 derece açılan arka kapılar (3C'deki süperin tekrarı) |
@@ -60,7 +60,7 @@ Varsayımlar:
 - Araç paspası: yedekli (en az 2–3), kum yüklenebilir halı paspas.
 - Araç teknisyeni/teslim yetkilisi: donanım gösterimi ve ekran ayarları için sette.
 - Plaka: müşteri tercihi (gerçek ya da kapatılmış).
-- İstanbul trafiği arka planda: diğer araçlar kontrolsüz.
+- Trafik arka planda (Tekirdağ): diğer araçlar kontrolsüz.
 
 ### Sanat
 - Dükkân: Freedom Kuru Temizleme'nin kendi dekoru; minimum müdahale, ütü masası, askı rayları, poşetli gömlekler.
@@ -81,12 +81,12 @@ Varsayımlar:
 
 ### Lokasyon
 - Freedom Kuru Temizleme dükkânı (iç) ve önü (araç yanında yükleme alanı; kaldırım kullanımı). Adres: açık soru.
-- Şehir içi sürüş güzergâhı (İstanbul trafiği; şerit takip için çizgili yol bölümü).
+- Tekirdağ içi sürüş güzergâhı (şerit takip için çizgili yol bölümü).
 - Dar sokak (araç sürgülü kapı ile kaldırıma yanaşabilmeli; iki tarafta park).
 - 5 katlı apartman önü (eski bina, asansörlü olduğu sonradan söyleniyor).
 - Son teslimat adresi (uzun halının taşınabileceği giriş).
-- Uçmakdere (Tekirdağ) manzaralı park alanı: denize bakan, aracın geri geri park edebileceği düz alan. İstanbul'a uzaklığı nedeniyle ayrı gün önerilir.
-- İzinler: İstanbul'da sokak/kaldırım çekimi (ilgili belediye), Tekirdağ/Şarköy tarafında çekim izni; özel mülk adresleri için mülk sahibi izni.
+- Uçmakdere (Tekirdağ) manzaralı park alanı: denize bakan, aracın geri geri park edebileceği düz alan. Dükkâna uzaklığı ve ulaşım süresi teyit edilmeli.
+- İzinler: Tekirdağ'da sokak/kaldırım çekimi (ilgili belediye; önceki: İstanbul), Uçmakdere için Şarköy tarafı izni; özel mülk adresleri için mülk sahibi izni.
 
 ### Kamera ve grip
 - POV rig (göğüs ya da kafa montajı) — operatörün/el dublörünün elleri serbest kalmalı; alternatif: operatörün omzunun yanından el dublörü.
@@ -120,7 +120,7 @@ Varsayımlar:
 - Gerçek trafikte sürüş sahneleri: FKT'nin ehliyeti, kamera ve rig'in güvenli sabitlenmesi, araç içinde minimum ekip; sürüş sırasında FKT'nin gözü yolda (senaryoda da böyle).
 - Islak zemin (lastik temizliği) ve sıcak çay (kabin içi döküm): kontrollü döküm, ılık çay.
 - Uzun halı taşıma: ağır yük, eldiven.
-- Uçmakdere yolculuğu: ekip ulaşımı ve dönüş saatleri.
+- Ekip konaklaması / ulaşımı Tekirdağ'a göre; Uçmakdere yolculuğu ve dönüş saatleri.
 
 ## Risk kontrol listesi
 
@@ -129,7 +129,7 @@ Varsayımlar:
 | Çocuk oyuncu | Yok | Senaryoda çocuk yok; tek kişi esnaf ve POV kamera. | – | – |
 | Hareketli araç | Var | 4A, 6A, 7B'de FKT gerçek trafikte sürerken konuşuyor ve kamera yolcu koltuğunda; 7C'de araç yolda. Sürücü oyuncu değil, gerçek esnaf. | Kısa ve sakin güzergâh bölümleri, düşük hız; kamera ve rig sabit; araçta sadece operatör (ses yaka mikrofonundan); 7C için precision sürücü ya da takip aracı. Low loader POV doğallığını bozar, önerilmez. | Mustafa, yönetmen |
 | Stunt ve dublör | Yok | Tehlikeli hareket yok; "beşinci kat" sahnesi şaka, merdiven çıkılmıyor. | – | – |
-| Kamu alanı ve izinler | Var | Dükkân önü kaldırım, dar sokak, apartman önü, şehir içi yollar, Uçmakdere kıyı alanı. | İstanbul'da ilgili belediyeden sokak çekim izni; Tekirdağ/Şarköy tarafı izni; özel adresler için mülk sahibi izni; başvuru süreleri pre-prod takvimine. | Mustafa (lokasyon ekibi) |
+| Kamu alanı ve izinler | Var | Dükkân önü kaldırım, dar sokak, apartman önü, şehir içi yollar, Uçmakdere kıyı alanı. | Tekirdağ'da ilgili belediyeden sokak çekim izni; Uçmakdere için Şarköy tarafı izni; özel adresler için mülk sahibi izni; başvuru süreleri pre-prod takvimine. | Mustafa (lokasyon ekibi) |
 | Gece çekimi | Yok | Senaryoda gece yok; 7B ve 8A akşamüstü/gün batımı olarak yorumlandı. | Gün batımı penceresine göre plan; gece istenirse ışık ve mesai yeniden değerlendirilir. | – |
 | Hava durumu | Var | Neredeyse tamamı dış mekân; Uçmakdere'de manzara ve gün batımı kritik; aralık ayı, yağmur riski. | Yedek gün; dükkân içi ve kabin içi sahneler yağmurda kaydırılabilir; hava tahminine göre Uçmakdere gününün esnek tutulması. | Mustafa |
 | Hayvan | Yok | Senaryoda hayvan yok. | – | – |
@@ -143,7 +143,7 @@ Varsayımlar:
 ## Açık sorular
 
 - [ ] FKT'nin kendisi oyuncu olarak çekime hazır mı; ön görüşme/test çekimi yapılacak mı? Muvafakatname kimde?
-- [ ] Freedom Kuru Temizleme dükkânının adresi ve dükkânın çekim günü kapalı mı açık mı olacağı.
+- [ ] Freedom Kuru Temizleme dükkânının çekim günü kapalı mı açık mı olacağı.
 - [ ] POV'deki eller kimin: kamera operatörü mü, rig'li el dublörü mü?
 - [ ] Proace Cargo'nun rengi ve versiyonu; 6,6 m³ ve 1.360 kg bu versiyonun değerleri mi?
 - [ ] Smart Cargo bölmesi ve "ön yolcu koltuğu altı saklama alanı" ikisi de ön yolcu koltuğu altında; ikisi aynı araçta birlikte var mı, sahnede çakışıyor mu?
@@ -154,7 +154,8 @@ Varsayımlar:
 - [ ] Röportajdaki 2. soru ("Bütün günü direksiyon başında geçirmek nasıldı?") ve cevabı yarım kalmış ("Türlü türlü halılar geliyor ama"); cevap soruyla da uyuşmuyor (direksiyon yerine Smart Cargo'dan söz ediyor).
 - [ ] Dönüş yolu soruları VO mu, ekranda yazı mı, kayıt dışı mı?
 - [ ] Teslimat adreslerinde müşteri görünecek mi (figüran)?
-- [ ] Uçmakdere sabit mi? İstanbul'a uzaklığı nedeniyle ayrı gün demek; daha yakın bir manzara noktası olur mu?
+- [ ] FKT'nin dükkânının Tekirdağ'daki adresi ve Uçmakdere'ye uzaklığı (ulaşım süresi gün planını belirler).
+- [ ] Senaryoda iki replik İstanbul geçiyor ("İstanbul trafiğinde şu şerit takibiyle…", "İstanbul'da çok iş görür bu."); set Tekirdağ'da, FKT bunları kendi şehrine göre mi söyleyecek?
 - [ ] Finalde logo/packshot ya da kapanış süperi olacak mı?
 - [ ] Film süresi ve format versiyonları (teslim listesi).
 - [ ] Müzik: lisanslı mı, özel beste mi?
@@ -163,6 +164,6 @@ Varsayımlar:
 
 | Gün | Lokasyon | Sahneler | Not |
 | --- | --- | --- | --- |
-| 1 | Freedom Kuru Temizleme ve İstanbul içi adresler | 2A, 3A, 3B, 4A, 5A, 5B, 7A, 8A | Sabah dükkân ve yükleme, lastik temizliği (temiz araç planlarından önce ya da lastikler yeniden temizlenerek), öğleden sonra teslimatlar, akşamüstü dükkâna dönüş (8A gün batımı). Lastik sahnesi araç temizliği sıralamasını belirler. |
-| 2 | Uçmakdere ve dönüş yolu | 1A, 6A, 6B, 6C, 7B | Sabah erken yola çıkış (yaklaşık 2–2,5 saat). Park, çay, iddia ve açılış aynı seansta; dönüşte gün batımında röportaj sürüşü. Hava durumuna göre esnek gün. |
+| 1 | Freedom Kuru Temizleme (Tekirdağ) ve şehir içi adresler | 2A, 3A, 3B, 4A, 5A, 5B, 7A, 8A | Sabah dükkân ve yükleme, lastik temizliği (temiz araç planlarından önce ya da lastikler yeniden temizlenerek), öğleden sonra teslimatlar, akşamüstü dükkâna dönüş (8A gün batımı). Lastik sahnesi araç temizliği sıralamasını belirler. |
+| 2 | Uçmakdere ve dönüş yolu | 1A, 6A, 6B, 6C, 7B | Dükkândan Uçmakdere'ye yolculuk (süre teyit edilecek). Park, çay, iddia ve açılış aynı seansta; dönüşte gün batımında röportaj sürüşü. Hava durumuna göre esnek gün. |
 | 0,5 | Insert ünitesi (1. ve 2. güne yayılabilir) | 3C, 4B, 5C, 6D, 7C | Ürün insert'leri ve ekranlar; ayrı küçük ekiple ana ünite ile paralel çekilebilir. 1B grafik. |

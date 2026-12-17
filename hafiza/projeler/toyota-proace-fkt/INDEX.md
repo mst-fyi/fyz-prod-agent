@@ -1,10 +1,11 @@
 # Toyota Proace Cargo – Esnaflar Test Ediyor // Freedom Kuru Temizleme
 
-- **Durum:** breakdown v0.1 hazır (kontroller yeşil, 16 açık soru); storyboard kare listesi ve görsel promptları hazır, görseller üretilmedi. Mustafa'nın incelemesi bekleniyor.
+- **Durum:** breakdown v0.2 hazır (kontroller yeşil, 16 açık soru); storyboard kare listesi ve görsel promptları hazır, görseller üretilmedi. Mustafa'nın incelemesi bekleniyor.
 - **Format:** tek film, POV. Kamera esnafın yardımcısı; ellerimiz görünür, FKT kameraya konuşur.
 - **Senaryo:** [senaryo.txt](senaryo.txt) (Google Docs'tan, 2026-12-17; repoya girmez)
 - **Storyboard:** [storyboard/kareler.json](storyboard/kareler.json), 53 kare, 8 sahne (1A–8A). Promptlar: [storyboard/promptlar.md](storyboard/promptlar.md)
-- **Breakdown:** [breakdown.md](breakdown.md) v0.1 (2026-12-17): 19 sahne satırı (14 hikâye + 5 insert), tahmini 2 gün + yarım gün insert.
+- **Breakdown:** [breakdown.md](breakdown.md) v0.2 (2026-12-17): set Tekirdağ'da, FKT'nin dükkânı Tekirdağ'da (önceki v0.1: İstanbul varsayımı). 19 sahne satırı, 2 gün + yarım gün insert, 17 açık soru.
+- **Set sunumu:** Proace FKT breakdown v0.2.pptx (fyz deep blue; sahne başına ihtiyaçlar + senaryo metni ve replikler). Sunum ve sahne-metin.json senaryo metni içerdiği için repoya girmez. Üreteç: scripts/sunum/breakdown-pptx.js
 
 ## Açık sorular (storyboard)
 - FKT'nin görünüşü (fotoğraf ya da tarif): karakter kartı şimdilik yer tutucu.
