@@ -25,3 +25,4 @@ Mustafa breakdown'ı ve açık soruları gözden geçirecek. Sonra: çekim akı�
 - 2026-12-17 (Mustafa): ışık yok (iç destek ışığı, reflektör, LED çıkarıldı). 7C yol takip: prod aracına Movmax + Osmo Pocket 3, arkada FX3 + 1 operatör. "Insert ünitesinin aracı ayrı mı" sorusu kapandı.
 - 2026-12-17 (Mustafa): **Akış v5** akis-v5.md — çekim sırası senaryo sırasıyla aynı. Dükkân 09.00–11.25, Tekirdağ içi sürüş 4A 11.25–11.55, müşteri evi 5A–5C 12.00–12.30, Uçmakdere yemek 13.25–14.15 ve 6A–6C 14.15–15.45, Sezer Tem 7A 16.40, 7B röportaj 30 dk (önceki 55) 16.55–17.25, 8A 17.25–17.40. Kontrol 113/113.
 - 2026-12-17 (Mustafa): **Akış v6** akis-v6.md — 1A açılış Uçmakdere'de 6C ile aynı seans (14.50–15.45); gün 2A ile 09.00 başlar; yemek 13.05–13.55. "1A/6C arka plan" açık sorusu kapandı.
+- 2026-12-17 (Mustafa): ayrı insert ünitesi yok; 2. ünite (b team) sadece yol takiplerinde araç takip çeker (FX3, Movmax + Osmo Pocket 3).

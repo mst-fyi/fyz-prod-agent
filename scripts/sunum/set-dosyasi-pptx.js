@@ -243,8 +243,8 @@ pres.addSection({ title: "Program" });
   s.addText([
     { text: "cast: ", options: { bold: true, color: ACC } },
     { text: "FKT · kamera operatörü (helmet rig, elleri kadrajda)", options: { color: INK, breakLine: true } },
-    { text: "2. ünite (insert): ", options: { bold: true, color: ACC } },
-    { text: "yükleme detayları, ekran ve gösterge, sürgülü kapılar, geri görüş ve masa, hızlandırılmış lastik, kum makrosu, geri park dış planı", options: { color: INK } },
+    { text: "2. ünite (b team): ", options: { bold: true, color: ACC } },
+    { text: "sadece yol takipleri, araç takip (FX3, Movmax + Osmo Pocket 3)", options: { color: INK } },
   ], { x: 0.5, y: 4.25, w: 9, h: 0.7, fontSize: 9, margin: 0, valign: "top", paraSpaceAfter: 2, isTextBox: true, fit: "shrink", objectName: "ozet" });
 }
 
@@ -280,7 +280,7 @@ const FLOW = [
   { tip: "blok", saat: "07.00–09.00", baslik: "Sabah", satir: [
     ["07.00–07.45", "Kahvaltı · Ramada Tekirdağ", ""],
     ["07.45–08.00", "Çıkış > Dry Freedom Kuru Temizleme", ""],
-    ["08.00–09.00", "Dükkân: kamera + helmet rig testi, FKT yaka mikrofonu, araç teslim kontrolü, lastik kirletme, yük hazırlığı", "yolcu koltuğu kamera montajı; insert ünitesi hazır"],
+    ["08.00–09.00", "Dükkân: kamera + helmet rig testi, FKT yaka mikrofonu, araç teslim kontrolü, lastik kirletme, yük hazırlığı", "yolcu koltuğu kamera montajı; b team araç takip hazırlığı"],
     ["08.00–09.00", "Mustafa + Görkem + Kaan mini scout: teslimat noktalarını buluruz", "1. teslimat dar sokak, 2. teslimat 5 katlı apartman, 3. teslimat son adres (uzun halı); park yeri, sürgülü kapı tarafı"],
   ]},
   { id: "2A", saat: "09.00–09.25", yer: "DÜKKÂN ÖNÜ · içeride" },
@@ -296,7 +296,7 @@ const FLOW = [
   { id: "7B", bteam: true, ek: ["7C"], saat: "16.55–17.25", yer: "YOL · dönüş" },
   { id: "8A", bteam: true, saat: "17.25–17.40", yer: "DÜKKÂN ÖNÜ · SON IŞIK" },
 ];
-const TEK = {"1A": ["helmet rig","yaka mik","açılış ve iddia aynı seans, aynı paspas","her tekrarda kum yeniden","insert: kum makro"],"2A": ["helmet rig","yaka mik"],"3A": ["helmet rig","yaka mik","araç içi + kabin açısı","devamlılık: yük doluluğu","insert: tripod / slider"],"3B": ["helmet rig, alçak açı","yaka mik","sabit kamera (hızlandırılmış)","zemin ıslanır"],"4A": ["yolcu koltuğu kamera","yaka mik","gerçek trafik","insert: ekran makro"],"6A": ["yolcu koltuğu kamera","yaka mik","insert: geri görüş ekranı","ekran yansıması"],"6B": ["helmet rig","yaka mik","dar kabin","kontrollü çay dökümü","yedek pantolon"],"6C": ["helmet rig","yaka mik","devamlılık: 1A ile aynı","insert: kum makro"],"7B": ["yolcu koltuğu kamera","yaka mik (FKT + soru)","röportaj 30 dk, sürüşte","yol takip: ilk 15 dk"],"7A": ["helmet rig","yaka mik"],"5A": ["helmet rig","yaka mik","yüksek açı: pole / crane"],"5B": ["helmet rig","yaka mik","tilt up"],"8A": ["helmet rig","yaka mik","son ışık: gün batımı 17.44"]};
+const TEK = {"1A": ["helmet rig","yaka mik","açılış ve iddia aynı seans, aynı paspas","her tekrarda kum yeniden","kum makro"],"2A": ["helmet rig","yaka mik"],"3A": ["helmet rig","yaka mik","araç içi + kabin açısı","devamlılık: yük doluluğu","tripod / slider"],"3B": ["helmet rig, alçak açı","yaka mik","sabit kamera (hızlandırılmış)","zemin ıslanır"],"4A": ["yolcu koltuğu kamera","yaka mik","gerçek trafik","ekran makro"],"6A": ["yolcu koltuğu kamera","yaka mik","geri görüş ekranı","ekran yansıması"],"6B": ["helmet rig","yaka mik","dar kabin","kontrollü çay dökümü","yedek pantolon"],"6C": ["helmet rig","yaka mik","devamlılık: 1A ile aynı","kum makro"],"7B": ["yolcu koltuğu kamera","yaka mik (FKT + soru)","röportaj 30 dk, sürüşte","yol takip: ilk 15 dk"],"7A": ["helmet rig","yaka mik"],"5A": ["helmet rig","yaka mik","yüksek açı: pole / crane"],"5B": ["helmet rig","yaka mik","tilt up"],"8A": ["helmet rig","yaka mik","son ışık: gün batımı 17.44"]};
 const SAHNE = Object.fromEntries(D.scenes.map((r) => [r[0], r]));
 const bosMu = (t) => /^[–-]\s*$/.test((t || "").trim()) || /^[–-]\s/.test((t || "").trim());
 function propsListe(t) { return bosMu(t) ? [] : t.split(/,\s*(?![^()]*\))/).map((x) => x.trim()).filter(Boolean); }
@@ -391,7 +391,7 @@ pres.addSection({ title: "Sonuç" });
     ["fyz.fyi", [
       "Helmet rig + operatör, hafif kamera, geniş lens",
       "Yolcu koltuğu kamera rig'i",
-      "Insert ünitesi: 2. kamera, tripod, slider, makro, pole",
+      "Tripod, slider, makro, pole",
       "Yaka mikrofonu x2, ses kayıtçı",
       "B team araç takip: FX3, Movmax + Osmo Pocket 3",
       "Kum, termos, 2 çay bardağı, simit, peçete",
