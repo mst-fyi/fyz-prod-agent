@@ -309,7 +309,7 @@ FLOW.forEach((f) => {
   const kareler = kareAraligi("_" + f.id);
   const baslik = `${ids.join(" + ")} · ${KISA[f.id]}`;
   const alt = `${zaman.replace(" · ", " ")} · kare ${kareler}`;
-  const kap = f.slot ? 19 : 20.5;
+  const kap = 20.5;
   const oran = satir(metin, 64) / kap;
   const sigdir = oran <= 1.5;
   const sayfalar = sigdir ? [metin] : sayfala(metin, kap, 64, 20.5, 98);
@@ -319,7 +319,7 @@ FLOW.forEach((f) => {
     const s = pres.addSlide({ masterName: "AKIS", sectionTitle: "Akış" });
     baslikBandi(s, f.saat, f.yer, alt, baslik + (sayfalar.length > 1 ? `  ${pi + 1}/${sayfalar.length}` : ""));
     let ust = 1.42;
-    if (f.slot && !devam) {
+    if (false) {
       s.addText(f.slot, { x: 0.5, y: ust, w: 9, h: 0.25, fontSize: 9.5, color: ACC, margin: 0, isTextBox: true, fit: "shrink", objectName: nm("slot") });
       ust += 0.32;
     }
