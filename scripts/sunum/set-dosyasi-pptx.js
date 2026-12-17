@@ -207,26 +207,43 @@ pres.addSection({ title: "Program" });
 {
   const s = slide("> set dosyası · çekim akışı v6", "Cumartesi 19.12 · Tekirdağ", "Program");
   const bilgi = [
-    ["tarih", "Cumartesi 19.12.2026"], ["kahvaltı / çıkış", "07.00 / 07.45 · Ramada"], ["dükkân · hazırlık", "08.00"],
-    ["ilk motor", "09.00"], ["öğle", "13.05–13.55 · Uçmakdere"], ["son sahne", "17.25–17.40"],
-    ["gün batımı", "17.44 (karanlık ≈ 18.15)"], ["paydos", "18.15"],
+    ["tarih", "19.12.2026 Cumartesi"], ["kahvaltı / çıkış", "07.00 / 07.45 · Ramada"],
+    ["ilk motor", "09.00 · dükkân"], ["gün batımı / paydos", "17.44 / 18.15"],
   ];
   bilgi.forEach(([k, v], i) => {
-    const x = 0.5 + (i % 4) * 2.3, y = 1.3 + Math.floor(i / 4) * 1.05;
-    s.addShape(pres.shapes.RECTANGLE, { x, y, w: 2.1, h: 0.9, fill: { color: CARD }, line: { type: "none" }, objectName: nm("kart") });
-    s.addText(k, { x: x + 0.15, y: y + 0.1, w: 1.85, h: 0.25, fontSize: 9, color: ACC, margin: 0, isTextBox: true, objectName: nm("k") });
-    s.addText(v, { x: x + 0.15, y: y + 0.38, w: 1.85, h: 0.45, fontSize: 12, bold: true, color: INK, margin: 0, isTextBox: true, fit: "shrink", objectName: nm("v") });
+    const x = 0.5 + i * 2.3, y = 1.25;
+    s.addShape(pres.shapes.RECTANGLE, { x, y, w: 2.1, h: 0.72, fill: { color: CARD }, line: { type: "none" }, objectName: nm("kart") });
+    s.addText(k, { x: x + 0.12, y: y + 0.08, w: 1.9, h: 0.22, fontSize: 8.5, color: ACC, margin: 0, isTextBox: true, objectName: nm("k") });
+    s.addText(v, { x: x + 0.12, y: y + 0.32, w: 1.9, h: 0.32, fontSize: 11.5, bold: true, color: INK, margin: 0, isTextBox: true, fit: "shrink", objectName: nm("v") });
+  });
+  s.addText("günün akışı", { x: 0.5, y: 2.12, w: 4, h: 0.22, fontSize: 9, color: ACC, margin: 0, isTextBox: true, objectName: nm("akis-etiket") });
+  const AKIS = [
+    ["09.00–11.05", "DÜKKÂN ÖNÜ", "dükkân, yükleme, lastik", ""],
+    ["11.05–11.35", "YOL", "yola çıkış, sürüş", ""],
+    ["11.40–12.10", "MÜŞTERİ EVİ", "1. ve 2. teslimat", ""],
+    ["13.05–15.45", "UÇMAKDERE", "yemek 13.05–13.55, çay, açılış + paspas", "öncesinde yol 12.10–13.05"],
+    ["16.40–16.55", "SEZER TEM", "3. teslimat", "öncesinde yol 15.45–16.40"],
+    ["16.55–17.25", "YOL", "dönüş röportajı", ""],
+    ["17.25–17.40", "DÜKKÂN ÖNÜ", "dükkâna dönüş, son ışık", ""],
+  ];
+  const AW = 1.2, AG = 0.1, AY = 2.4, AH = 1.25;
+  AKIS.forEach(([saat, yer, ne, sonra], i) => {
+    const x = 0.5 + i * (AW + AG);
+    s.addShape(pres.shapes.RECTANGLE, { x, y: AY, w: AW, h: AH, fill: { color: CARD }, line: { type: "none" }, objectName: nm("akis-kart") });
+    s.addText([
+      { text: saat, options: { bold: true, color: ACC, fontSize: 9, breakLine: true } },
+      { text: yer, options: { bold: true, color: INK, fontSize: 9.5, breakLine: true } },
+      { text: ne, options: { color: SOFT, fontSize: 7.5, breakLine: !!sonra } },
+    ].concat(sonra ? [{ text: sonra, options: { color: ACC, fontSize: 7.5 } }] : []), { x: x + 0.08, y: AY + 0.08, w: AW - 0.16, h: AH - 0.16, margin: 0, valign: "top", paraSpaceAfter: 3, isTextBox: true, fit: "shrink", objectName: nm("akis-ic") });
   });
   s.addText([
-    { text: "akış: ", options: { bold: true, color: ACC } },
-    { text: "DÜKKÂN ÖNÜ 09.00–11.05 > YOL 11.05–11.35 > MÜŞTERİ EVİ 11.40–12.10 > taşınma 55 dk > yemek 13.05–13.55 > UÇMAKDERE 13.55–15.45 (açılış, paspas iddiasıyla) > taşınma 55 dk > SEZER TEM 16.40 > YOL 16.55–17.25 > DÜKKÂN ÖNÜ 17.25–17.40", options: { color: INK, breakLine: true } },
     { text: "cast: ", options: { bold: true, color: ACC } },
     { text: "FKT · kamera operatörü (helmet rig, elleri kadrajda)", options: { color: INK, breakLine: true } },
     { text: "2. ünite (insert): ", options: { bold: true, color: ACC } },
     { text: "yükleme detayları, ekran ve gösterge, sürgülü kapılar, geri görüş ve masa, hızlandırılmış lastik, kum makrosu, geri park dış planı", options: { color: INK, breakLine: true } },
     { text: "senaryo: ", options: { bold: true, color: ACC } },
     { text: "Kameramız yine esnafımızın yardımcısıdır. Gün boyunca ellerimizi görür, baş hareketlerimizle sorularına cevap veririz. FKT Proace Cargo'yu denerken bir yandan da bizi sınar. Konuşmaları FKT'nın kendi yorumlarına yer bırakacak şekilde örnek olarak yazdık.", options: { color: SOFT, italic: true } },
-  ], { x: 0.5, y: 3.4, w: 9, h: 1.55, fontSize: 10, margin: 0, valign: "top", paraSpaceAfter: 4, isTextBox: true, objectName: "ozet" });
+  ], { x: 0.5, y: 3.85, w: 9, h: 1.15, fontSize: 9.5, margin: 0, valign: "top", paraSpaceAfter: 3, isTextBox: true, objectName: "ozet" });
 }
 
 // ================= SAHNELER (çekim sırasıyla) =================
