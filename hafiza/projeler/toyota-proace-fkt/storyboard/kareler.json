@@ -150,7 +150,7 @@
         },
         {
           "no": "12",
-          "sahne": "3A",
+          "sahne": "3C",
           "plan": "Geniş plan (insert)",
           "rec": false,
           "karakterler": [
@@ -188,7 +188,7 @@
         },
         {
           "no": "15",
-          "sahne": "3A",
+          "sahne": "3C",
           "plan": "Kesit / üstten (insert)",
           "rec": false,
           "karakterler": [
@@ -289,7 +289,7 @@
         },
         {
           "no": "23",
-          "sahne": "4A",
+          "sahne": "4B",
           "plan": "Yakın plan (insert)",
           "rec": false,
           "karakterler": [
@@ -313,7 +313,7 @@
         },
         {
           "no": "25",
-          "sahne": "4A",
+          "sahne": "4B",
           "plan": "Detay plan (insert)",
           "rec": false,
           "karakterler": [],
@@ -349,7 +349,7 @@
         },
         {
           "no": "28",
-          "sahne": "5A",
+          "sahne": "5C",
           "plan": "Üstten (insert)",
           "rec": false,
           "karakterler": [
@@ -420,7 +420,7 @@
         },
         {
           "no": "34",
-          "sahne": "6A",
+          "sahne": "6A, 6D",
           "plan": "Detay plan (insert)",
           "rec": false,
           "karakterler": [],
@@ -430,7 +430,7 @@
         },
         {
           "no": "35",
-          "sahne": "6A",
+          "sahne": "6D",
           "plan": "Geniş plan (insert)",
           "rec": false,
           "karakterler": [
@@ -442,7 +442,7 @@
         },
         {
           "no": "36",
-          "sahne": "6B",
+          "sahne": "6B, 6D",
           "plan": "Orta plan",
           "rec": false,
           "karakterler": [
@@ -467,7 +467,7 @@
         },
         {
           "no": "38",
-          "sahne": "6B",
+          "sahne": "6B, 6D",
           "plan": "Detay plan (insert)",
           "rec": false,
           "karakterler": [
@@ -606,7 +606,7 @@
         },
         {
           "no": "49",
-          "sahne": "7B",
+          "sahne": "7C",
           "plan": "Geniş plan (insert)",
           "rec": false,
           "karakterler": [
