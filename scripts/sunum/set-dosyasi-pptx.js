@@ -218,32 +218,34 @@ pres.addSection({ title: "Program" });
   });
   s.addText("günün akışı", { x: 0.5, y: 2.12, w: 4, h: 0.22, fontSize: 9, color: ACC, margin: 0, isTextBox: true, objectName: nm("akis-etiket") });
   const AKIS = [
-    ["09.00–11.05", "DÜKKÂN ÖNÜ", "dükkân, yükleme, lastik", ""],
-    ["11.05–11.35", "YOL", "yola çıkış, sürüş", ""],
-    ["11.40–12.10", "MÜŞTERİ EVİ", "1. ve 2. teslimat", ""],
-    ["13.05–15.45", "UÇMAKDERE", "yemek 13.05–13.55, çay, açılış + paspas", "öncesinde yol 12.10–13.05"],
-    ["16.40–16.55", "SEZER TEM", "3. teslimat", "öncesinde yol 15.45–16.40"],
-    ["16.55–17.25", "YOL", "dönüş röportajı", ""],
-    ["17.25–17.40", "DÜKKÂN ÖNÜ", "dükkâna dönüş, son ışık", ""],
+    ["09.00–11.05", "DÜKKÂN ÖNÜ", "dükkân, yükleme, lastik", 1],
+    ["11.05–11.35", "YOLA ÇIKIŞ", "sürüş, Tekirdağ içi", 1],
+    ["11.40–11.55", "1. TESLİMAT", "dar sokak, müşteri evi", 1],
+    ["11.55–12.10", "2. TESLİMAT", "5 katlı apartman", 1],
+    ["12.10–13.05", "UÇMAKDERE YOLU", "55 dk", 0],
+    ["13.05–13.55", "ÖĞLE YEMEĞİ", "Uçmakdere", 0],
+    ["13.55–15.45", "UÇMAKDERE", "çay, leke, açılış + paspas", 1],
+    ["15.45–16.40", "DÖNÜŞ YOLU", "55 dk, Sezer Tem'e", 0],
+    ["16.40–16.55", "3. TESLİMAT", "Sezer Tem, uzun halı", 1],
+    ["16.55–17.25", "DÖNÜŞ RÖPORTAJI", "yolda, dükkâna", 1],
+    ["17.25–17.40", "DÜKKÂN ÖNÜ", "dükkâna dönüş, son ışık", 1],
   ];
-  const AW = 1.2, AG = 0.1, AY = 2.4, AH = 1.25;
-  AKIS.forEach(([saat, yer, ne, sonra], i) => {
-    const x = 0.5 + i * (AW + AG);
-    s.addShape(pres.shapes.RECTANGLE, { x, y: AY, w: AW, h: AH, fill: { color: CARD }, line: { type: "none" }, objectName: nm("akis-kart") });
+  const AW = 1.42, AG = 0.1, AH = 0.78;
+  AKIS.forEach(([saat, yer, ne, cekim], i) => {
+    const x = 0.5 + (i % 6) * (AW + AG), y = 2.4 + Math.floor(i / 6) * (AH + 0.1);
+    s.addShape(pres.shapes.RECTANGLE, { x, y, w: AW, h: AH, fill: { color: cekim ? CARD : BG }, line: cekim ? { type: "none" } : { color: CARD, width: 1 }, objectName: nm("akis-kart") });
     s.addText([
-      { text: saat, options: { bold: true, color: ACC, fontSize: 9, breakLine: true } },
-      { text: yer, options: { bold: true, color: INK, fontSize: 9.5, breakLine: true } },
-      { text: ne, options: { color: SOFT, fontSize: 7.5, breakLine: !!sonra } },
-    ].concat(sonra ? [{ text: sonra, options: { color: ACC, fontSize: 7.5 } }] : []), { x: x + 0.08, y: AY + 0.08, w: AW - 0.16, h: AH - 0.16, margin: 0, valign: "top", paraSpaceAfter: 3, isTextBox: true, fit: "shrink", objectName: nm("akis-ic") });
+      { text: saat, options: { bold: true, color: ACC, fontSize: 8.5, breakLine: true } },
+      { text: yer, options: { bold: true, color: INK, fontSize: 9, breakLine: true } },
+      { text: ne, options: { color: SOFT, fontSize: 7.5 } },
+    ], { x: x + 0.08, y: y + 0.07, w: AW - 0.16, h: AH - 0.12, margin: 0, valign: "top", paraSpaceAfter: 2, isTextBox: true, fit: "shrink", objectName: nm("akis-ic") });
   });
   s.addText([
     { text: "cast: ", options: { bold: true, color: ACC } },
     { text: "FKT · kamera operatörü (helmet rig, elleri kadrajda)", options: { color: INK, breakLine: true } },
     { text: "2. ünite (insert): ", options: { bold: true, color: ACC } },
-    { text: "yükleme detayları, ekran ve gösterge, sürgülü kapılar, geri görüş ve masa, hızlandırılmış lastik, kum makrosu, geri park dış planı", options: { color: INK, breakLine: true } },
-    { text: "senaryo: ", options: { bold: true, color: ACC } },
-    { text: "Kameramız yine esnafımızın yardımcısıdır. Gün boyunca ellerimizi görür, baş hareketlerimizle sorularına cevap veririz. FKT Proace Cargo'yu denerken bir yandan da bizi sınar. Konuşmaları FKT'nın kendi yorumlarına yer bırakacak şekilde örnek olarak yazdık.", options: { color: SOFT, italic: true } },
-  ], { x: 0.5, y: 3.85, w: 9, h: 1.15, fontSize: 9.5, margin: 0, valign: "top", paraSpaceAfter: 3, isTextBox: true, objectName: "ozet" });
+    { text: "yükleme detayları, ekran ve gösterge, sürgülü kapılar, geri görüş ve masa, hızlandırılmış lastik, kum makrosu, geri park dış planı", options: { color: INK } },
+  ], { x: 0.5, y: 4.25, w: 9, h: 0.7, fontSize: 9, margin: 0, valign: "top", paraSpaceAfter: 2, isTextBox: true, fit: "shrink", objectName: "ozet" });
 }
 
 // ================= SAHNELER (çekim sırasıyla) =================
