@@ -25,7 +25,7 @@ const THEME = {
 const pres = new pptxgen();
 pres.layout = "LAYOUT_16x9"; // 10 x 5.625
 pres.theme = { headFontFace: THEME.headFontFace, bodyFontFace: THEME.bodyFontFace };
-pres.title = "Proace Cargo · FKT · Breakdown v0.2";
+pres.title = "Proace Cargo · FKT · Breakdown v0.3";
 pres.author = "fyz.fyi prodüksiyon";
 pres.company = "fyz.fyi";
 const C = pres.SchemeColor;
@@ -60,7 +60,7 @@ pres.defineSlideMaster({
   margin: [0.5, 0.5, 0.6, 0.5],
   objects: [
     { text: { text: "fyz(·)fyi", options: { x: 0.5, y: 5.13, w: 1.4, h: 0.28, fontSize: 9, color: SOFT, margin: 0 } } },
-    { text: { text: PROJ + " · breakdown v0.2 · set Tekirdağ", options: { x: 1.9, y: 5.13, w: 6.8, h: 0.28, fontSize: 8, color: SOFT, margin: 0 } } },
+    { text: { text: PROJ + " · breakdown v0.3 · set Tekirdağ", options: { x: 1.9, y: 5.13, w: 6.8, h: 0.28, fontSize: 8, color: SOFT, margin: 0 } } },
     { placeholder: { options: { name: "etiket", type: "body", x: 0.5, y: 0.3, w: 6, h: 0.28, fontSize: 10, color: ACC, margin: 0 }, text: "" } },
     { placeholder: { options: { name: "title", type: "title", x: 0.5, y: 0.55, w: 9, h: 0.6, fontSize: 24, bold: true, color: INK, margin: 0, valign: "top", align: "left" }, text: "" } },
   ],
@@ -156,6 +156,16 @@ function sayfala(items, ilkKapasite, ilkCpl, devamKapasite, devamCpl) {
   return sayfalar;
 }
 
+const TED = JSON.parse(fs.readFileSync(__dirname + "/tedarik.json", "utf8"));
+pres.addSection({ title: "Tedarik" });
+TED.forEach((g) => {
+  g.gruplar.forEach((gr, gi) => {
+    const s = icerik("Tedarik", `> kimden ne istenecek · ${g.kisa} · ${gi + 1}/${g.gruplar.length}`, `${g.kim} · ${gr.ad}`);
+    kart(s, 0.5, 1.25, 9, 3.7);
+    checklist(s, gr.maddeler, 0.7, 1.45, 8.6, 3.4, 13.5);
+  });
+});
+
 pres.addSection({ title: "Sahneler" });
 D.scenes.forEach((r) => {
   const [id, tanim, zaman, cast, props, teknik, post] = r;
@@ -249,7 +259,7 @@ for (let p = 0; p < D.qs.length; p += 8) {
 }
 
 (async () => {
-  const out = __dirname + "/Proace FKT breakdown v0.2.pptx";
+  const out = __dirname + "/Proace FKT breakdown v0.3.pptx";
   await pres.writeFile({ fileName: out });
   await applyTheme(out, THEME);
   console.log("ok");

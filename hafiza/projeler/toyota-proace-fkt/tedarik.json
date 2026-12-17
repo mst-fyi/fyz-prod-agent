@@ -1,0 +1,118 @@
+[
+  {
+    "kim": "Kuru temizlemeci (FKT)",
+    "kisa": "kuru temizlemeci",
+    "gruplar": [
+      {
+        "ad": "malzeme ve props",
+        "maddeler": [
+          "Askılı ütülü gömlekler, naylon kılıflı: kollara yığılacak + araçta asılacak kadar (2A, 3A, 5A)",
+          "Çok uzun, katlanmayan rulo halı: Smart Cargo'dan geçecek (3A, 7A)",
+          "Rulo halılar ve katlı yorganlar: aracı dolduracak kadar (3A)",
+          "Teslimat paketleri: paketli halı, temiz kıyafet poşetleri (5B, 7A)",
+          "Halı paspas + yedekleri: kum yüklenip silkelenecek (1A, 6C)",
+          "Halı fırçası (paspas), lastik fırçası, kova (1A, 3B, 6C)",
+          "Temiz beyaz bezler (3A, 6B)",
+          "Dükkân dekoru yerinde: ütü masası, buharlı ütü, askı rayları (2A)"
+        ]
+      },
+      {
+        "ad": "dükkân ve izinler",
+        "maddeler": [
+          "Dükkân içi ve önü çekim izni; çekim günleri dükkân kapalı mı açık mı",
+          "Dükkân önünde aracın park edip yükleme yapabileceği alan",
+          "Elektrik / priz kullanımı",
+          "Dükkân adı ve tabelasının filmde kullanım muvafakatnamesi",
+          "Teslimat adresleri (5 katlı apartman, dar sokak, son adres): gerçek müşteriler mi, izinleri kim alacak?"
+        ]
+      },
+      {
+        "ad": "FKT kişisel",
+        "maddeler": [
+          "Görüntü ve ses kullanım muvafakatnamesi",
+          "Ehliyet: Proace'i kendisi sürecek",
+          "Kendi iş kıyafeti / önlük + yedek (iki gün aynı görünüm)",
+          "Kendi telefonu: multimedya ekranına bağlanacak; kişisel bilgi görünmemeli",
+          "İki tam gün müsaitlik; sabah erken başlangıç, gün batımına kadar"
+        ]
+      }
+    ]
+  },
+  {
+    "kim": "Toyota",
+    "kisa": "toyota",
+    "gruplar": [
+      {
+        "ad": "araç",
+        "maddeler": [
+          "Proace Cargo: renk ve versiyon",
+          "Teslim: tarih, saat, Tekirdağ'da teslim yeri; iade; kaç gün (2 çekim + insert)",
+          "Yakıtı dolu, temiz teslim; yedek anahtar",
+          "Plaka: gerçek mi, kapatılacak mı",
+          "Sette teknisyen / teslim yetkilisi (donanım ve ekranlar için)"
+        ]
+      },
+      {
+        "ad": "donanım ve değer teyidi",
+        "maddeler": [
+          "Bu araçta çalışır mı: 180° arka kapı, sağ-sol sürgülü kapı, Smart Cargo",
+          "Bu araçta var mı: katlanabilir masa, ön yolcu koltuğu altı saklama (Smart Cargo ile birlikte?)",
+          "Multimedya ekranı ve telefon bağlantısı, 180° geri görüş kamerası",
+          "Şerit takip ve ön çarpışma uyarısı: sette demo modu var mı, yoksa post mu?",
+          "Yazılı teyit: 6,6 m³, 1.360 kg (sürücü hariç), Smart Cargo 116 cm",
+          "Garanti ON yasal yazı metni (10 yıl / 160.000 km, şartlar)"
+        ]
+      },
+      {
+        "ad": "kullanım izinleri",
+        "maddeler": [
+          "FKT'nin (gerçek esnaf) aracı sürmesi: sigorta kapsamı",
+          "Lastikleri kirletip yıkama (tekrarlı)",
+          "Yük alanına halı, yorgan, gömlek yükleme",
+          "Kabinde çay ve simit; kontrollü çay dökme",
+          "Paspas sahnesi aracın kendi paspasıyla mı çekilecek? Kum yüklenmesine izin",
+          "Uçmakdere'de toprak / manzara alanına park"
+        ]
+      }
+    ]
+  },
+  {
+    "kim": "fyz ekip",
+    "kisa": "fyz",
+    "gruplar": [
+      {
+        "ad": "kamera ve grip",
+        "maddeler": [
+          "Helmet rig + operatör: elleri kadrajda oynayacak",
+          "POV için geniş açı lens; helmet rig'e uygun hafif kamera; yedek batarya ve kart",
+          "Yolcu koltuğuna sabitlenecek kamera / rig (sürüş sahneleri)",
+          "Insert ünitesi: ikinci kamera, tripod, slider, makro lens",
+          "5C için yüksek açı: pole ya da yüksek nokta",
+          "Hızlandırılmış lastik için sabit tripod; 7C için takip aracı ya da yol kenarı kamera"
+        ]
+      },
+      {
+        "ad": "ses ve ışık",
+        "maddeler": [
+          "FKT'ye yaka mikrofonu (+ yedek), ses kayıtçı",
+          "Reflektör / difüzör (dış mekân)",
+          "Kabin içi küçük LED paneller, bataryalı ışıklar",
+          "Dükkân içi destek ışığı"
+        ]
+      },
+      {
+        "ad": "sanat, kostüm, prodüksiyon",
+        "maddeler": [
+          "Kum (temiz, yedekli): paspasa yedirilecek",
+          "Termos, iki çay bardağı, simit, peçete, ılık çay (yedek termos)",
+          "Kirli lastik hazırlığı (toz / çamur), durulama suyu, havlu",
+          "Markasızlaştırma bantları (ambalaj, etiket, ekran)",
+          "Operatör kostümü: iki gün aynı düz koyu üst, saat / yüzük yok",
+          "Açık renk pantolon 3–4 adet (çay lekesi) + lastik sahnesi ıslanma yedeği",
+          "İzinler: Tekirdağ belediyesi, Uçmakdere için Şarköy; muvafakatname formları",
+          "Ekip ulaşımı / konaklama, catering, ilk yardım"
+        ]
+      }
+    ]
+  }
+]

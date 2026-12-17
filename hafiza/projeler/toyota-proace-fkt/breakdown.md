@@ -1,6 +1,6 @@
 # Toyota – Proace Cargo "Esnaflar Test Ediyor // Freedom Kuru Temizleme" – Senaryo Breakdown
 
-Versiyon: v0.2 · Tarih: 2026-12-17 (v0.2: set Tekirdağ'da, FKT'nin dükkânı Tekirdağ'da; önceki v0.1 İstanbul varsayıyordu) · Senaryo versiyonu: Google Docs "Esnaflar Test Ediyor // Freedom Kuru Temizleme" (17.12.2026 okundu)
+Versiyon: v0.3 · Tarih: 2026-12-17 (v0.3: POV helmet rig'li kamera operatörü; tedarik: kuru temizleme malzemeleri FKT'den, araç Toyota'dan, ekip fyz'den. v0.2: set Tekirdağ'da, FKT'nin dükkânı Tekirdağ'da; önceki v0.1 İstanbul varsayıyordu) · Senaryo versiyonu: Google Docs "Esnaflar Test Ediyor // Freedom Kuru Temizleme" (17.12.2026 okundu)
 
 ## Özet ve varsayımlar
 
@@ -8,7 +8,7 @@ Tek film, gerçek bir esnafla (Freedom Kuru Temizleme sahibi, metinde FKT) bir i
 
 | Film | Ana karakter | Sahnedeki cast | Lokasyonlar | Ana ürün özellikleri |
 | --- | --- | --- | --- | --- |
-| 1 – Esnaflar Test Ediyor: Freedom Kuru Temizleme | FKT (gerçek esnaf) | FKT, "biz" (POV kamera / el dublörü) | FKT dükkânı ve önü (Tekirdağ), Tekirdağ içi yollar, dar sokak, 5 katlı apartman önü, son teslimat adresi, Uçmakdere manzaralı alan | 180° arka kapılar, 6,6 m³ hacim, 1.360 kg kapasite, Smart Cargo (116 cm), şerit takip, aktif fren destekli ön çarpışma uyarı, sağ-sol sürgülü kapılar, 180° geri görüş kamerası, katlanabilir masa, ön yolcu koltuğu altı saklama, Toyota Garanti ON |
+| 1 – Esnaflar Test Ediyor: Freedom Kuru Temizleme | FKT (gerçek esnaf) | FKT, "biz" (helmet rig'li kamera operatörü) | FKT dükkânı ve önü (Tekirdağ), Tekirdağ içi yollar, dar sokak, 5 katlı apartman önü, son teslimat adresi, Uçmakdere manzaralı alan | 180° arka kapılar, 6,6 m³ hacim, 1.360 kg kapasite, Smart Cargo (116 cm), şerit takip, aktif fren destekli ön çarpışma uyarı, sağ-sol sürgülü kapılar, 180° geri görüş kamerası, katlanabilir masa, ön yolcu koltuğu altı saklama, Toyota Garanti ON |
 
 Varsayımlar:
 - Açılış (1A, paspas silkeleme) hikâyenin sonundaki iddia sahnesinin (6C) ileri sarılmış hali; aynı lokasyonda (Uçmakdere) aynı seansta çekilir.
@@ -24,14 +24,14 @@ Varsayımlar:
 
 | # | Sahne | İç/Dış · Gün/Gece | Cast | Props / sanat | Teknik ve kamera | Post |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1A | Soğuk açılış: aracın başında FKT paspası uzatır, silkeleriz, fırça paspasa değecekken kesme (6C ile aynı an, ileri sarma) | Dış · Gün (park) | FKT, biz (el dublörü) | Araç halı paspası, kum (paspasa yedirilmiş), halı fırçası | POV rig; paspas için çoklu tekrar, her tekrarda kum yeniden yüklenir | Kesme noktası, açılış müziği |
+| 1A | Soğuk açılış: aracın başında FKT paspası uzatır, silkeleriz, fırça paspasa değecekken kesme (6C ile aynı an, ileri sarma) | Dış · Gün (park) | FKT, biz (helmet rig'li operatör) | Araç halı paspası, kum (paspasa yedirilmiş), halı fırçası | Helmet rig; paspas için çoklu tekrar, her tekrarda kum yeniden yüklenir | Kesme noktası, açılış müziği |
 | 1B | Başlık: "Esnaflar Test Ediyor @FreedomKuruTemizleme" | İç · Gün (grafik, çekim yok) | – (grafik) | – | – | Başlık grafiği / yazı animasyonu |
 | 2A | Dükkâna giriş, FKT bizi karşılar, kollarımıza ütülü gömlekler yüklenir, önümüzü göremeyiz | İç · Gün | FKT, biz | Askılı ütülü gömlekler (naylon kılıflı, çok sayıda), ütü masası, buharlı ütü, askı rayları | POV yürüyüş, dar mekân; gömlek yığını kadrajı kapatır (planlı geçiş) | – |
 | 3A | Dükkân önü: araç yanında halı ve yorganlar, arka kapılar açılır, yükleme; uzun halı ve Smart Cargo bölmesi; gömlekler asılır, yük sabitlenir; FKT temiz bezleri ön yolcu koltuğu altına koyar | Dış · Gün (park) | FKT, biz | Rulo halılar (biri çok uzun, katlanmaz), katlı yorganlar, askılı gömlekler, gömlek askı rayı/askılık, yük sabitleme kayışı, temiz beyaz bezler | POV; yorgan kaldırma = kadraj kapanma geçişleri (her geçişte araç biraz daha dolu: devamlılık), aracın içinden ve kabinden açılar | Geçiş kurgusu |
 | 3B | Lastik temizliği: FKT lastiğin yanağına parmak sürer, kova ve fırça bize verilir, yarım lastik, kalkarız, hızlandırılmış kalan lastikler | Dış · Gün (park) | FKT, biz | Kova, hafif sabunlu su, lastik fırçası, durulama suyu (hortum ya da ikinci kova), tozlu/kirli lastikler, havlu | POV alçak açı; "iki yarı aynı kadrajda" planı; hızlandırılmış için sabit kamera; zemin ıslanır | Hızlandırma (timelapse/speed ramp) |
 | 3C | Ürün insert'leri (yükleme): 180° açık arka kapılar ve dolu yük alanı; Smart Cargo kesiti; ön yolcu koltuğu altı bez detayı | Dış · Gün (park) | – (insert) | Dolu yük alanı düzeni (3A ile aynı), temiz bezler | Insert ünitesi, tripod/slider | Süperler: 180° kapılar • 6,6 m³ • 1.360 kg; Smart Cargo / 116 cm |
 | 4A | Yola çıkış: FKT telefonunu multimedya ekranına bağlar, Tekirdağ trafiğinde sürüş, yolcu koltuğundan FKT ve gösterge paneli | İç · Gün (hareket) | FKT | FKT'nin telefonu, kablo | Yolcu koltuğundan POV, araç içi sabitlenmiş kamera; gerçek trafikte FKT sürer | – |
-| 4B | Ürün insert'leri (sürüş): multimedya ekranında navigasyon, göstergede şerit takip ve ön çarpışma uyarısı | İç · Gün (hareket) | – (insert, el dublörü gerekebilir) | Navigasyon içeriği (markasız/örnek adres) | Insert ünitesi, makro; uyarılar sette tetiklenemeyebilir | Gösterge/ekran değişimi gerekebilir; süper: Şerit Takip Sistemi / Aktif Fren Destekli Ön Çarpışma Uyarı Sistemi |
+| 4B | Ürün insert'leri (sürüş): multimedya ekranında navigasyon, göstergede şerit takip ve ön çarpışma uyarısı | İç · Gün (hareket) | – (insert; gerekirse operatörün eli) | Navigasyon içeriği (markasız/örnek adres) | Insert ünitesi, makro; uyarılar sette tetiklenemeyebilir | Gösterge/ekran değişimi gerekebilir; süper: Şerit Takip Sistemi / Aktif Fren Destekli Ön Çarpışma Uyarı Sistemi |
 | 5A | Dar sokakta park, arka kapıya gitmeden yan sürgülü kapıdan gömlekleri alırız, halılar yerinde | Dış · Gün (park) | FKT, biz | Askılı gömlekler, arkada yerinde duran halı/yorgan | Dar sokak, POV; araç kaldırıma yakın park | – |
 | 5B | İkinci adres: 5 katlı apartman önü, arka kapılar açılır, ürünler çıkar, "Beşinci kat, asansör yok" şakası, binaya alttan bakış | Dış · Gün (park) | FKT, biz | Paketli halı, temiz kıyafet poşeti/askılar | POV; binaya alt açı (tilt up) | Süper: 180 derece açılan arka kapılar (3C'deki süperin tekrarı) |
 | 5C | Ürün insert'i: sağ ve sol sürgülü kapılar açık, üstten | Dış · Gün (park) | – (insert) | Yük alanı düzeni | Yüksek açı: crane/pole ya da yüksek nokta; iki kapı aynı kadrajda | Süper: Sağ ve sol sürgülü kapılar |
@@ -48,7 +48,7 @@ Varsayımlar:
 
 ### Casting
 - **FKT:** Freedom Kuru Temizleme'nin gerçek sahibi, oyuncu değil. Kamera önü rahatlığı için ön görüşme/test çekimi önerilir. Görüntü ve ses kullanım muvafakatnamesi (kendisi ve dükkânı için).
-- **"Biz" / el dublörü:** elleri ve kolları sürekli kadrajda. Kamera operatörü kendi elleriyle mi oynayacak, yoksa POV rig'li ayrı bir el dublörü mü olacak — karar gerekiyor. Kol/el görünümü bütün gün aynı kalmalı.
+- **"Biz" / kamera operatörü:** helmet rig takmış kamera operatörü; kadrajdaki eller onun (önceki: operatör mü el dublörü mü açık soruydu). Kol/el görünümü bütün gün aynı kalmalı; operatör hiç konuşmuyor.
 - **Precision sürücü:** 7C araç yolda planı için gerekebilir; FKT de sürebilir.
 - **Figüran:** senaryoda yok. Teslimat adreslerinde kapıyı açan müşteri görünecekse 2–3 figüran (açık soru).
 - 18 yaş altı oyuncu yok.
@@ -77,7 +77,7 @@ Varsayımlar:
 
 ### Makyaj ve saç
 - FKT: doğal, sadece parlama kontrolü; uzun gün ve dış mekân.
-- El dublörü: el bakımı, kol tüyü/dövme devamlılığı; lastik ve kum sonrası temizlik.
+- Operatörün elleri: el bakımı, kol tüyü/dövme devamlılığı; lastik ve kum sonrası temizlik.
 
 ### Lokasyon
 - Freedom Kuru Temizleme dükkânı (iç) ve önü (araç yanında yükleme alanı; kaldırım kullanımı). Adres: açık soru.
@@ -89,7 +89,7 @@ Varsayımlar:
 - İzinler: Tekirdağ'da sokak/kaldırım çekimi (ilgili belediye; önceki: İstanbul), Uçmakdere için Şarköy tarafı izni; özel mülk adresleri için mülk sahibi izni.
 
 ### Kamera ve grip
-- POV rig (göğüs ya da kafa montajı) — operatörün/el dublörünün elleri serbest kalmalı; alternatif: operatörün omzunun yanından el dublörü.
+- Helmet rig + operatör: elleri serbest, kadrajda oynar. Rig'e uygun hafif kamera, geniş açı lens, yedek batarya/kart; uzun gün için operatör molaları.
 - Araç içi: yolcu koltuğuna sabitlenmiş kamera (sürüş sahneleri), kabin içi dar alan için kompakt kamera/lens.
 - Insert ünitesi (3C, 4B, 5C, 6D, 7C): tripod, slider, makro lens (kum taneleri, gösterge), yüksek açı için pole/crane ya da yüksek nokta (5C).
 - Hızlandırılmış lastik temizliği için sabit kamera.
@@ -122,6 +122,82 @@ Varsayımlar:
 - Uzun halı taşıma: ağır yük, eldiven.
 - Ekip konaklaması / ulaşımı Tekirdağ'a göre; Uçmakdere yolculuğu ve dönüş saatleri.
 
+## Tedarik: kimden ne istenecek
+
+### Kuru temizlemeci (FKT)
+**malzeme ve props**
+- [ ] Askılı ütülü gömlekler, naylon kılıflı: kollara yığılacak + araçta asılacak kadar (2A, 3A, 5A)
+- [ ] Çok uzun, katlanmayan rulo halı: Smart Cargo'dan geçecek (3A, 7A)
+- [ ] Rulo halılar ve katlı yorganlar: aracı dolduracak kadar (3A)
+- [ ] Teslimat paketleri: paketli halı, temiz kıyafet poşetleri (5B, 7A)
+- [ ] Halı paspas + yedekleri: kum yüklenip silkelenecek (1A, 6C)
+- [ ] Halı fırçası (paspas), lastik fırçası, kova (1A, 3B, 6C)
+- [ ] Temiz beyaz bezler (3A, 6B)
+- [ ] Dükkân dekoru yerinde: ütü masası, buharlı ütü, askı rayları (2A)
+
+**dükkân ve izinler**
+- [ ] Dükkân içi ve önü çekim izni; çekim günleri dükkân kapalı mı açık mı
+- [ ] Dükkân önünde aracın park edip yükleme yapabileceği alan
+- [ ] Elektrik / priz kullanımı
+- [ ] Dükkân adı ve tabelasının filmde kullanım muvafakatnamesi
+- [ ] Teslimat adresleri (5 katlı apartman, dar sokak, son adres): gerçek müşteriler mi, izinleri kim alacak?
+
+**FKT kişisel**
+- [ ] Görüntü ve ses kullanım muvafakatnamesi
+- [ ] Ehliyet: Proace'i kendisi sürecek
+- [ ] Kendi iş kıyafeti / önlük + yedek (iki gün aynı görünüm)
+- [ ] Kendi telefonu: multimedya ekranına bağlanacak; kişisel bilgi görünmemeli
+- [ ] İki tam gün müsaitlik; sabah erken başlangıç, gün batımına kadar
+
+### Toyota
+**araç**
+- [ ] Proace Cargo: renk ve versiyon
+- [ ] Teslim: tarih, saat, Tekirdağ'da teslim yeri; iade; kaç gün (2 çekim + insert)
+- [ ] Yakıtı dolu, temiz teslim; yedek anahtar
+- [ ] Plaka: gerçek mi, kapatılacak mı
+- [ ] Sette teknisyen / teslim yetkilisi (donanım ve ekranlar için)
+
+**donanım ve değer teyidi**
+- [ ] Bu araçta çalışır mı: 180° arka kapı, sağ-sol sürgülü kapı, Smart Cargo
+- [ ] Bu araçta var mı: katlanabilir masa, ön yolcu koltuğu altı saklama (Smart Cargo ile birlikte?)
+- [ ] Multimedya ekranı ve telefon bağlantısı, 180° geri görüş kamerası
+- [ ] Şerit takip ve ön çarpışma uyarısı: sette demo modu var mı, yoksa post mu?
+- [ ] Yazılı teyit: 6,6 m³, 1.360 kg (sürücü hariç), Smart Cargo 116 cm
+- [ ] Garanti ON yasal yazı metni (10 yıl / 160.000 km, şartlar)
+
+**kullanım izinleri**
+- [ ] FKT'nin (gerçek esnaf) aracı sürmesi: sigorta kapsamı
+- [ ] Lastikleri kirletip yıkama (tekrarlı)
+- [ ] Yük alanına halı, yorgan, gömlek yükleme
+- [ ] Kabinde çay ve simit; kontrollü çay dökme
+- [ ] Paspas sahnesi aracın kendi paspasıyla mı çekilecek? Kum yüklenmesine izin
+- [ ] Uçmakdere'de toprak / manzara alanına park
+
+### fyz ekip
+**kamera ve grip**
+- [ ] Helmet rig + operatör: elleri kadrajda oynayacak
+- [ ] POV için geniş açı lens; helmet rig'e uygun hafif kamera; yedek batarya ve kart
+- [ ] Yolcu koltuğuna sabitlenecek kamera / rig (sürüş sahneleri)
+- [ ] Insert ünitesi: ikinci kamera, tripod, slider, makro lens
+- [ ] 5C için yüksek açı: pole ya da yüksek nokta
+- [ ] Hızlandırılmış lastik için sabit tripod; 7C için takip aracı ya da yol kenarı kamera
+
+**ses ve ışık**
+- [ ] FKT'ye yaka mikrofonu (+ yedek), ses kayıtçı
+- [ ] Reflektör / difüzör (dış mekân)
+- [ ] Kabin içi küçük LED paneller, bataryalı ışıklar
+- [ ] Dükkân içi destek ışığı
+
+**sanat, kostüm, prodüksiyon**
+- [ ] Kum (temiz, yedekli): paspasa yedirilecek
+- [ ] Termos, iki çay bardağı, simit, peçete, ılık çay (yedek termos)
+- [ ] Kirli lastik hazırlığı (toz / çamur), durulama suyu, havlu
+- [ ] Markasızlaştırma bantları (ambalaj, etiket, ekran)
+- [ ] Operatör kostümü: iki gün aynı düz koyu üst, saat / yüzük yok
+- [ ] Açık renk pantolon 3–4 adet (çay lekesi) + lastik sahnesi ıslanma yedeği
+- [ ] İzinler: Tekirdağ belediyesi, Uçmakdere için Şarköy; muvafakatname formları
+- [ ] Ekip ulaşımı / konaklama, catering, ilk yardım
+
 ## Risk kontrol listesi
 
 | Kategori | Durum | Açıklama | Önerilen çözüm | Sorumlu |
@@ -136,7 +212,7 @@ Varsayımlar:
 | Ürün iddiaları ve yasal yazılar | Var | Süper ve repliklerde: 180° arka kapılar, 6,6 m³ hacim, 1.360 kg taşıma (sürücü hariç), Smart Cargo 116 cm, şerit takip, aktif fren destekli ön çarpışma uyarı, sağ-sol sürgülü kapılar, 180° geri görüş kamerası, katlanabilir masa, ön yolcu koltuğu altı saklama, Garanti ON 10 yıl/160.000 km ("şartlarını sağladığında"). FKT'nin röportaj cevapları da Smart Cargo'dan söz ediyor. | Bütün değerler, çekilecek araç versiyonuna göre Toyota'dan yazılı teyit; Garanti ON yasal yazısı; FKT doğaçlama yapsa da özellik cümleleri onaylı metne sadık kalmalı, kurguda kontrol. | Mustafa, ajans, Toyota |
 | Üçüncü parti marka ve telif | Var | Freedom Kuru Temizleme gerçek işletme (adı ve tabelası görünüyor); dükkânda başka markalar, FKT'nin telefonu, termos/simit ambalajları, trafikteki araçlar, müzik. | İşletme kullanım muvafakatnamesi; props markasız; telefon ve ekranlarda logo kapatma; müzik lisansı. | Mustafa, sanat |
 | Ekran içerikleri ve VFX | Var | Multimedya navigasyonu, şerit takip ve ön çarpışma uyarı göstergeleri, geri görüş kamera görüntüsü. Uyarılar gerçek sürüşte güvenli tetiklenemeyebilir. | Toyota teknisyeniyle sette demo modu araştırılır; olmazsa post'ta ekran değişimi; ekran insert'leri ayrı ünite. | Mustafa, post (Rukan) |
-| Özel ekipman ve uçuş | Var | POV rig (göğüs/kafa montajı) ve araç içi kamera sabitleme; 5C için yüksek açı (pole/crane). Drone yok. | Kamera ekibiyle POV test çekimi; araç içi rig provası; yüksek açı için uygun nokta ya da pole. | Görkem, kamera ekibi |
+| Özel ekipman ve uçuş | Var | Helmet rig (operatörün elleri kadrajda) ve araç içi kamera sabitleme; 5C için yüksek açı (pole/crane). Drone yok. | Helmet rig ile test çekimi (ağırlık, açı, el kadrajı); araç içi rig provası; yüksek açı için uygun nokta ya da pole. | Görkem, kamera ekibi |
 | Dış ses ve seslendirme | Var | 7B'de sorular kamera arkasından soruluyor; "biz" hiç konuşmuyor. Sorular VO mu, ekranda yazı mı belli değil. | Karar sonrası: VO ise seslendirme ve metin onayı, yazı ise post grafiği. | Mustafa, ajans |
 | Araç | Var | Hero araç Proace Cargo; senaryoda kullanılan bütün donanım çalışır olmalı; lastik kirletme/temizleme tekrarları. | Toyota'dan araç talebi (renk, versiyon, donanım listesi), sete teslim ve teknisyen; lastik kirletme hazırlığı; yedek paspas. | Mustafa, Görkem |
 
@@ -144,7 +220,6 @@ Varsayımlar:
 
 - [ ] FKT'nin kendisi oyuncu olarak çekime hazır mı; ön görüşme/test çekimi yapılacak mı? Muvafakatname kimde?
 - [ ] Freedom Kuru Temizleme dükkânının çekim günü kapalı mı açık mı olacağı.
-- [ ] POV'deki eller kimin: kamera operatörü mü, rig'li el dublörü mü?
 - [ ] Proace Cargo'nun rengi ve versiyonu; 6,6 m³ ve 1.360 kg bu versiyonun değerleri mi?
 - [ ] Smart Cargo bölmesi ve "ön yolcu koltuğu altı saklama alanı" ikisi de ön yolcu koltuğu altında; ikisi aynı araçta birlikte var mı, sahnede çakışıyor mu?
 - [ ] Katlanabilir masa bu versiyonun donanımında var mı (kabinde çay sahnesi buna dayanıyor)?

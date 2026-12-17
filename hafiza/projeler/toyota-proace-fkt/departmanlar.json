@@ -2,7 +2,7 @@
   "Casting": [
     "FKT: gerçek esnaf, oyuncu değil; ön görüşme / test çekimi",
     "FKT ve dükkân için görüntü-ses muvafakatnamesi",
-    "POV elleri: operatör mü, rig'li el dublörü mü? (karar)",
+    "Kamera operatörü helmet rig'li; kadrajdaki eller onun",
     "Precision sürücü: 7C araç yolda planı için (gerekirse)",
     "Figüran: teslimat kapılarında müşteri görünecekse 2–3 kişi",
     "18 yaş altı oyuncu yok"
@@ -28,13 +28,13 @@
   ],
   "Kostüm": [
     "FKT: kendi iş kıyafeti mi? Tek görünüm, iki gün devamlılık + yedek",
-    "Eller: kol devamlılığı, saat/yüzük yok",
+    "Operatörün kolları: iki gün aynı üst, saat/yüzük yok",
     "Çay lekesi için aynı açık renk pantolondan 3–4 adet",
     "Lastik sahnesi için ıslanma yedeği"
   ],
   "Makyaj ve saç": [
     "FKT: doğal, parlama kontrolü (uzun dış mekân günü)",
-    "El dublörü: el bakımı, dövme/kıl devamlılığı, kum ve lastik sonrası temizlik"
+    "Operatörün elleri: el bakımı, dövme/kıl devamlılığı, kum ve lastik sonrası temizlik"
   ],
   "Lokasyon": [
     "Freedom Kuru Temizleme (Tekirdağ): iç + önü (yükleme, kaldırım)",
@@ -46,7 +46,7 @@
     "İzinler: Tekirdağ belediyesi, Uçmakdere için Şarköy, özel mülk sahipleri"
   ],
   "Kamera ve grip": [
-    "POV rig (göğüs / kafa), elleri serbest bırakmalı",
+    "Helmet rig + operatör: elleri serbest, kadrajda oynar",
     "Yolcu koltuğuna sabit kamera; kabin için kompakt kamera/lens",
     "Insert ünitesi: tripod, slider, makro (kum, gösterge)",
     "5C için yüksek açı: pole / crane / yüksek nokta",
