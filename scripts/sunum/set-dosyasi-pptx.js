@@ -90,6 +90,11 @@ function checklist(s, items, x, y, w, h, size = 11) {
   s.addText(runs, { x, y, w, h, fontSize: size, color: INK, margin: 0, valign: "top", isTextBox: true, fit: "shrink", objectName: nm("liste") });
 }
 
+function notlar(s, items, x, y, w, h, size) {
+  const runs = items.map((t, i) => ({ text: "· " + t, options: { breakLine: i < items.length - 1, paraSpaceAfter: 3 } }));
+  s.addText(runs, { x, y, w, h, fontSize: size, color: INK, margin: 0, valign: "top", isTextBox: true, fit: "shrink", objectName: nm("teknik") });
+}
+
 // ---------- Kısa sahne adları ----------
 const KISA = {
   "1A": "Açılış: paspas", "1B": "Başlık grafiği", "2A": "Dükkân, gömlek yığını",
@@ -271,6 +276,7 @@ const FLOW = [
   { id: "5B", saat: "16.50–17.05", yer: "YOL · apartman (müşteri evi yakını)", slot: "17.05–17.10 taşınma > dükkân (≈ 1 km)" },
   { id: "8A", saat: "17.10–17.30", yer: "DÜKKÂN ÖNÜ · SON IŞIK", pt: "gün batımı 17.44", slot: "17.30–18.15 toplanma, araç teslim hazırlığı · paydos 18.15" },
 ];
+const TEK = {"1A": ["helmet rig","yaka mik","dar kadraj (6C ile eşleşir)","her tekrarda kum yeniden"],"2A": ["helmet rig","yaka mik","iç destek ışığı"],"3A": ["helmet rig","yaka mik","araç içi + kabin açısı","devamlılık: yük doluluğu","3C insert: tripod / slider"],"3B": ["helmet rig, alçak açı","yaka mik","sabit kamera (hızlandırılmış)","zemin ıslanır"],"4A": ["yolcu koltuğu kamera","yaka mik","gerçek trafik","4B insert: ekran makro"],"6A": ["yolcu koltuğu kamera","yaka mik","6D insert: geri görüş ekranı","ekran yansıması"],"6B": ["helmet rig","yaka mik","dar kabin","kontrollü çay dökümü","yedek pantolon"],"6C": ["helmet rig","yaka mik","devamlılık: 1A ile aynı","insert: kum makro"],"7B": ["yolcu koltuğu kamera","yaka mik (FKT + soru)","uzun alım","7C insert: yol kenarı"],"7A": ["helmet rig","yaka mik"],"5A": ["helmet rig","yaka mik","5C: yüksek açı (pole / crane)"],"5B": ["helmet rig","yaka mik","tilt up"],"8A": ["helmet rig","yaka mik","son ışık: gün batımı 17.44"]};
 const SAHNE = Object.fromEntries(D.scenes.map((r) => [r[0], r]));
 const bosMu = (t) => /^[–-]\s*$/.test((t || "").trim()) || /^[–-]\s/.test((t || "").trim());
 function propsListe(t) { return bosMu(t) ? [] : t.split(/,\s*(?![^()]*\))/).map((x) => x.trim()).filter(Boolean); }
@@ -329,12 +335,10 @@ FLOW.forEach((f) => {
       } else {
         checklist(s, props, X + 0.1, ust + 0.3, W - 0.2, ph - 0.34, 8);
       }
-      const ty = ust + ph + 0.1, th = 5.0 - ty;
+      const ty = ust + ph + 0.1, th = Math.min(5.0 - ty, 0.42 + 0.2 * (TEK[f.id] || []).length);
       kart(s, X, ty, W, th);
       kutuBaslik(s, "teknik", X + 0.1, ty + 0.05, W - 0.2);
-      const runs = [{ text: tekP.join(" · ") || "–", options: { color: INK, breakLine: postP.length > 0 } }];
-      if (postP.length) runs.push({ text: "post: ", options: { bold: true, color: ACC } }, { text: postP.join(" · "), options: { color: INK } });
-      s.addText(runs, { x: X + 0.1, y: ty + 0.3, w: W - 0.2, h: th - 0.35, fontSize: 7.5, margin: 0, valign: "top", paraSpaceBefore: 3, isTextBox: true, fit: "shrink", objectName: nm("teknik") });
+      notlar(s, TEK[f.id] || [], X + 0.1, ty + 0.3, W - 0.2, Math.min(th - 0.35, 0.2 * (TEK[f.id] || []).length + 0.1), 8);
     }
   });
 });
