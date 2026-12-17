@@ -233,7 +233,7 @@ pres.addSection({ title: "Program" });
   const AW = 1.42, AG = 0.1, AH = 0.78;
   AKIS.forEach(([saat, yer, ne, cekim], i) => {
     const x = 0.5 + (i % 6) * (AW + AG), y = 2.4 + Math.floor(i / 6) * (AH + 0.1);
-    s.addShape(pres.shapes.RECTANGLE, { x, y, w: AW, h: AH, fill: { color: cekim ? CARD : BG }, line: cekim ? { type: "none" } : { color: CARD, width: 1 }, objectName: nm("akis-kart") });
+    s.addShape(pres.shapes.RECTANGLE, { x, y, w: AW, h: AH, fill: { color: CARD }, line: { type: "none" }, objectName: nm("akis-kart") });
     s.addText([
       { text: saat, options: { bold: true, color: ACC, fontSize: 8.5, breakLine: true } },
       { text: yer, options: { bold: true, color: INK, fontSize: 9, breakLine: true } },
