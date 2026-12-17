@@ -277,7 +277,7 @@ const FLOW = [
   { id: "7B", ek: ["7C"], saat: "16.55–17.25", yer: "YOL · dönüş" },
   { id: "8A", saat: "17.25–17.40", yer: "DÜKKÂN ÖNÜ · SON IŞIK" },
 ];
-const TEK = {"1A": ["helmet rig","yaka mik","açılış ve iddia aynı seans, aynı paspas","her tekrarda kum yeniden","insert: kum makro"],"2A": ["helmet rig","yaka mik"],"3A": ["helmet rig","yaka mik","araç içi + kabin açısı","devamlılık: yük doluluğu","insert: tripod / slider"],"3B": ["helmet rig, alçak açı","yaka mik","sabit kamera (hızlandırılmış)","zemin ıslanır"],"4A": ["yolcu koltuğu kamera","yaka mik","gerçek trafik","insert: ekran makro"],"6A": ["yolcu koltuğu kamera","yaka mik","insert: geri görüş ekranı","ekran yansıması"],"6B": ["helmet rig","yaka mik","dar kabin","kontrollü çay dökümü","yedek pantolon"],"6C": ["helmet rig","yaka mik","devamlılık: 1A ile aynı","insert: kum makro"],"7B": ["yolcu koltuğu kamera","yaka mik (FKT + soru)","röportaj 30 dk, sürüşte","yol takip: ilk 15 dk, prod aracı","Movmax + Osmo Pocket 3","arkada FX3 + 1 operatör"],"7A": ["helmet rig","yaka mik"],"5A": ["helmet rig","yaka mik","yüksek açı: pole / crane"],"5B": ["helmet rig","yaka mik","tilt up"],"8A": ["helmet rig","yaka mik","son ışık: gün batımı 17.44"]};
+const TEK = {"1A": ["helmet rig","yaka mik","açılış ve iddia aynı seans, aynı paspas","her tekrarda kum yeniden","insert: kum makro"],"2A": ["helmet rig","yaka mik"],"3A": ["helmet rig","yaka mik","araç içi + kabin açısı","devamlılık: yük doluluğu","insert: tripod / slider"],"3B": ["helmet rig, alçak açı","yaka mik","sabit kamera (hızlandırılmış)","zemin ıslanır"],"4A": ["yolcu koltuğu kamera","yaka mik","gerçek trafik","insert: ekran makro"],"6A": ["yolcu koltuğu kamera","yaka mik","insert: geri görüş ekranı","ekran yansıması"],"6B": ["helmet rig","yaka mik","dar kabin","kontrollü çay dökümü","yedek pantolon"],"6C": ["helmet rig","yaka mik","devamlılık: 1A ile aynı","insert: kum makro"],"7B": ["yolcu koltuğu kamera","yaka mik (FKT + soru)","röportaj 30 dk, sürüşte","yol takip: ilk 15 dk"],"7A": ["helmet rig","yaka mik"],"5A": ["helmet rig","yaka mik","yüksek açı: pole / crane"],"5B": ["helmet rig","yaka mik","tilt up"],"8A": ["helmet rig","yaka mik","son ışık: gün batımı 17.44"]};
 const SAHNE = Object.fromEntries(D.scenes.map((r) => [r[0], r]));
 const bosMu = (t) => /^[–-]\s*$/.test((t || "").trim()) || /^[–-]\s/.test((t || "").trim());
 function propsListe(t) { return bosMu(t) ? [] : t.split(/,\s*(?![^()]*\))/).map((x) => x.trim()).filter(Boolean); }
@@ -341,6 +341,12 @@ FLOW.forEach((f) => {
       kart(s, X, ty, W, th);
       kutuBaslik(s, "teknik", X + 0.1, ty + 0.05, W - 0.2);
       notlar(s, TEK[f.id] || [], X + 0.1, ty + 0.3, W - 0.2, Math.min(th - 0.35, 0.2 * (TEK[f.id] || []).length + 0.1), 8);
+      if (/hareket/.test(zaman)) {
+        const by = ty + th + 0.1, bh = 0.42 + 0.2 * 3;
+        kart(s, X, by, W, bh);
+        kutuBaslik(s, "b team", X + 0.1, by + 0.05, W - 0.2);
+        notlar(s, ["araç takip", "FX3", "Movmax + Osmo Pocket 3"], X + 0.1, by + 0.3, W - 0.2, bh - 0.35, 8);
+      }
     }
   });
 });
@@ -368,7 +374,7 @@ pres.addSection({ title: "Sonuç" });
       "Yolcu koltuğu kamera rig'i",
       "Insert ünitesi: 2. kamera, tripod, slider, makro, pole",
       "Yaka mikrofonu x2, ses kayıtçı",
-      "Yol takip: prod aracı, Movmax + Osmo Pocket 3, FX3 + 1 operatör",
+      "B team araç takip: FX3, Movmax + Osmo Pocket 3",
       "Kum, termos, 2 çay bardağı, simit, peçete",
       "Lastik kirletme, durulama suyu, havlu",
       "Markasızlaştırma bantları",
