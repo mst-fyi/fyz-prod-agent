@@ -220,86 +220,145 @@ pres.addSection({ title: "Program" });
   ], { x: 0.5, y: 3.5, w: 9, h: 1.4, fontSize: 11, margin: 0, valign: "top", paraSpaceAfter: 6, isTextBox: true, objectName: "ozet" });
 }
 
-// program tablosu
-const head = ["saat", "sahne", "plan", "teknik", "sanat / kostüm"].map((t) => ({ text: t, options: { bold: true, color: ACC } }));
-const PER = 7;
-for (let i = 0; i < P.length; i += PER) {
-  const s = slide(`> program · ${i / PER + 1}/${Math.ceil(P.length / PER)}`, P[i][0].split("–")[0] + " – " + P[Math.min(i + PER, P.length) - 1][0].split("–")[1], "Program");
-  const rows = [head];
-  P.slice(i, i + PER).forEach(([saat, sahne, plan, tek, san, tip]) => {
-    const blok = tip === "b";
-    const o = { fill: { color: blok ? PAL : BG } };
-    rows.push([
-      { text: saat, options: { ...o, bold: true, color: INK } },
-      { text: sahne, options: { ...o, bold: true, color: blok ? INK : ACC } },
-      { text: plan, options: { ...o, color: INK } },
-      { text: tek, options: { ...o, color: SOFT } },
-      { text: san, options: { ...o, color: SOFT } },
-    ]);
-  });
-  s.addTable(rows, {
-    x: 0.5, y: 1.25, w: 9, colW: [1.05, 0.85, 3.3, 1.95, 1.85], fontSize: 9, valign: "top",
-    border: { type: "solid", pt: 0.5, color: HEX.zaffre }, margin: [3, 4, 3, 4], objectName: nm("tablo"),
-  });
-}
-
-
 // ================= SAHNELER (çekim sırasıyla) =================
-const SIRA = [
-  ["2A","09.00–09.30","dükkân"],["3A","09.30–10.30","dükkân önü"],["3C","10.30–10.45","dükkân önü"],["3B","10.45–11.25","dükkân önü"],
-  ["4A","11.25–12.05","Uçmakdere yolu"],["4B","11.25–12.05","Uçmakdere yolu"],["6A","13.15–13.40","Uçmakdere"],["6D","13.25–13.40","Uçmakdere"],
-  ["6B","13.40–14.20","Uçmakdere"],["6C","14.20–14.55","Uçmakdere"],["1A","14.20–14.55","Uçmakdere, 6C ile"],["1B","post","grafik"],
-  ["7B","14.55–15.40","dönüş yolu"],["7C","15.40–15.50","dönüş yolu"],["7A","16.00–16.15","Sezer Tem"],["5A","16.25–16.45","müşteri evi"],
-  ["5C","16.25–16.45","müşteri evi"],["5B","16.45–17.00","apartman (scout)"],["8A","17.05–17.25","dükkân"],
+
+pres.defineSlideMaster({
+  title: "AKIS", background: { color: BG },
+  objects: [
+    { text: { text: "fyz(·)fyi", options: { x: 0.5, y: 5.13, w: 1.4, h: 0.28, fontSize: 9, color: SOFT, margin: 0 } } },
+    { text: { text: PROJ + " · set dosyası · 19.12.2026 · Tekirdağ", options: { x: 1.9, y: 5.13, w: 6.8, h: 0.28, fontSize: 8, color: SOFT, margin: 0 } } },
+  ],
+  slideNumber: { x: 9.0, y: 5.13, w: 0.5, h: 0.28, fontSize: 9, color: SOFT, align: "right" },
+});
+pres.defineSlideMaster({
+  title: "BLOK", background: { color: ELEC },
+  objects: [
+    { text: { text: "fyz(·)fyi", options: { x: 0.5, y: 5.13, w: 1.4, h: 0.28, fontSize: 9, color: INK, margin: 0 } } },
+    { text: { text: PROJ + " · set dosyası · 19.12.2026 · Tekirdağ", options: { x: 1.9, y: 5.13, w: 6.8, h: 0.28, fontSize: 8, color: INK, margin: 0 } } },
+  ],
+  slideNumber: { x: 9.0, y: 5.13, w: 0.5, h: 0.28, fontSize: 9, color: INK, align: "right" },
+});
+
+// Akış: çekim sırası. blok = hazırlık / taşınma / yemek; sahne = sahne sayfası
+const FLOW = [
+  { tip: "blok", saat: "07.00–09.00", baslik: "Sabah", satir: [
+    ["07.00–07.45", "Kahvaltı · Ramada Tekirdağ", ""],
+    ["07.45–08.00", "Çıkış > Dry Freedom Kuru Temizleme", ""],
+    ["08.00–09.00", "Dükkân: kamera + helmet rig testi, FKT yaka mikrofonu, dükkân ışığı, araç teslim kontrolü, lastik kirletme, yük hazırlığı", "yolcu koltuğu kamera montajı; insert ünitesi hazır"],
+    ["08.00–09.00", "Mustafa + reji mini scout: Sezer Tem ve müşteri evi", "park yeri, sürgülü kapı tarafı, 5 katlı bina, 16.00 sonrası güneş"],
+  ]},
+  { tip: "sahne", id: "2A", saat: "09.00–09.30", yer: "dükkân", pt: "iç destek ışığı" },
+  { tip: "sahne", id: "3A", saat: "09.30–10.30", yer: "dükkân önü", slot: "09.30 dışarı, arka kapılar · 09.50 yorgan geçişleri · 10.10 uzun halı, Smart Cargo, bezler" },
+  { tip: "sahne", id: "3C", saat: "10.30–10.45", yer: "dükkân önü", pt: "insert ünitesi + ana kamera" },
+  { tip: "sahne", id: "3B", saat: "10.45–11.25", yer: "dükkân önü", pt: "hızlandırılmış: insert ünitesi sabit kamera" },
+  { tip: "sahne", id: "4A", saat: "11.25–12.05", yer: "dükkân önü > Uçmakdere yolu", slot: "11.25 park: telefon multimedyaya · 11.35 yolda sürüş replikleri" },
+  { tip: "sahne", id: "4B", saat: "11.25–12.05", yer: "Uçmakdere yolu (insert)" },
+  { tip: "blok", saat: "12.05–13.15", baslik: "Uçmakdere'ye geçiş ve yemek", satir: [
+    ["12.05–12.30", "Uçmakdere'ye devam (yol toplam 55 dk)", "ekip aracı arkadan"],
+    ["12.30–13.15", "Öğle yemeği · Uçmakdere", ""],
+  ]},
+  { tip: "sahne", id: "6A", saat: "13.15–13.40", yer: "Uçmakdere", slot: "13.15 park halinde araçta telefon, çay teklifi · 13.25 manzaraya geri park, geri görüş ekranı" },
+  { tip: "sahne", id: "6D", saat: "13.25–13.40", yer: "Uçmakdere (insert ünitesi)", pt: "dıştan geri park; masa ve koltuk altı detayları 6C sırasında" },
+  { tip: "sahne", id: "6B", saat: "13.40–14.20", yer: "Uçmakdere · kabin içi" },
+  { tip: "sahne", id: "6C", saat: "14.20–14.55", yer: "Uçmakdere", pt: "1A aynı seansta; kum makrosu insert ünitesinde" },
+  { tip: "sahne", id: "1A", saat: "14.20–14.55", yer: "Uçmakdere · 6C ile aynı seans", pp: "1B başlık grafiği bu kesmeye gelir" },
+  { tip: "sahne", id: "7B", saat: "14.55–15.40", yer: "dönüş yolu", pt: "Uçmakdere'den 14.55'te çıkış" },
+  { tip: "sahne", id: "7C", saat: "15.40–15.50", yer: "dönüş yolu", sonra: "15.50–16.00 taşınma > Sezer Tem (dönüş 45 + 10 = 55 dk) · sanat yükü teslimat öncesine getirir" },
+  { tip: "sahne", id: "7A", saat: "16.00–16.15", yer: "Sezer Tem · halı teslimi", sonra: "16.15–16.25 taşınma > müşteri evi (≈ 3,4 km) · gömlekler ve paketler geri yüklenir" },
+  { tip: "sahne", id: "5A", saat: "16.25–16.45", yer: "müşteri evi sokağı" },
+  { tip: "sahne", id: "5C", saat: "16.25–16.45", yer: "müşteri evi (insert ünitesi)" },
+  { tip: "sahne", id: "5B", saat: "16.45–17.00", yer: "apartman · müşteri evi yakını (scout)", sonra: "17.00–17.05 taşınma > dükkân (≈ 1 km)" },
+  { tip: "sahne", id: "8A", saat: "17.05–17.25", yer: "dükkân · SON IŞIK", pt: "gün batımı 17.44, 19 dk pay", sonra: "17.25–18.15 toplanma: ekipman, araç kontrolü, Toyota'ya teslim hazırlığı, araç iç temizliği · paydos 18.15" },
 ];
 const SAHNE = Object.fromEntries(D.scenes.map((r) => [r[0], r]));
-pres.addSection({ title: "Sahneler" });
-SIRA.forEach(([sid, saat, yer]) => {
-  const r = SAHNE[sid];
+function sonrakiMetin(i) {
+  const f = FLOW[i];
+  if (f.sonra) return f.sonra;
+  const n = FLOW[i + 1];
+  if (!n) return "";
+  if (n.tip === "blok") return `${n.saat} · ${n.baslik.toLowerCase()}`;
+  return `${n.saat} · ${n.id} ${KISA[n.id]} · ${n.yer}`;
+}
+function baslikBandi(s, saat, yer, alt, baslik) {
+  s.addText(saat, { x: 0.5, y: 0.28, w: 3.1, h: 0.55, fontSize: 26, bold: true, color: ACC, margin: 0, valign: "middle", isTextBox: true, objectName: nm("saat") });
+  s.addText(yer, { x: 3.6, y: 0.28, w: 5.9, h: 0.55, fontSize: 18, bold: true, color: INK, margin: 0, valign: "middle", isTextBox: true, fit: "shrink", objectName: nm("yer") });
+  s.addText(baslik, { x: 0.5, y: 0.88, w: 5.6, h: 0.4, fontSize: 16, color: INK, margin: 0, valign: "middle", isTextBox: true, objectName: nm("baslik") });
+  s.addText(alt, { x: 6.1, y: 0.88, w: 3.4, h: 0.4, fontSize: 9, color: SOFT, margin: 0, align: "right", valign: "middle", isTextBox: true, objectName: nm("alt") });
+}
+function sonrakiSerit(s, metin) {
+  if (!metin) return;
+  s.addText([{ text: "sıradaki  ", options: { bold: true, color: ACC } }, { text: metin, options: { color: INK } }], {
+    x: 0.5, y: 4.8, w: 9, h: 0.26, fontSize: 9.5, margin: 0, valign: "middle", isTextBox: true, fit: "shrink", objectName: nm("siradaki") });
+}
+
+pres.addSection({ title: "Akış" });
+FLOW.forEach((f, i) => {
+  if (f.tip === "blok") {
+    const s = pres.addSlide({ masterName: "BLOK", sectionTitle: "Akış" });
+    s.addText(f.saat, { x: 0.5, y: 0.35, w: 9, h: 0.6, fontSize: 28, bold: true, color: INK, margin: 0, isTextBox: true, objectName: nm("blok-saat") });
+    s.addText(f.baslik, { x: 0.5, y: 0.95, w: 9, h: 0.45, fontSize: 18, color: INK, margin: 0, isTextBox: true, objectName: nm("blok-baslik") });
+    f.satir.forEach(([saat, ne, not], j) => {
+      const y = 1.65 + j * 0.72;
+      s.addText(saat, { x: 0.5, y, w: 1.6, h: 0.6, fontSize: 13, bold: true, color: INK, margin: 0, valign: "top", isTextBox: true, objectName: nm("b-saat") });
+      s.addText([{ text: ne, options: { color: INK, breakLine: !!not } }].concat(not ? [{ text: not, options: { color: SOFT, fontSize: 10 } }] : []), {
+        x: 2.2, y, w: 7.3, h: 0.66, fontSize: 13, margin: 0, valign: "top", isTextBox: true, fit: "shrink", objectName: nm("b-ne") });
+    });
+    s.addText([{ text: "sıradaki  ", options: { bold: true, color: INK } }, { text: sonrakiMetin(i), options: { color: INK } }], {
+      x: 0.5, y: 4.8, w: 9, h: 0.26, fontSize: 9.5, margin: 0, valign: "middle", isTextBox: true, objectName: nm("siradaki") });
+    return;
+  }
+  const r = SAHNE[f.id];
   const [id, tanim, zaman, cast, props, teknik, post] = r;
   const metin = SM[id] || [];
-  const sayfalar = sayfala(metin, 22, 56, 22, 110);
-  const etiket = `> ${saat} · ${yer} · ${zaman.replace(" · ", " ")} · kare ${kareAraligi(id)}`;
+  const sayfalar = sayfala(metin, 19, 56, 19, 110);
+  const alt = `${zaman.replace(" · ", " ")} · kare ${kareAraligi(id)}`;
   sayfalar.forEach((parca, pi) => {
     const devam = pi > 0;
-    const s = icerik("Sahneler", etiket, `${id} · ${KISA[id]}` + (devam ? ` (devam ${pi + 1}/${sayfalar.length})` : ""));
+    const s = pres.addSlide({ masterName: "AKIS", sectionTitle: "Akış" });
+    baslikBandi(s, f.saat, f.yer, alt, `${id} · ${KISA[id]}` + (devam ? ` (devam ${pi + 1}/${sayfalar.length})` : ""));
+    const Y = 1.42;
     if (!devam) {
-      // sol: senaryo ve replikler
-      kutuBaslik(s, "senaryo ve replikler" + (sayfalar.length > 1 ? ` · 1/${sayfalar.length}` : ""), 0.5, 1.22, 4.6);
-      s.addText(akisRuns(parca), { x: 0.5, y: 1.52, w: 4.6, h: 3.45, fontSize: 10, margin: 0, valign: "top", isTextBox: true, fit: "shrink", objectName: nm("akis") });
-      // sağ: ihtiyaçlar
+      let ust = Y;
+      if (f.slot) {
+        s.addText(f.slot, { x: 0.5, y: Y, w: 9, h: 0.25, fontSize: 9.5, color: ACC, margin: 0, isTextBox: true, fit: "shrink", objectName: nm("slot") });
+        ust = Y + 0.3;
+      }
+      kutuBaslik(s, "senaryo ve replikler" + (sayfalar.length > 1 ? ` · 1/${sayfalar.length}` : ""), 0.5, ust, 4.6);
+      s.addText(akisRuns(parca), { x: 0.5, y: ust + 0.28, w: 4.6, h: 4.7 - ust - 0.28, fontSize: 10, margin: 0, valign: "top", isTextBox: true, fit: "shrink", objectName: nm("akis") });
       const X = 5.3, W = 4.2;
-      kart(s, X, 1.22, W, 1.72);
-      kutuBaslik(s, "props / sanat", X + 0.15, 1.3, W - 0.3);
+      kart(s, X, ust, W, 1.62);
+      kutuBaslik(s, "props / sanat", X + 0.15, ust + 0.08, W - 0.3);
       if (/^[–-]/.test(props)) {
-        s.addText("Gerekmiyor", { x: X + 0.15, y: 1.6, w: W - 0.3, h: 0.3, fontSize: 10, color: SOFT, margin: 0, isTextBox: true, objectName: nm("props-yok") });
+        s.addText("Gerekmiyor", { x: X + 0.15, y: ust + 0.38, w: W - 0.3, h: 0.3, fontSize: 10, color: SOFT, margin: 0, isTextBox: true, objectName: nm("props-yok") });
       } else {
         const items = props.split(/,\s*(?![^()]*\))/).map((t) => t.trim()).filter(Boolean);
         if (items.length > 6) {
           const yari = Math.ceil(items.length / 2), cw = (W - 0.4) / 2;
-          checklist(s, items.slice(0, yari), X + 0.15, 1.58, cw, 1.3, 9.5);
-          checklist(s, items.slice(yari), X + 0.25 + cw, 1.58, cw, 1.3, 9.5);
+          checklist(s, items.slice(0, yari), X + 0.15, ust + 0.36, cw, 1.1, 9);
+          checklist(s, items.slice(yari), X + 0.25 + cw, ust + 0.36, cw, 1.1, 9);
         } else {
-          checklist(s, items, X + 0.15, 1.58, W - 0.3, 1.3, 10);
+          checklist(s, items, X + 0.15, ust + 0.36, W - 0.3, 1.22, 9.5);
         }
       }
-      kart(s, X, 3.02, W, 0.5, BG);
       s.addText([{ text: "cast  ", options: { bold: true, color: ACC } }, { text: cast, options: { color: INK } }], {
-        x: X, y: 3.02, w: W, h: 0.42, fontSize: 10, margin: 0, valign: "top", isTextBox: true, objectName: nm("cast") });
-      kart(s, X, 3.5, (W - 0.1) / 2, 1.45);
-      kutuBaslik(s, "teknik / kamera", X + 0.12, 3.58, (W - 0.1) / 2 - 0.2);
-      s.addText(teknik, { x: X + 0.12, y: 3.85, w: (W - 0.1) / 2 - 0.2, h: 1.05, fontSize: 8.5, color: INK, margin: 0, valign: "top", isTextBox: true, fit: "shrink", objectName: nm("teknik") });
-      const X2 = X + (W - 0.1) / 2 + 0.1;
-      kart(s, X2, 3.5, (W - 0.1) / 2, 1.45);
-      kutuBaslik(s, "post", X2 + 0.12, 3.58, (W - 0.1) / 2 - 0.2);
-      s.addText(post, { x: X2 + 0.12, y: 3.85, w: (W - 0.1) / 2 - 0.2, h: 1.05, fontSize: 8.5, color: INK, margin: 0, valign: "top", isTextBox: true, fit: "shrink", objectName: nm("post") });
+        x: X, y: ust + 1.67, w: W, h: 0.28, fontSize: 9.5, margin: 0, valign: "top", isTextBox: true, fit: "shrink", objectName: nm("cast") });
+      const ty = ust + 1.98, th = 4.7 - ty, hw = (W - 0.1) / 2;
+      kart(s, X, ty, hw, th);
+      kutuBaslik(s, "teknik / kamera", X + 0.12, ty + 0.07, hw - 0.2);
+      const tek = (f.pt ? f.pt + ". " : "") + teknik;
+      s.addText(tek, { x: X + 0.12, y: ty + 0.33, w: hw - 0.2, h: th - 0.4, fontSize: 8.5, color: INK, margin: 0, valign: "top", isTextBox: true, fit: "shrink", objectName: nm("teknik") });
+      const X2 = X + hw + 0.1;
+      kart(s, X2, ty, hw, th);
+      kutuBaslik(s, "post", X2 + 0.12, ty + 0.07, hw - 0.2);
+      const pst = (f.pp ? f.pp + ". " : "") + post;
+      s.addText(pst, { x: X2 + 0.12, y: ty + 0.33, w: hw - 0.2, h: th - 0.4, fontSize: 8.5, color: INK, margin: 0, valign: "top", isTextBox: true, fit: "shrink", objectName: nm("post") });
     } else {
-      kutuBaslik(s, `senaryo ve replikler · ${pi + 1}/${sayfalar.length}`, 0.5, 1.22, 9);
-      s.addText(akisRuns(parca), { x: 0.5, y: 1.52, w: 9, h: 3.45, fontSize: 10, margin: 0, valign: "top", isTextBox: true, fit: "shrink", objectName: nm("akis") });
+      kutuBaslik(s, `senaryo ve replikler · ${pi + 1}/${sayfalar.length}`, 0.5, Y, 9);
+      s.addText(akisRuns(parca), { x: 0.5, y: Y + 0.28, w: 9, h: 4.7 - Y - 0.28, fontSize: 10, margin: 0, valign: "top", isTextBox: true, fit: "shrink", objectName: nm("akis") });
     }
+    if (pi === sayfalar.length - 1) sonrakiSerit(s, sonrakiMetin(i));
   });
 });
-
 
 // ================= AÇIK SORULAR =================
 pres.addSection({ title: "Sonuç" });
