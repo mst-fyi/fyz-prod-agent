@@ -9,11 +9,11 @@ const THEME = {
 const pres = new pptxgen();
 pres.layout = "LAYOUT_16x9";
 pres.theme = { headFontFace: "Kode Mono", bodyFontFace: "Kode Mono" };
-pres.title = "Proace Cargo · FKT · Çekim programı v1";
+pres.title = "Proace Cargo · FKT · Çekim programı v2";
 pres.company = "fyz.fyi";
 const C = pres.SchemeColor;
 const BG = C.text1, INK = C.background1, SOFT = C.background2, ACC = C.accent1, CARD = C.accent5, PAL = C.accent4;
-const PROJ = "Toyota Proace Cargo · Esnaflar Test Ediyor // Freedom Kuru Temizleme · çekim programı v1 · Tekirdağ";
+const PROJ = "Toyota Proace Cargo · Esnaflar Test Ediyor // FKT · çekim programı v2 · 19.12.2026";
 
 pres.defineSlideMaster({
   title: "ICERIK", background: { color: BG }, margin: [0.5, 0.5, 0.6, 0.5],
@@ -36,38 +36,42 @@ function slide(etiket, baslik) {
 
 // [saat, sahne, plan, teknik, sanat, tip]  tip: c=çekim, b=blok
 const P = [
-  ["07.00–09.30", "HAZIRLIK", "Araç teslim kontrolü, helmet rig testi, FKT yaka mikrofonu, dükkân ışığı, lastik kirletme, yük hazırlığı", "Rig + geniş açı test; yolcu koltuğu kamera montajı; insert ünitesi hazır", "Gömlekler, halı/yorganlar araç yanında; lastikler kirli", "b"],
-  ["09.30–10.00", "2A", "Dükkâna giriş, FKT karşılar, kollarımıza gömlekler, önümüzü göremeyiz", "POV yürüyüş, gömlek yığını geçişi; iç destek ışığı", "Askılı gömlekler, ütü masası, askı rayları", "c"],
-  ["10.00–10.20", "3A", "Dışarı: halılar ve yorganlar, \"iki gömlek mi taşıyoruz?\", arka kapılar açılır", "POV; 180° arka kapı", "Rulo halılar, yorganlar", "c"],
-  ["10.20–10.40", "3A", "Yorgan yükleme geçişleri; \"hepsi tek seferde sığacak mı?\"", "Kadraj kapanma geçişleri, yük devamlılığı", "Yük sırası planlı", "c"],
-  ["10.40–11.00", "3A", "Uzun halı ve Smart Cargo; gömlekler asılır; bezler koltuk altına", "Kabin + yük alanı iki açı; bez detayı", "Uzun halı, askı rayı, kayış, beyaz bezler", "c"],
-  ["11.00–11.15", "3C", "Insert: 180° açık kapılar, dolu yük alanı, Smart Cargo'da halı", "Insert ünitesi + ana kamera", "Yük 3A sonu hali", "c"],
-  ["11.15–11.55", "3B", "Lastik: parmak, thumbs up, kova-fırça, yarım lastik, \"öbür yarısını kim yapacak?\"", "Alçak POV, iki yarı planı; hızlandırılmış: insert ünitesi", "Kova, sabunlu su, lastik fırçası, havlu", "c"],
-  ["11.55–12.05", "4A, 4B", "FKT telefonu multimedya ekranına bağlar, ilk adresi açar", "Park; ekran insert'i", "FKT telefonu, kablo", "c"],
-  ["12.05–12.35", "4A, 4B", "Uçmakdere yolunda sürüş: \"Benim günümün yarısı arabada geçiyor…\"; gösterge", "Yolcu koltuğu sabit kamera; araçta FKT + operatör", "–", "c"],
-  ["12.35–13.00", "TAŞINMA", "Uçmakdere'ye devam (yol toplam 55 dk)", "Ekip aracı arkadan", "–", "b"],
-  ["13.00–13.45", "YEMEK", "Öğle yemeği · Uçmakdere", "", "", "b"],
-  ["13.45–13.55", "6A", "Park halinde araçta: telefon kapanır, \"Gel, sana bir çay ısmarlayayım.\"", "Yolcu koltuğundan", "Uzun halı Smart Cargo'da (devamlılık)", "c"],
-  ["13.55–14.10", "6A, 6D", "Manzaraya geri park, geri görüş ekranı: \"Kameranın açısı bayağı genişmiş…\"", "Ekran insert'i; insert ünitesi dıştan", "–", "c"],
-  ["14.10–14.50", "6B", "Masa, çay, simit; çay dökülür, bezler, leke dersi; \"iddiaya girelim\"", "Kabin içi LED; ılık çay, kontrollü döküm", "Termos, 2 bardak, simit, bezler, açık renk pantolon x3–4", "c"],
-  ["14.50–15.25", "6C, 1A, 1B", "Paspas iddiası + soğuk açılış; fırça, kum makro, \"Eee? Hani tertemizdi bu?\"", "Makro: insert ünitesi; 1B post'ta", "Paspas + yedek, kum, halı fırçası", "c"],
-  ["15.25–16.10", "7B", "Dönüş yolu röportajı (sürüş), Garanti ON cevabı", "Yolcu koltuğundan uzun alım; alçalan güneş", "–", "c"],
-  ["16.10–16.20", "7C", "Araç yolda: yol kenarından geçiş planı", "Insert ünitesi önden kurar", "Araç dış temizliği", "c"],
-  ["16.20–16.30", "TAŞINMA", "Tekirdağ'a giriş, ilk teslimat adresi (dönüş 45 + 10 = 55 dk)", "Adresler dükkâna yakın olmalı", "Yük teslimat öncesi haline", "b"],
-  ["16.30–16.50", "5A, 5C", "Dar sokak: yan sürgülü kapıdan gömlekler; üstten iki kapı", "5C: pole/yüksek nokta", "Askılı gömlekler, arkada halılar", "c"],
-  ["16.50–17.05", "5B", "5 katlı apartman: \"Beşinci kat. Asansör yok.\" / \"Şaka şaka, var.\"", "Binaya alt açı", "Paketli halı, kıyafet poşetleri", "c"],
-  ["17.05–17.15", "7A", "Son adres: uzun halıyı birlikte indiririz", "POV iki kişi taşıma", "Uzun paketli halı", "c"],
-  ["17.15–17.35", "8A", "Dükkâna dönüş: \"İşe aldım seni.\" … \"Daha üç tane lastik var!\" kahkaha", "SON IŞIK: gün batımı ≈ 17.40 [?]", "Lastik fırçası, dükkân ışıkları açık", "c"],
-  ["17.35–18.30", "TOPLANMA", "Ekipman, araç kontrolü, Toyota'ya teslim hazırlığı", "", "Araç iç temizliği (çay, kum)", "b"],
+  ["07.00–07.45", "KAHVALTI", "Ramada Tekirdağ", "", "", "b"],
+  ["07.45–08.00", "TAŞINMA", "Otel > Dry Freedom Kuru Temizleme", "", "", "b"],
+  ["08.00–09.00", "HAZIRLIK", "Dükkân: kamera + helmet rig testi, FKT mikrofon, dükkân ışığı, araç kontrolü, lastik kirletme, yük. Mustafa + reji: mini scout (Sezer Tem, müşteri evi)", "Yolcu koltuğu kamera montajı; insert ünitesi hazır. Scout: park yeri, sürgülü kapı tarafı, 5 katlı bina, güneş yönü", "Gömlekler, halı/yorganlar araç yanında; lastikler kirli", "b"],
+  ["09.00–09.30", "2A", "Dükkâna giriş, FKT karşılar, kollarımıza gömlekler, önümüzü göremeyiz", "POV yürüyüş, gömlek yığını geçişi; iç destek ışığı", "Askılı gömlekler, ütü masası, askı rayları", "c"],
+  ["09.30–09.50", "3A", "Dışarı: halılar ve yorganlar, \"iki gömlek mi taşıyoruz?\", arka kapılar açılır", "POV; 180° arka kapı", "Rulo halılar, yorganlar", "c"],
+  ["09.50–10.10", "3A", "Yorgan yükleme geçişleri; \"hepsi tek seferde sığacak mı?\"", "Kadraj kapanma geçişleri, yük devamlılığı", "Yük sırası planlı", "c"],
+  ["10.10–10.30", "3A", "Uzun halı ve Smart Cargo; gömlekler asılır; bezler koltuk altına", "Kabin + yük alanı iki açı; bez detayı", "Uzun halı, askı rayı, kayış, beyaz bezler", "c"],
+  ["10.30–10.45", "3C", "Insert: 180° açık kapılar, dolu yük alanı, Smart Cargo'da halı", "Insert ünitesi + ana kamera", "Yük 3A sonu hali", "c"],
+  ["10.45–11.25", "3B", "Lastik: parmak, thumbs up, kova-fırça, yarım lastik, \"öbür yarısını kim yapacak?\"", "Alçak POV, iki yarı planı; hızlandırılmış: insert ünitesi", "Kova, sabunlu su, lastik fırçası, havlu", "c"],
+  ["11.25–11.35", "4A, 4B", "FKT telefonu multimedya ekranına bağlar, ilk adresi açar", "Park; ekran insert'i", "FKT telefonu, kablo", "c"],
+  ["11.35–12.05", "4A, 4B", "Uçmakdere yolunda sürüş: \"Benim günümün yarısı arabada geçiyor…\"; gösterge", "Yolcu koltuğu sabit kamera; araçta FKT + operatör", "–", "c"],
+  ["12.05–12.30", "TAŞINMA", "Uçmakdere'ye devam (yol toplam 55 dk)", "Ekip aracı arkadan", "–", "b"],
+  ["12.30–13.15", "YEMEK", "Öğle yemeği · Uçmakdere", "", "", "b"],
+  ["13.15–13.25", "6A", "Park halinde araçta: telefon kapanır, \"Gel, sana bir çay ısmarlayayım.\"", "Yolcu koltuğundan", "Uzun halı Smart Cargo'da (devamlılık)", "c"],
+  ["13.25–13.40", "6A, 6D", "Manzaraya geri park, geri görüş ekranı: \"Kameranın açısı bayağı genişmiş…\"", "Ekran insert'i; insert ünitesi dıştan", "–", "c"],
+  ["13.40–14.20", "6B", "Masa, çay, simit; çay dökülür, bezler, leke dersi; \"iddiaya girelim\"", "Kabin içi LED; ılık çay, kontrollü döküm", "Termos, 2 bardak, simit, bezler, açık renk pantolon x3–4", "c"],
+  ["14.20–14.55", "6C, 1A, 1B", "Paspas iddiası + soğuk açılış; fırça, kum makro, \"Eee? Hani tertemizdi bu?\"", "Makro: insert ünitesi; 1B post'ta", "Paspas + yedek, kum, halı fırçası", "c"],
+  ["14.55–15.40", "7B", "Dönüş yolu röportajı (sürüş), Garanti ON cevabı", "Yolcu koltuğundan uzun alım", "–", "c"],
+  ["15.40–15.50", "7C", "Araç yolda: yol kenarından geçiş planı", "Insert ünitesi önden kurar", "Araç dış temizliği", "c"],
+  ["15.50–16.00", "TAŞINMA", "Tekirdağ'a giriş > Sezer Tem (dönüş 45 + 10 = 55 dk)", "", "Yük teslimat öncesi haline", "b"],
+  ["16.00–16.15", "7A", "Sezer Tem, halı teslimi: uzun halıyı birlikte indiririz", "POV iki kişi taşıma", "Uzun paketli halı", "c"],
+  ["16.15–16.25", "TAŞINMA", "Sezer Tem > müşteri evi (≈ 3,4 km)", "", "Gömlekler ve paketler geri yüklenir", "b"],
+  ["16.25–16.45", "5A, 5C", "Müşteri evi sokağı: yan sürgülü kapıdan gömlekler; üstten iki kapı", "5C: pole/yüksek nokta", "Askılı gömlekler, arkada halılar", "c"],
+  ["16.45–17.00", "5B", "5 katlı apartman (müşteri evi yakını, scout): \"Beşinci kat. Asansör yok.\"", "Binaya alt açı", "Paketli halı, kıyafet poşetleri", "c"],
+  ["17.00–17.05", "TAŞINMA", "Müşteri evi > dükkân (≈ 1 km)", "", "", "b"],
+  ["17.05–17.25", "8A", "Dükkâna dönüş: \"İşe aldım seni.\" … \"Daha üç tane lastik var!\" kahkaha", "SON IŞIK: gün batımı 17.44", "Lastik fırçası, dükkân ışıkları açık", "c"],
+  ["17.25–18.15", "TOPLANMA", "Ekipman, araç kontrolü, Toyota'ya teslim hazırlığı", "", "Araç iç temizliği (çay, kum)", "b"],
 ];
 
 // 1. sayfa: künye
 {
-  const s = slide("> çekim programı v1 · taslak", "Tek gün · Tekirdağ");
+  const s = slide("> çekim programı v2 · taslak", "Cumartesi 19.12 · Tekirdağ");
   const bilgi = [
-    ["tarih", "[?]"], ["ekip set / kahvaltı", "06.30–07.00 · dükkân"], ["ilk motor", "09.30"],
-    ["öğle", "13.00–13.45 · Uçmakdere"], ["son sahne (8A)", "17.15–17.35"], ["gün batımı", "≈ 17.40–17.50 [?] tarihe göre"],
-    ["paydos", "18.30"], ["dükkân – Uçmakdere", "55 dk"],
+    ["tarih", "Cumartesi 19.12.2026"], ["kahvaltı / çıkış", "07.00 / 07.45 · Ramada"], ["dükkân · hazırlık", "08.00"],
+    ["ilk motor", "09.00"], ["öğle", "12.30–13.15 · Uçmakdere"], ["son sahne (8A)", "17.05–17.25"],
+    ["gün batımı", "17.44 (karanlık ≈ 18.15)"], ["paydos", "18.15"],
   ];
   bilgi.forEach(([k, v], i) => {
     const x = 0.5 + (i % 4) * 2.3, y = 1.3 + Math.floor(i / 4) * 1.05;
@@ -77,7 +81,7 @@ const P = [
   });
   s.addText([
     { text: "akış: ", options: { bold: true, color: ACC } },
-    { text: "sabah dükkân ve yükleme > gidiş yolu sürüş sahnesi > öğle ve Uçmakdere > dönüş yolu röportajı > son ışıkta teslimatlar ve dükkâna dönüş", options: { color: INK, breakLine: true } },
+    { text: "dükkân ve yükleme > gidiş yolu sürüş (55 dk) > Uçmakdere > dönüş röportajı > Sezer Tem > müşteri evi > son ışıkta dükkân", options: { color: INK, breakLine: true } },
     { text: "cast: ", options: { bold: true, color: ACC } },
     { text: "FKT · kamera operatörü (helmet rig, elleri kadrajda)", options: { color: INK, breakLine: true } },
     { text: "2. ünite (insert): ", options: { bold: true, color: ACC } },
@@ -87,7 +91,7 @@ const P = [
 
 // program tablosu
 const head = ["saat", "sahne", "plan", "teknik", "sanat / kostüm"].map((t) => ({ text: t, options: { bold: true, color: ACC } }));
-const PER = 6;
+const PER = 7;
 for (let i = 0; i < P.length; i += PER) {
   const s = slide(`> program · ${i / PER + 1}/${Math.ceil(P.length / PER)}`, P[i][0].split("–")[0] + " – " + P[Math.min(i + PER, P.length) - 1][0].split("–")[1]);
   const rows = [head];
@@ -109,7 +113,7 @@ for (let i = 0; i < P.length; i += PER) {
 }
 
 (async () => {
-  const out = __dirname + "/Proace FKT cekim programi v1.pptx";
+  const out = __dirname + "/Proace FKT cekim programi v2.pptx";
   await pres.writeFile({ fileName: out });
   await applyTheme(out, THEME);
   console.log("ok");
