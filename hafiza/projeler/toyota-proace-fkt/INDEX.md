@@ -7,6 +7,8 @@
 - **Breakdown:** [breakdown.md](breakdown.md) v0.3 (2026-12-17): helmet rig'li operatör; tedarik listeleri (FKT / Toyota / fyz). v0.2: set Tekirdağ'da, FKT'nin dükkânı Tekirdağ'da (önceki v0.1: İstanbul varsayımı). 19 sahne satırı, 2 gün + yarım gün insert, 17 açık soru.
 - **Set sunumu:** Proace FKT breakdown v0.3.pptx (başta 9 sayfa tedarik listesi) (fyz deep blue; sahne başına ihtiyaçlar + senaryo metni ve replikler). Sunum ve sahne-metin.json senaryo metni içerdiği için repoya girmez. Üreteç: scripts/sunum/breakdown-pptx.js
 
+- **Akış:** akis-v1.md (2026-12-17, taslak): tek gün Tekirdağ, ilk motor 09.30, dükkân–Uçmakdere 55 dk, 8A 17.15–17.35 (gün batımı ≈ 17.40 [?]). Set sunumu: Proace FKT cekim programi v1.pptx. Senaryo metni içerdiği için repoya girmez.
+
 ## Açık sorular (storyboard)
 - FKT'nin görünüşü (fotoğraf ya da tarif): karakter kartı şimdilik yer tutucu.
 - Proace Cargo rengi ve versiyonu: kartta beyaz yazıldı.
