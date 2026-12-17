@@ -262,7 +262,7 @@ const FLOW = [
     ["07.00–07.45", "Kahvaltı · Ramada Tekirdağ", ""],
     ["07.45–08.00", "Çıkış > Dry Freedom Kuru Temizleme", ""],
     ["08.00–09.00", "Dükkân: kamera + helmet rig testi, FKT yaka mikrofonu, araç teslim kontrolü, lastik kirletme, yük hazırlığı", "yolcu koltuğu kamera montajı; insert ünitesi hazır"],
-    ["08.00–09.00", "Mustafa + reji mini scout: Sezer Tem ve müşteri evi", "park yeri, sürgülü kapı tarafı, 5 katlı bina; güneş: müşteri evi 12.00, Sezer Tem 16.40"],
+    ["08.00–09.00", "Mustafa + Görkem + Kaan mini scout: teslimat noktalarını buluruz", "1. teslimat dar sokak, 2. teslimat 5 katlı apartman, 3. teslimat Sezer Tem; park yeri, sürgülü kapı tarafı"],
   ]},
   { id: "2A", saat: "09.00–09.25", yer: "DÜKKÂN ÖNÜ · içeride" },
   { id: "3A", ek: ["3C"], saat: "09.25–10.30", yer: "DÜKKÂN ÖNÜ" },
