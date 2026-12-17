@@ -39,10 +39,17 @@ Format örneği: `ornekler/storyboard/Toyota_RAV4_Stb.pdf`. Görsel dil ve promp
 - **Gerçek kişileri çizme.** Oyuncular seçilmiş olsa bile görsel promptlarında gerçek kişi isimleri kullanılmaz; karakter kartındaki tarif kullanılır.
 - **Ürün doğru görünmeli.** Ürün kartı müşterinin verdiği model ve renkle yazılır; emin değilsen açık soru olarak sor.
 
-## Görsel üretimi (OpenAI Images API)
+## Görsel üretimi (Higgsfield, GPT Image 2.6)
 
-- Script: `scripts/gorsel.py <kareler.json>`. Eksik kareleri üretir, `gorseller/<film>-<kare>.png` olarak kaydeder; sonra `pano.py` PDF'i görsellerle yeniden basar.
-- Önce `--deneme` ile kaç görsel üretileceğini ve promptları göster; Mustafa onaylayınca gerçek çalıştır (API ücretli).
-- Model: taslak için `gpt-image-2.6-flare` (varsayılan), son pano için `--model gpt-image-2.6-sunburst --kalite high`.
-- Anahtar: depo kökündeki `.env` dosyasında `OPENAI_API_KEY=` satırı (örnek: `.env.ornek`). `.env` gitignore'da. Anahtarı sohbete yapıştırtma, log'a yazma.
-- Tek kareyi yeniden üretmek: `--sadece 1-03 --yeniden`.
+Görseller şirketin Higgsfield hesabından, Higgsfield bağlantısıyla (`mcp__Higgsfield__*` araçları) üretilir. Ayrı OpenAI hesabı ya da anahtar gerekmez. Karar: `hafiza/kararlar/2026-12-17-storyboard-higgsfield.md`.
+
+1. **Fiyatı göster, onay al.** `estimate_image_cost` ile üretilecek kare sayısının toplam kredisini sor; Mustafa'ya kare sayısı + toplam kredi + kalan bakiye (`balance`) olarak göster. "Evet" demeden üretme (krediler şirketin).
+2. **Üret.** `generate_image_batch` ile 12'lik gruplar halinde. Her istek:
+   `model: gpt_image_2_6`, `quality: medium`, `resolution: 1k`, `aspect_ratio: 16:9`, `use_case: film_story`, `prompt`: `promptlar.md`'deki tam prompt (stil + karakter kartları + kare promptu). `index` olarak kare sırasını ver ve kare numarasıyla eşleştir.
+3. **Bekle ve göster.** `jobs_wait` (en fazla 12 iş, 15 sn), tamamlanınca bütün işleri tek bir `show_generation_by_ids` ile Mustafa'ya göster. Başarısız ya da `nsfw`/`ip_detected` dönen kareleri listele; prompt'u düzeltip yalnızca onları yeniden üret.
+4. **İndir ve diz.** Her işin `result_url`'ini `storyboard/gorseller/<film>-<kare>.png` adıyla indir (`curl -o`). Sonra `pano.py` ile PDF'i yeniden bas. İndirme için ortamın izinli alan adlarında `d8j0ntlcm91z4.cloudfront.net` olmalı; erişim reddedilirse Mustafa'ya bunu söyle ve görselleri Higgsfield'da bırak.
+5. **Tek kareyi yeniden üretmek** yine 1 kare fiyatıdır; Mustafa'ya söyleyerek yap.
+
+Maliyet (17 Ara 2026): kare başı 1 kredi, 40 karelik storyboard ≈ 40 kredi. Ucuz modeller (Z Image 0,15 kredi) denendi; kalite yetersiz bulundu.
+
+Yedek yol: `scripts/gorsel.py` doğrudan OpenAI API'si ile çalışır (anahtar ve api.openai.com erişimi gerekir); Higgsfield kullanılamazsa.

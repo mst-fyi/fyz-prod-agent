@@ -8,7 +8,7 @@ Kullanım:
   python3 gorsel.py <kareler.json> --yeniden       # var olanların üzerine yaz
   python3 gorsel.py <kareler.json> --model gpt-image-2.6-sunburst --kalite high
 
-Anahtar: OPENAI_API_KEY ortam değişkeni ya da depo kökündeki .env dosyası (OPENAI_API_KEY=...).
+Anahtar: bulut oturumunda ortamın network secret'ı (api.openai.com); yerelde OPENAI_API_KEY ya da .env.
 .env .gitignore'dadır; anahtar hiçbir zaman depoya, sohbete ya da log'a yazılmaz.
 Görseller pano.py'nin beklediği yere yazılır: <kareler.json klasörü>/gorseller/<film>-<kare>.png
 Sonra: python3 pano.py <kareler.json>  -> storyboard.pdf görsellerle yeniden basılır.
@@ -40,14 +40,16 @@ def anahtar_bul() -> str:
             for satir in env.read_text(encoding="utf-8").splitlines():
                 if satir.strip().startswith("OPENAI_API_KEY="):
                     return satir.split("=", 1)[1].strip().strip('"').strip("'")
-    raise SystemExit("OPENAI_API_KEY bulunamadı. Depo kökündeki .env dosyasına OPENAI_API_KEY=... satırını ekle "
-                     "(anahtarı sohbete yapıştırma).")
+    # Bulut oturumunda anahtar ortamın "network secret"ı olarak durur; proxy isteğe kendisi ekler.
+    return ""
 
 
 def uret(anahtar, model, kalite, prompt) -> bytes:
     govde = json.dumps({"model": model, "prompt": prompt, "n": 1, "size": BOYUT, "quality": kalite}).encode()
-    istek = urllib.request.Request(API, data=govde, method="POST", headers={
-        "Authorization": f"Bearer {anahtar}", "Content-Type": "application/json"})
+    basliklar = {"Content-Type": "application/json"}
+    if anahtar:
+        basliklar["Authorization"] = f"Bearer {anahtar}"
+    istek = urllib.request.Request(API, data=govde, method="POST", headers=basliklar)
     with urllib.request.urlopen(istek, timeout=300) as yanit:
         veri = json.loads(yanit.read())
     return base64.b64decode(veri["data"][0]["b64_json"])

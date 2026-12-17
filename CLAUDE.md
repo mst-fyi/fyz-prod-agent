@@ -38,7 +38,7 @@ Dil: her zaman Türkçe. Sektör terimleri (breakdown, call sheet, low loader, p
 |---|---|---|---|
 | 1 | `senaryo-breakdown` | Senaryoyu sahne sahne ve departman bazlı ihtiyaçlara ayırır, riskleri ve açık soruları çıkarır | Hazır (v0.1) |
 | 2 | `cekim-akisi` | Senaryodan fyz.fyi set programı formatında gün gün çekim akışı çıkarır; reji ekibine teslim edilen tek kaynak belge | Hazır (v0.1) |
-| 2b | `storyboard` | Senaryodan kare listesi, karakter kartları ve görsel promptları çıkarır; görselleri OpenAI Images API ile üretir (`gorsel.py`), fyz.fyi formatında storyboard PDF'i basar | Hazır (v0.2; API anahtarı bekleniyor) |
+| 2b | `storyboard` | Senaryodan kare listesi, karakter kartları ve görsel promptları çıkarır; görselleri şirketin Higgsfield hesabından GPT Image 2.6 ile üretir (kare başı 1 kredi, önce onay), fyz.fyi formatında storyboard PDF'i basar | Hazır (v0.3) |
 | 2c | `ppm-booklet` | Referans PPM booklet'i (sanat, kostüm, cast, mekan önerileri) | Yapılacak (final) |
 | 3 | `departman-brief` | Cast, kostüm, mekan, sanat, araç brief'lerini yazar (dış ekiplere giden taslaklar; Notion'dan önce) | Hazır (v0.1) |
 | 4 | `notion-kurulum` | Takvimi ve teslim listesini Mustafa'dan alır; sabit + senaryoya bağlı görevlerden ağacı çıkarır, önizler, onay sonrası Notion'a açar ve takibe ekler | Hazır (v0.2) |
@@ -72,7 +72,7 @@ Ana onay kapısı: breakdown, akış ve brief'ler hazırlandıktan sonra; reji e
 
 - `hafiza/`: kalıcı hafıza (ekip havuzu, tedarikçiler, lokasyonlar, projeler, kararlar)
 - `ornekler/`: fyz.fyi'nin gerçek breakdown, call sheet, brief örnekleri (gizli, repoya girmez)
-- `.env`: API anahtarları (OPENAI_API_KEY); repoya girmez, örnek `.env.ornek`
+- `.env`: yedek API anahtarları (OPENAI_API_KEY, Higgsfield kullanılamazsa); repoya girmez, örnek `.env.ornek`
 - `.claude/skills/`: her aşamanın talimatları
 - `.claude/agents/`: departman agent'ları (sonraki aşama)
 - `evals/`: skill'leri geçmiş gerçek işlerle test eden vakalar
