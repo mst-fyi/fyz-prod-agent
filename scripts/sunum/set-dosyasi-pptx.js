@@ -267,15 +267,15 @@ const FLOW = [
   { id: "2A", saat: "09.00–09.25", yer: "DÜKKÂN ÖNÜ · içeride" },
   { id: "3A", ek: ["3C"], saat: "09.25–10.30", yer: "DÜKKÂN ÖNÜ" },
   { id: "3B", saat: "10.30–11.05", yer: "DÜKKÂN ÖNÜ" },
-  { id: "4A", ek: ["4B"], saat: "11.05–11.35", yer: "YOL · Tekirdağ içi" },
+  { id: "4A", bteam: true, ek: ["4B"], saat: "11.05–11.35", yer: "YOL · Tekirdağ içi" },
   { id: "5A", ek: ["5C"], teslim: 1, saat: "11.40–11.55", yer: "MÜŞTERİ EVİ" },
-  { id: "5B", teslim: 2, saat: "11.55–12.10", yer: "MÜŞTERİ EVİ · 5 katlı apartman" },
-  { id: "6A", ek: ["6D"], saat: "13.55–14.15", yer: "UÇMAKDERE" },
+  { id: "5B", bteam: true, teslim: 2, saat: "11.55–12.10", yer: "MÜŞTERİ EVİ · 5 katlı apartman" },
+  { id: "6A", bteam: true, ek: ["6D"], saat: "13.55–14.15", yer: "UÇMAKDERE" },
   { id: "6B", saat: "14.15–14.50", yer: "UÇMAKDERE · kabin içi" },
   { id: "1A", ek: ["6C"], kisa: "Açılış + paspas iddiası", ayni: true, props: ["araç paspası (yedekli)", "kum (paspasa yedirilmiş)", "halı fırçası", "ilk silkelemenin kum öbeği"], saat: "14.50–15.45", yer: "UÇMAKDERE" },
-  { id: "7A", teslim: 3, saat: "16.40–16.55", yer: "SEZER TEM" },
-  { id: "7B", ek: ["7C"], saat: "16.55–17.25", yer: "YOL · dönüş" },
-  { id: "8A", saat: "17.25–17.40", yer: "DÜKKÂN ÖNÜ · SON IŞIK" },
+  { id: "7A", bteam: true, teslim: 3, saat: "16.40–16.55", yer: "SEZER TEM" },
+  { id: "7B", bteam: true, ek: ["7C"], saat: "16.55–17.25", yer: "YOL · dönüş" },
+  { id: "8A", bteam: true, saat: "17.25–17.40", yer: "DÜKKÂN ÖNÜ · SON IŞIK" },
 ];
 const TEK = {"1A": ["helmet rig","yaka mik","açılış ve iddia aynı seans, aynı paspas","her tekrarda kum yeniden","insert: kum makro"],"2A": ["helmet rig","yaka mik"],"3A": ["helmet rig","yaka mik","araç içi + kabin açısı","devamlılık: yük doluluğu","insert: tripod / slider"],"3B": ["helmet rig, alçak açı","yaka mik","sabit kamera (hızlandırılmış)","zemin ıslanır"],"4A": ["yolcu koltuğu kamera","yaka mik","gerçek trafik","insert: ekran makro"],"6A": ["yolcu koltuğu kamera","yaka mik","insert: geri görüş ekranı","ekran yansıması"],"6B": ["helmet rig","yaka mik","dar kabin","kontrollü çay dökümü","yedek pantolon"],"6C": ["helmet rig","yaka mik","devamlılık: 1A ile aynı","insert: kum makro"],"7B": ["yolcu koltuğu kamera","yaka mik (FKT + soru)","röportaj 30 dk, sürüşte","yol takip: ilk 15 dk"],"7A": ["helmet rig","yaka mik"],"5A": ["helmet rig","yaka mik","yüksek açı: pole / crane"],"5B": ["helmet rig","yaka mik","tilt up"],"8A": ["helmet rig","yaka mik","son ışık: gün batımı 17.44"]};
 const SAHNE = Object.fromEntries(D.scenes.map((r) => [r[0], r]));
@@ -341,7 +341,7 @@ FLOW.forEach((f) => {
       kart(s, X, ty, W, th);
       kutuBaslik(s, "teknik", X + 0.1, ty + 0.05, W - 0.2);
       notlar(s, TEK[f.id] || [], X + 0.1, ty + 0.3, W - 0.2, Math.min(th - 0.35, 0.2 * (TEK[f.id] || []).length + 0.1), 8);
-      if (/hareket/.test(zaman)) {
+      if (f.bteam) {
         const by = ty + th + 0.1, bh = 0.42 + 0.2 * 3;
         kart(s, X, by, W, bh);
         kutuBaslik(s, "b team", X + 0.1, by + 0.05, W - 0.2);
