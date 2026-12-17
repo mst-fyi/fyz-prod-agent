@@ -216,7 +216,9 @@ pres.addSection({ title: "Program" });
     { text: "cast: ", options: { bold: true, color: ACC } },
     { text: "FKT · kamera operatörü (helmet rig, elleri kadrajda)", options: { color: INK, breakLine: true } },
     { text: "2. ünite (insert): ", options: { bold: true, color: ACC } },
-    { text: "3C, 4B, 5C, 6D, 7C, hızlandırılmış lastik, kum makrosu, geri park dış planı", options: { color: INK } },
+    { text: "3C, 4B, 5C, 6D, 7C, hızlandırılmış lastik, kum makrosu, geri park dış planı", options: { color: INK, breakLine: true } },
+    { text: "senaryo: ", options: { bold: true, color: ACC } },
+    { text: "Kameramız yine esnafımızın yardımcısıdır. Gün boyunca ellerimizi görür, baş hareketlerimizle sorularına cevap veririz. FKT Proace Cargo'yu denerken bir yandan da bizi sınar. Konuşmaları FKT'nın kendi yorumlarına yer bırakacak şekilde örnek olarak yazdık.", options: { color: SOFT, italic: true } },
   ], { x: 0.5, y: 3.5, w: 9, h: 1.4, fontSize: 11, margin: 0, valign: "top", paraSpaceAfter: 6, isTextBox: true, objectName: "ozet" });
 }
 
@@ -309,51 +311,42 @@ FLOW.forEach((f, i) => {
   const r = SAHNE[f.id];
   const [id, tanim, zaman, cast, props, teknik, post] = r;
   const metin = SM[id] || [];
-  const sayfalar = sayfala(metin, 19, 56, 19, 110);
+  const sayfalar = sayfala(metin, 15, 60, 15, 94);
   const alt = `${zaman.replace(" · ", " ")} · kare ${kareAraligi(id)}`;
   sayfalar.forEach((parca, pi) => {
     const devam = pi > 0;
     const s = pres.addSlide({ masterName: "AKIS", sectionTitle: "Akış" });
     baslikBandi(s, f.saat, f.yer, alt, `${id} · ${KISA[id]}` + (devam ? ` (devam ${pi + 1}/${sayfalar.length})` : ""));
     const Y = 1.42;
+    let ust = Y;
+    if (f.slot && !devam) {
+      s.addText(f.slot, { x: 0.5, y: Y, w: 9, h: 0.25, fontSize: 9.5, color: ACC, margin: 0, isTextBox: true, fit: "shrink", objectName: nm("slot") });
+      ust = Y + 0.3;
+    }
+    const SW = devam ? 9 : 6.0;
+    kutuBaslik(s, "senaryo ve replikler" + (sayfalar.length > 1 ? ` · ${pi + 1}/${sayfalar.length}` : ""), 0.5, ust, SW);
+    s.addText(akisRuns(parca), { x: 0.5, y: ust + 0.28, w: SW, h: 4.72 - ust - 0.28, fontSize: 11.5, margin: 0, valign: "top", isTextBox: true, fit: "shrink", objectName: nm("akis") });
     if (!devam) {
-      let ust = Y;
-      if (f.slot) {
-        s.addText(f.slot, { x: 0.5, y: Y, w: 9, h: 0.25, fontSize: 9.5, color: ACC, margin: 0, isTextBox: true, fit: "shrink", objectName: nm("slot") });
-        ust = Y + 0.3;
-      }
-      kutuBaslik(s, "senaryo ve replikler" + (sayfalar.length > 1 ? ` · 1/${sayfalar.length}` : ""), 0.5, ust, 4.6);
-      s.addText(akisRuns(parca), { x: 0.5, y: ust + 0.28, w: 4.6, h: 4.7 - ust - 0.28, fontSize: 10, margin: 0, valign: "top", isTextBox: true, fit: "shrink", objectName: nm("akis") });
-      const X = 5.3, W = 4.2;
-      kart(s, X, ust, W, 1.62);
-      kutuBaslik(s, "props / sanat", X + 0.15, ust + 0.08, W - 0.3);
-      if (/^[–-]/.test(props)) {
-        s.addText("Gerekmiyor", { x: X + 0.15, y: ust + 0.38, w: W - 0.3, h: 0.3, fontSize: 10, color: SOFT, margin: 0, isTextBox: true, objectName: nm("props-yok") });
+      const X = 6.7, W = 2.8;
+      const items = /^[–-]/.test(props) ? [] : props.split(/,\s*(?![^()]*\))/).map((t) => t.trim()).filter(Boolean);
+      // props
+      kart(s, X, ust, W, 1.58);
+      kutuBaslik(s, "props / sanat", X + 0.1, ust + 0.06, W - 0.2);
+      if (!items.length) {
+        s.addText("Gerekmiyor", { x: X + 0.1, y: ust + 0.32, w: W - 0.2, h: 0.25, fontSize: 8.5, color: SOFT, margin: 0, isTextBox: true, objectName: nm("props-yok") });
       } else {
-        const items = props.split(/,\s*(?![^()]*\))/).map((t) => t.trim()).filter(Boolean);
-        if (items.length > 6) {
-          const yari = Math.ceil(items.length / 2), cw = (W - 0.4) / 2;
-          checklist(s, items.slice(0, yari), X + 0.15, ust + 0.36, cw, 1.1, 9);
-          checklist(s, items.slice(yari), X + 0.25 + cw, ust + 0.36, cw, 1.1, 9);
-        } else {
-          checklist(s, items, X + 0.15, ust + 0.36, W - 0.3, 1.22, 9.5);
-        }
+        checklist(s, items, X + 0.1, ust + 0.32, W - 0.2, 1.22, items.length > 6 ? 7.5 : 8.5);
       }
       s.addText([{ text: "cast  ", options: { bold: true, color: ACC } }, { text: cast, options: { color: INK } }], {
-        x: X, y: ust + 1.67, w: W, h: 0.28, fontSize: 9.5, margin: 0, valign: "top", isTextBox: true, fit: "shrink", objectName: nm("cast") });
-      const ty = ust + 1.98, th = 4.7 - ty, hw = (W - 0.1) / 2;
-      kart(s, X, ty, hw, th);
-      kutuBaslik(s, "teknik / kamera", X + 0.12, ty + 0.07, hw - 0.2);
+        x: X, y: ust + 1.63, w: W, h: 0.28, fontSize: 8.5, margin: 0, valign: "top", isTextBox: true, fit: "shrink", objectName: nm("cast") });
+      const kalan = 4.72 - (ust + 1.95), kh = (kalan - 0.08) / 2;
       const tek = (f.pt ? f.pt + ". " : "") + teknik;
-      s.addText(tek, { x: X + 0.12, y: ty + 0.33, w: hw - 0.2, h: th - 0.4, fontSize: 8.5, color: INK, margin: 0, valign: "top", isTextBox: true, fit: "shrink", objectName: nm("teknik") });
-      const X2 = X + hw + 0.1;
-      kart(s, X2, ty, hw, th);
-      kutuBaslik(s, "post", X2 + 0.12, ty + 0.07, hw - 0.2);
       const pst = (f.pp ? f.pp + ". " : "") + post;
-      s.addText(pst, { x: X2 + 0.12, y: ty + 0.33, w: hw - 0.2, h: th - 0.4, fontSize: 8.5, color: INK, margin: 0, valign: "top", isTextBox: true, fit: "shrink", objectName: nm("post") });
-    } else {
-      kutuBaslik(s, `senaryo ve replikler · ${pi + 1}/${sayfalar.length}`, 0.5, Y, 9);
-      s.addText(akisRuns(parca), { x: 0.5, y: Y + 0.28, w: 9, h: 4.7 - Y - 0.28, fontSize: 10, margin: 0, valign: "top", isTextBox: true, fit: "shrink", objectName: nm("akis") });
+      [["teknik / kamera", tek, ust + 1.95], ["post", pst, ust + 1.95 + kh + 0.08]].forEach(([bas, met, yy]) => {
+        kart(s, X, yy, W, kh);
+        kutuBaslik(s, bas, X + 0.1, yy + 0.05, W - 0.2);
+        s.addText(met, { x: X + 0.1, y: yy + 0.3, w: W - 0.2, h: kh - 0.34, fontSize: 7.5, color: INK, margin: 0, valign: "top", isTextBox: true, fit: "shrink", objectName: nm(bas) });
+      });
     }
     if (pi === sayfalar.length - 1) sonrakiSerit(s, sonrakiMetin(i));
   });
