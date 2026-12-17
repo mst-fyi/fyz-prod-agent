@@ -9,7 +9,8 @@
 
 - **Akış:** akis-v1.md (2026-12-17, taslak): tek gün Tekirdağ, ilk motor 09.30, dükkân–Uçmakdere 55 dk, 8A 17.15–17.35 (gün batımı ≈ 17.40 [?]). Set sunumu: Proace FKT cekim programi v1.pptx.
 - **Akış v2:** akis-v2.md (2026-12-17): Cumartesi 19.12.2026; Ramada Tekirdağ (07.00 kahvaltı, 07.45 çıkış), 08.00 dükkân hazırlık + mini scout, 09.00 motor; lokasyonlar: Dry Freedom Kuru Temizleme (40.9894, 27.5557), Sezer Tem halı teslimi (40.9831, 27.5276), müşteri evi (40.9872, 27.5672), Uçmakdere; 8A 17.05–17.25, gün batımı 17.44. Set sunumu: Proace FKT cekim programi v2.pptx.
-- **Set dosyası (birleşik):** Proace FKT set dosyasi 19.12.pptx (2026-12-17): künye + program, çekim sırasıyla sahne sayfaları (senaryo, replik, props, teknik, post), açık sorular, en sonda tek sayfa ihtiyaçlar (fyz.fyi / kuru temizlemeci / Toyota). Üreteç: scripts/sunum/set-dosyasi-pptx.js Senaryo metni içerdiği için repoya girmez.
+- **Akış v3:** akis-v3.md (2026-12-17): üç blok (dükkân önü, yol, Uçmakdere); gidiş yolu 11.25–12.30 tek blok; öğle 12.30–13.45; Uçmakdere 13.45–15.15; dönüş 15.15–16.10 (7C ana araç durmadan insert ünitesinde); Sezer Tem 16.10, müşteri evi 16.35–17.05; 8A 17.10–17.30.
+- **Set dosyası (birleşik, akış v3):** Proace FKT set dosyasi 19.12.pptx (2026-12-17): künye + program, çekim sırasıyla sahne sayfaları (senaryo, replik, props, teknik, post), açık sorular, en sonda tek sayfa ihtiyaçlar (fyz.fyi / kuru temizlemeci / Toyota). Üreteç: scripts/sunum/set-dosyasi-pptx.js Senaryo metni içerdiği için repoya girmez.
 
 ## Açık sorular (storyboard)
 - FKT'nin görünüşü (fotoğraf ya da tarif): karakter kartı şimdilik yer tutucu.
