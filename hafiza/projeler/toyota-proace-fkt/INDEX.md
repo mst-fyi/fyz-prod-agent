@@ -22,3 +22,4 @@
 
 ## Sıradaki adım
 Mustafa breakdown'ı ve açık soruları gözden geçirecek. Sonra: çekim akışı (cekim-akisi), departman brief'leri, onay sonrası storyboard görselleri (53 kare ≈ 53 kredi).
+- 2026-12-17 (Mustafa): ışık yok (iç destek ışığı, reflektör, LED çıkarıldı). 7C yol takip: prod aracına Movmax + Osmo Pocket 3, arkada FX3 + 1 operatör. "Insert ünitesinin aracı ayrı mı" sorusu kapandı.

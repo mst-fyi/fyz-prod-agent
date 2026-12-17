@@ -102,7 +102,7 @@ const KISA = {
   "4A": "Yola çıkış, sürüş", "4B": "Insert: ekran ve gösterge", "5A": "Dar sokak, sürgülü kapı",
   "5B": "Apartman, 5. kat şakası", "5C": "Insert: sağ-sol sürgülü kapı", "6A": "Çay teklifi, Uçmakdere park",
   "6B": "Kabinde çay, leke dersi", "6C": "Paspas iddiası", "6D": "Insert: geri görüş, masa",
-  "7A": "Son adres: uzun halı", "7B": "Dönüş yolu röportajı", "7C": "Insert: araç yolda",
+  "7A": "Son adres: uzun halı", "7B": "Dönüş yolu röportajı", "7C": "Yol takip",
   "8A": "Dükkâna dönüş, işe alındın",
 };
 const GUN = {};
@@ -259,24 +259,24 @@ const FLOW = [
   { tip: "blok", saat: "07.00–09.00", baslik: "Sabah", satir: [
     ["07.00–07.45", "Kahvaltı · Ramada Tekirdağ", ""],
     ["07.45–08.00", "Çıkış > Dry Freedom Kuru Temizleme", ""],
-    ["08.00–09.00", "Dükkân: kamera + helmet rig testi, FKT yaka mikrofonu, dükkân ışığı, araç teslim kontrolü, lastik kirletme, yük hazırlığı", "yolcu koltuğu kamera montajı; insert ünitesi hazır"],
+    ["08.00–09.00", "Dükkân: kamera + helmet rig testi, FKT yaka mikrofonu, araç teslim kontrolü, lastik kirletme, yük hazırlığı", "yolcu koltuğu kamera montajı; insert ünitesi hazır"],
     ["08.00–09.00", "Mustafa + reji mini scout: Sezer Tem ve müşteri evi", "park yeri, sürgülü kapı tarafı, 5 katlı bina, 16.00 sonrası güneş"],
   ]},
   { id: "1A", saat: "09.00–09.20", yer: "DÜKKÂN ÖNÜ", pt: "günün ilk çekimi; aracın yanına dar kadraj (6C Uçmakdere'de, arka plan tutmalı)", pp: "1B başlık grafiği bu kesmeye gelir" },
-  { id: "2A", saat: "09.20–09.45", yer: "DÜKKÂN ÖNÜ · içeride", pt: "iç destek ışığı" },
+  { id: "2A", saat: "09.20–09.45", yer: "DÜKKÂN ÖNÜ · içeride" },
   { id: "3A", ek: ["3C"], saat: "09.45–10.50", yer: "DÜKKÂN ÖNÜ", slot: "09.45 dışarı, arka kapılar · 10.05 yorgan · 10.20 uzun halı, Smart Cargo · 10.35 insert 3C" },
   { id: "3B", saat: "10.50–11.25", yer: "DÜKKÂN ÖNÜ", pt: "hızlandırılmış: insert ünitesi" },
   { id: "4A", ek: ["4B"], saat: "11.25–12.30", yer: "YOL · gidiş", slot: "11.25 park: telefon multimedyaya · 11.35–12.30 yolda sürüş · 12.30–13.45 öğle yemeği, Uçmakdere" },
   { id: "6A", ek: ["6D"], saat: "13.45–14.05", yer: "UÇMAKDERE", slot: "13.45 araçta telefon, çay teklifi · 13.55 manzaraya geri park, geri görüş ekranı" },
   { id: "6B", saat: "14.05–14.40", yer: "UÇMAKDERE · kabin içi" },
   { id: "6C", saat: "14.40–15.15", yer: "UÇMAKDERE", pt: "paspas, kostüm, FKT'nin duruşu sabahki 1A ile aynı; kum makrosu insert ünitesinde" },
-  { id: "7B", ek: ["7C"], saat: "15.15–16.10", yer: "YOL · dönüş", pt: "15.15 çıkış; röportaj 55 dk; 7C insert ünitesi önden" },
+  { id: "7B", ek: ["7C"], saat: "15.15–16.10", yer: "YOL · dönüş", pt: "15.15 çıkış; röportaj 55 dk; 7C yol takip" },
   { id: "7A", saat: "16.10–16.25", yer: "YOL · Sezer Tem", slot: "16.25–16.35 taşınma > müşteri evi (≈ 3,4 km)" },
   { id: "5A", ek: ["5C"], saat: "16.35–16.50", yer: "YOL · müşteri evi" },
   { id: "5B", saat: "16.50–17.05", yer: "YOL · apartman (müşteri evi yakını)", slot: "17.05–17.10 taşınma > dükkân (≈ 1 km)" },
   { id: "8A", saat: "17.10–17.30", yer: "DÜKKÂN ÖNÜ · SON IŞIK", pt: "gün batımı 17.44", slot: "17.30–18.15 toplanma, araç teslim hazırlığı · paydos 18.15" },
 ];
-const TEK = {"1A": ["helmet rig","yaka mik","dar kadraj (6C ile eşleşir)","her tekrarda kum yeniden"],"2A": ["helmet rig","yaka mik","iç destek ışığı"],"3A": ["helmet rig","yaka mik","araç içi + kabin açısı","devamlılık: yük doluluğu","3C insert: tripod / slider"],"3B": ["helmet rig, alçak açı","yaka mik","sabit kamera (hızlandırılmış)","zemin ıslanır"],"4A": ["yolcu koltuğu kamera","yaka mik","gerçek trafik","4B insert: ekran makro"],"6A": ["yolcu koltuğu kamera","yaka mik","6D insert: geri görüş ekranı","ekran yansıması"],"6B": ["helmet rig","yaka mik","dar kabin","kontrollü çay dökümü","yedek pantolon"],"6C": ["helmet rig","yaka mik","devamlılık: 1A ile aynı","insert: kum makro"],"7B": ["yolcu koltuğu kamera","yaka mik (FKT + soru)","uzun alım","7C insert: yol kenarı"],"7A": ["helmet rig","yaka mik"],"5A": ["helmet rig","yaka mik","5C: yüksek açı (pole / crane)"],"5B": ["helmet rig","yaka mik","tilt up"],"8A": ["helmet rig","yaka mik","son ışık: gün batımı 17.44"]};
+const TEK = {"1A": ["helmet rig","yaka mik","dar kadraj (6C ile eşleşir)","her tekrarda kum yeniden"],"2A": ["helmet rig","yaka mik"],"3A": ["helmet rig","yaka mik","araç içi + kabin açısı","devamlılık: yük doluluğu","3C insert: tripod / slider"],"3B": ["helmet rig, alçak açı","yaka mik","sabit kamera (hızlandırılmış)","zemin ıslanır"],"4A": ["yolcu koltuğu kamera","yaka mik","gerçek trafik","4B insert: ekran makro"],"6A": ["yolcu koltuğu kamera","yaka mik","6D insert: geri görüş ekranı","ekran yansıması"],"6B": ["helmet rig","yaka mik","dar kabin","kontrollü çay dökümü","yedek pantolon"],"6C": ["helmet rig","yaka mik","devamlılık: 1A ile aynı","insert: kum makro"],"7B": ["yolcu koltuğu kamera","yaka mik (FKT + soru)","uzun alım","7C yol takip: prod aracı","Movmax + Osmo Pocket 3","arkada FX3 + 1 operatör"],"7A": ["helmet rig","yaka mik"],"5A": ["helmet rig","yaka mik","5C: yüksek açı (pole / crane)"],"5B": ["helmet rig","yaka mik","tilt up"],"8A": ["helmet rig","yaka mik","son ışık: gün batımı 17.44"]};
 const SAHNE = Object.fromEntries(D.scenes.map((r) => [r[0], r]));
 const bosMu = (t) => /^[–-]\s*$/.test((t || "").trim()) || /^[–-]\s/.test((t || "").trim());
 function propsListe(t) { return bosMu(t) ? [] : t.split(/,\s*(?![^()]*\))/).map((x) => x.trim()).filter(Boolean); }
@@ -354,7 +354,6 @@ pres.addSection({ title: "Sonuç" });
     "Hava durumu 19.12: yağmurda yedek plan",
     "4A ve 5A repliklerinde \"İstanbul\": FKT Tekirdağ'a göre mi söyleyecek?",
     "7B soruları VO mu, ekranda yazı mı? 2. sorunun cevabı yarım",
-    "Insert ünitesinin aracı ayrı mı? (7C için önden gidecek)",
     "Şerit takip ve ön çarpışma uyarısı sette gösterilebilir mi?",
     "Sezer Tem ve müşteri evinde izin / haber",
   ], 0.5, 1.3, 9, 3.6, 13);
@@ -368,7 +367,7 @@ pres.addSection({ title: "Sonuç" });
       "Yolcu koltuğu kamera rig'i",
       "Insert ünitesi: 2. kamera, tripod, slider, makro, pole",
       "Yaka mikrofonu x2, ses kayıtçı",
-      "Reflektör, difüzör, kabin içi LED",
+      "Yol takip: prod aracı, Movmax + Osmo Pocket 3, FX3 + 1 operatör",
       "Kum, termos, 2 çay bardağı, simit, peçete",
       "Lastik kirletme, durulama suyu, havlu",
       "Markasızlaştırma bantları",

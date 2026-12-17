@@ -88,16 +88,13 @@
           "Yolcu koltuğuna sabitlenecek kamera / rig (sürüş sahneleri)",
           "Insert ünitesi: ikinci kamera, tripod, slider, makro lens",
           "5C için yüksek açı: pole ya da yüksek nokta",
-          "Hızlandırılmış lastik için sabit tripod; 7C için takip aracı ya da yol kenarı kamera"
+          "Hızlandırılmış lastik için sabit tripod; 7C yol takip: prod aracı, Movmax + Osmo Pocket 3, arkada FX3 + 1 operatör"
         ]
       },
       {
-        "ad": "ses ve ışık",
+        "ad": "ses",
         "maddeler": [
-          "FKT'ye yaka mikrofonu (+ yedek), ses kayıtçı",
-          "Reflektör / difüzör (dış mekân)",
-          "Kabin içi küçük LED paneller, bataryalı ışıklar",
-          "Dükkân içi destek ışığı"
+          "FKT'ye yaka mikrofonu (+ yedek), ses kayıtçı"
         ]
       },
       {
