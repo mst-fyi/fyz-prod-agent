@@ -4,6 +4,7 @@ ornekler/*
 hafiza/projeler/*/senaryo*
 hafiza/projeler/*/*.docx
 hafiza/projeler/*/*.pdf
+hafiza/projeler/*/*.pptx
 evals/*/vakalar/*/senaryo*
 
 .DS_Store
