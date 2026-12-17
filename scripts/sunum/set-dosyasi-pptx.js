@@ -135,6 +135,8 @@ function akisRuns(items) {
       const m = t.match(/^(FKT|SORU):\s*(.*)$/);
       runs.push({ text: m[1] + ": ", options: { bold: true, color: ACC } });
       runs.push({ text: m[2], options: { color: INK, breakLine: !son, ...ps } });
+    } else if (tur === "ayrac") {
+      runs.push({ text: "> " + t, options: { color: ACC, bold: true, breakLine: !son, paraSpaceBefore: 6, ...ps } });
     } else if (tur === "super") {
       runs.push({ text: t, options: { color: C.accent3, bold: true, breakLine: !son, ...ps } });
     } else {
@@ -203,10 +205,10 @@ const P = [
 pres.addSection({ title: "Program" });
 // 1. sayfa: künye
 {
-  const s = slide("> set dosyası · çekim akışı v5", "Cumartesi 19.12 · Tekirdağ", "Program");
+  const s = slide("> set dosyası · çekim akışı v6", "Cumartesi 19.12 · Tekirdağ", "Program");
   const bilgi = [
     ["tarih", "Cumartesi 19.12.2026"], ["kahvaltı / çıkış", "07.00 / 07.45 · Ramada"], ["dükkân · hazırlık", "08.00"],
-    ["ilk motor", "09.00"], ["öğle", "13.25–14.15 · Uçmakdere"], ["son sahne (8A)", "17.25–17.40"],
+    ["ilk motor", "09.00"], ["öğle", "13.05–13.55 · Uçmakdere"], ["son sahne (8A)", "17.25–17.40"],
     ["gün batımı", "17.44 (karanlık ≈ 18.15)"], ["paydos", "18.15"],
   ];
   bilgi.forEach(([k, v], i) => {
@@ -217,7 +219,7 @@ pres.addSection({ title: "Program" });
   });
   s.addText([
     { text: "akış: ", options: { bold: true, color: ACC } },
-    { text: "senaryo sırasıyla: DÜKKÂN ÖNÜ 09.00–11.25 > YOL 11.25–11.55 > MÜŞTERİ EVİ 12.00–12.30 > taşınma 55 dk > yemek 13.25–14.15 > UÇMAKDERE 14.15–15.45 > taşınma 55 dk > SEZER TEM 16.40 > YOL 16.55–17.25 > DÜKKÂN ÖNÜ 17.25–17.40", options: { color: INK, breakLine: true } },
+    { text: "DÜKKÂN ÖNÜ 09.00–11.05 > YOL 11.05–11.35 > MÜŞTERİ EVİ 11.40–12.10 > taşınma 55 dk > yemek 13.05–13.55 > UÇMAKDERE 13.55–15.45 (1A açılış 6C ile) > taşınma 55 dk > SEZER TEM 16.40 > YOL 16.55–17.25 > DÜKKÂN ÖNÜ 17.25–17.40", options: { color: INK, breakLine: true } },
     { text: "cast: ", options: { bold: true, color: ACC } },
     { text: "FKT · kamera operatörü (helmet rig, elleri kadrajda)", options: { color: INK, breakLine: true } },
     { text: "2. ünite (insert): ", options: { bold: true, color: ACC } },
@@ -262,21 +264,20 @@ const FLOW = [
     ["08.00–09.00", "Dükkân: kamera + helmet rig testi, FKT yaka mikrofonu, araç teslim kontrolü, lastik kirletme, yük hazırlığı", "yolcu koltuğu kamera montajı; insert ünitesi hazır"],
     ["08.00–09.00", "Mustafa + reji mini scout: Sezer Tem ve müşteri evi", "park yeri, sürgülü kapı tarafı, 5 katlı bina; güneş: müşteri evi 12.00, Sezer Tem 16.40"],
   ]},
-  { id: "1A", saat: "09.00–09.20", yer: "DÜKKÂN ÖNÜ" },
-  { id: "2A", saat: "09.20–09.45", yer: "DÜKKÂN ÖNÜ · içeride" },
-  { id: "3A", ek: ["3C"], saat: "09.45–10.50", yer: "DÜKKÂN ÖNÜ" },
-  { id: "3B", saat: "10.50–11.25", yer: "DÜKKÂN ÖNÜ" },
-  { id: "4A", ek: ["4B"], saat: "11.25–11.55", yer: "YOL · Tekirdağ içi" },
-  { id: "5A", ek: ["5C"], saat: "12.00–12.15", yer: "MÜŞTERİ EVİ" },
-  { id: "5B", saat: "12.15–12.30", yer: "MÜŞTERİ EVİ · 5 katlı apartman" },
-  { id: "6A", ek: ["6D"], saat: "14.15–14.35", yer: "UÇMAKDERE" },
-  { id: "6B", saat: "14.35–15.10", yer: "UÇMAKDERE · kabin içi" },
-  { id: "6C", saat: "15.10–15.45", yer: "UÇMAKDERE" },
+  { id: "2A", saat: "09.00–09.25", yer: "DÜKKÂN ÖNÜ · içeride" },
+  { id: "3A", ek: ["3C"], saat: "09.25–10.30", yer: "DÜKKÂN ÖNÜ" },
+  { id: "3B", saat: "10.30–11.05", yer: "DÜKKÂN ÖNÜ" },
+  { id: "4A", ek: ["4B"], saat: "11.05–11.35", yer: "YOL · Tekirdağ içi" },
+  { id: "5A", ek: ["5C"], saat: "11.40–11.55", yer: "MÜŞTERİ EVİ" },
+  { id: "5B", saat: "11.55–12.10", yer: "MÜŞTERİ EVİ · 5 katlı apartman" },
+  { id: "6A", ek: ["6D"], saat: "13.55–14.15", yer: "UÇMAKDERE" },
+  { id: "6B", saat: "14.15–14.50", yer: "UÇMAKDERE · kabin içi" },
+  { id: "1A", ek: ["6C"], kisa: "Açılış + paspas iddiası", ayni: true, props: ["araç paspası (yedekli)", "kum (paspasa yedirilmiş)", "halı fırçası", "ilk silkelemenin kum öbeği"], saat: "14.50–15.45", yer: "UÇMAKDERE" },
   { id: "7A", saat: "16.40–16.55", yer: "SEZER TEM" },
   { id: "7B", ek: ["7C"], saat: "16.55–17.25", yer: "YOL · dönüş" },
   { id: "8A", saat: "17.25–17.40", yer: "DÜKKÂN ÖNÜ · SON IŞIK" },
 ];
-const TEK = {"1A": ["helmet rig","yaka mik","dar kadraj (6C ile eşleşir)","her tekrarda kum yeniden"],"2A": ["helmet rig","yaka mik"],"3A": ["helmet rig","yaka mik","araç içi + kabin açısı","devamlılık: yük doluluğu","3C insert: tripod / slider"],"3B": ["helmet rig, alçak açı","yaka mik","sabit kamera (hızlandırılmış)","zemin ıslanır"],"4A": ["yolcu koltuğu kamera","yaka mik","gerçek trafik","4B insert: ekran makro"],"6A": ["yolcu koltuğu kamera","yaka mik","6D insert: geri görüş ekranı","ekran yansıması"],"6B": ["helmet rig","yaka mik","dar kabin","kontrollü çay dökümü","yedek pantolon"],"6C": ["helmet rig","yaka mik","devamlılık: 1A ile aynı","insert: kum makro"],"7B": ["yolcu koltuğu kamera","yaka mik (FKT + soru)","röportaj 30 dk, sürüşte","7C yol takip: ilk 15 dk, prod aracı","Movmax + Osmo Pocket 3","arkada FX3 + 1 operatör"],"7A": ["helmet rig","yaka mik"],"5A": ["helmet rig","yaka mik","5C: yüksek açı (pole / crane)"],"5B": ["helmet rig","yaka mik","tilt up"],"8A": ["helmet rig","yaka mik","son ışık: gün batımı 17.44"]};
+const TEK = {"1A": ["helmet rig","yaka mik","1A ve 6C aynı seans, aynı paspas","her tekrarda kum yeniden","insert: kum makro"],"2A": ["helmet rig","yaka mik"],"3A": ["helmet rig","yaka mik","araç içi + kabin açısı","devamlılık: yük doluluğu","3C insert: tripod / slider"],"3B": ["helmet rig, alçak açı","yaka mik","sabit kamera (hızlandırılmış)","zemin ıslanır"],"4A": ["yolcu koltuğu kamera","yaka mik","gerçek trafik","4B insert: ekran makro"],"6A": ["yolcu koltuğu kamera","yaka mik","6D insert: geri görüş ekranı","ekran yansıması"],"6B": ["helmet rig","yaka mik","dar kabin","kontrollü çay dökümü","yedek pantolon"],"6C": ["helmet rig","yaka mik","devamlılık: 1A ile aynı","insert: kum makro"],"7B": ["yolcu koltuğu kamera","yaka mik (FKT + soru)","röportaj 30 dk, sürüşte","7C yol takip: ilk 15 dk, prod aracı","Movmax + Osmo Pocket 3","arkada FX3 + 1 operatör"],"7A": ["helmet rig","yaka mik"],"5A": ["helmet rig","yaka mik","5C: yüksek açı (pole / crane)"],"5B": ["helmet rig","yaka mik","tilt up"],"8A": ["helmet rig","yaka mik","son ışık: gün batımı 17.44"]};
 const SAHNE = Object.fromEntries(D.scenes.map((r) => [r[0], r]));
 const bosMu = (t) => /^[–-]\s*$/.test((t || "").trim()) || /^[–-]\s/.test((t || "").trim());
 function propsListe(t) { return bosMu(t) ? [] : t.split(/,\s*(?![^()]*\))/).map((x) => x.trim()).filter(Boolean); }
@@ -298,16 +299,16 @@ FLOW.forEach((f) => {
   const ids = [f.id].concat(f.ek || []);
   const r = SAHNE[f.id];
   const zaman = r[2];
-  const metin = SM2[f.id] || SM[f.id] || [];
-  let props = [];
-  ids.forEach((x) => propsListe(SAHNE[x][4]).forEach((p) => { if (!props.includes(p)) props.push(p); }));
+  const metin = f.ayni ? ids.flatMap((x, k) => (k ? [["ayrac", x]] : []).concat(SM2[x] || SM[x] || [])) : SM2[f.id] || SM[f.id] || [];
+  let props = f.props ? f.props.slice() : [];
+  if (!f.props) ids.forEach((x) => propsListe(SAHNE[x][4]).forEach((p) => { if (!props.includes(p)) props.push(p); }));
   const tekP = [f.pt, r[5]].filter((x) => x && !bosMu(x));
   (f.ek || []).forEach((x) => { if (!bosMu(SAHNE[x][5])) tekP.push(`${x} insert: ${SAHNE[x][5]}`); });
   const postP = [f.pp, r[6]].concat((f.ek || []).map((x) => SAHNE[x][6])).filter((x) => x && !bosMu(x));
   const birlesik = [...new Set(ids.flatMap((x) => D.frames[x] || []))].sort();
   D.frames["_" + f.id] = birlesik;
   const kareler = kareAraligi("_" + f.id);
-  const baslik = `${ids.join(" + ")} · ${KISA[f.id]}`;
+  const baslik = `${ids.join(" + ")} · ${f.kisa || KISA[f.id]}`;
   const alt = `${zaman.replace(" · ", " ")} · kare ${kareler}`;
   const kap = 20.5;
   const oran = satir(metin, 64) / kap;
@@ -348,7 +349,6 @@ pres.addSection({ title: "Sonuç" });
 {
   const s = slide("> açık sorular · çekimden önce", "Kapanması gerekenler", "Sonuç");
   checklist(s, [
-    "1A dükkân önünde, 6C Uçmakdere'de: arka plan kurguda tutacak mı? (dar kadraj ya da 6C paspas kısmı da dükkân önünde)",
     "5B için 5 katlı apartman: müşteri evi mi, yakınında bir bina mı? (sabah scout)",
     "Uçmakdere'de kesin nokta: geri geri park, açık manzara",
     "Hava durumu 19.12: yağmurda yedek plan",
