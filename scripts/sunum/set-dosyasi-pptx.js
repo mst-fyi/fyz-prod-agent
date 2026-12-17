@@ -225,8 +225,8 @@ pres.addSection({ title: "Program" });
     ["12.10–13.05", "UÇMAKDERE YOLU", "55 dk", 0],
     ["13.05–13.55", "ÖĞLE YEMEĞİ", "Uçmakdere", 0],
     ["13.55–15.45", "UÇMAKDERE", "çay, leke, açılış + paspas", 1],
-    ["15.45–16.40", "DÖNÜŞ YOLU", "55 dk, Sezer Tem'e", 0],
-    ["16.40–16.55", "3. TESLİMAT", "Sezer Tem, uzun halı", 1],
+    ["15.45–16.40", "DÖNÜŞ YOLU", "55 dk, son adrese", 0],
+    ["16.40–16.55", "3. TESLİMAT", "son adres, uzun halı", 1],
     ["16.55–17.25", "DÖNÜŞ RÖPORTAJI", "yolda, dükkâna", 1],
     ["17.25–17.40", "DÜKKÂN ÖNÜ", "dükkâna dönüş, son ışık", 1],
   ];
@@ -281,7 +281,7 @@ const FLOW = [
     ["07.00–07.45", "Kahvaltı · Ramada Tekirdağ", ""],
     ["07.45–08.00", "Çıkış > Dry Freedom Kuru Temizleme", ""],
     ["08.00–09.00", "Dükkân: kamera + helmet rig testi, FKT yaka mikrofonu, araç teslim kontrolü, lastik kirletme, yük hazırlığı", "yolcu koltuğu kamera montajı; insert ünitesi hazır"],
-    ["08.00–09.00", "Mustafa + Görkem + Kaan mini scout: teslimat noktalarını buluruz", "1. teslimat dar sokak, 2. teslimat 5 katlı apartman, 3. teslimat Sezer Tem; park yeri, sürgülü kapı tarafı"],
+    ["08.00–09.00", "Mustafa + Görkem + Kaan mini scout: teslimat noktalarını buluruz", "1. teslimat dar sokak, 2. teslimat 5 katlı apartman, 3. teslimat son adres (uzun halı); park yeri, sürgülü kapı tarafı"],
   ]},
   { id: "2A", saat: "09.00–09.25", yer: "DÜKKÂN ÖNÜ · içeride" },
   { id: "3A", ek: ["3C"], saat: "09.25–10.30", yer: "DÜKKÂN ÖNÜ" },
@@ -292,7 +292,7 @@ const FLOW = [
   { id: "6A", bteam: true, ek: ["6D"], saat: "13.55–14.15", yer: "UÇMAKDERE" },
   { id: "6B", saat: "14.15–14.50", yer: "UÇMAKDERE · kabin içi" },
   { id: "1A", ek: ["6C"], kisa: "Açılış + paspas iddiası", ayni: true, props: ["araç paspası (yedekli)", "kum (paspasa yedirilmiş)", "halı fırçası", "ilk silkelemenin kum öbeği"], saat: "14.50–15.45", yer: "UÇMAKDERE" },
-  { id: "7A", bteam: true, teslim: 3, saat: "16.40–16.55", yer: "SEZER TEM" },
+  { id: "7A", bteam: true, teslim: 3, saat: "16.40–16.55", yer: "SON ADRES" },
   { id: "7B", bteam: true, ek: ["7C"], saat: "16.55–17.25", yer: "YOL · dönüş" },
   { id: "8A", bteam: true, saat: "17.25–17.40", yer: "DÜKKÂN ÖNÜ · SON IŞIK" },
 ];
@@ -381,7 +381,7 @@ pres.addSection({ title: "Sonuç" });
     "Sürüş ve dar sokak repliklerinde \"İstanbul\": FKT Tekirdağ'a göre mi söyleyecek?",
     "Dönüş röportajı soruları VO mu, ekranda yazı mı? 2. sorunun cevabı yarım",
     "Şerit takip ve ön çarpışma uyarısı sette gösterilebilir mi?",
-    "Sezer Tem ve müşteri evinde izin / haber",
+    "Teslimat noktalarında izin / haber",
   ], 0.5, 1.3, 9, 3.6, 13);
 }
 // ================= İHTİYAÇLAR (tek sayfa) =================
