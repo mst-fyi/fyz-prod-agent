@@ -268,12 +268,12 @@ const FLOW = [
   { id: "3A", ek: ["3C"], saat: "09.25–10.30", yer: "DÜKKÂN ÖNÜ" },
   { id: "3B", saat: "10.30–11.05", yer: "DÜKKÂN ÖNÜ" },
   { id: "4A", ek: ["4B"], saat: "11.05–11.35", yer: "YOL · Tekirdağ içi" },
-  { id: "5A", ek: ["5C"], saat: "11.40–11.55", yer: "MÜŞTERİ EVİ" },
-  { id: "5B", saat: "11.55–12.10", yer: "MÜŞTERİ EVİ · 5 katlı apartman" },
+  { id: "5A", ek: ["5C"], teslim: 1, saat: "11.40–11.55", yer: "MÜŞTERİ EVİ" },
+  { id: "5B", teslim: 2, saat: "11.55–12.10", yer: "MÜŞTERİ EVİ · 5 katlı apartman" },
   { id: "6A", ek: ["6D"], saat: "13.55–14.15", yer: "UÇMAKDERE" },
   { id: "6B", saat: "14.15–14.50", yer: "UÇMAKDERE · kabin içi" },
   { id: "1A", ek: ["6C"], kisa: "Açılış + paspas iddiası", ayni: true, props: ["araç paspası (yedekli)", "kum (paspasa yedirilmiş)", "halı fırçası", "ilk silkelemenin kum öbeği"], saat: "14.50–15.45", yer: "UÇMAKDERE" },
-  { id: "7A", saat: "16.40–16.55", yer: "SEZER TEM" },
+  { id: "7A", teslim: 3, saat: "16.40–16.55", yer: "SEZER TEM" },
   { id: "7B", ek: ["7C"], saat: "16.55–17.25", yer: "YOL · dönüş" },
   { id: "8A", saat: "17.25–17.40", yer: "DÜKKÂN ÖNÜ · SON IŞIK" },
 ];
@@ -309,7 +309,7 @@ FLOW.forEach((f) => {
   const birlesik = [...new Set(ids.flatMap((x) => D.frames[x] || []))].sort();
   D.frames["_" + f.id] = birlesik;
   const kareler = kareAraligi("_" + f.id);
-  const baslik = f.kisa || KISA[f.id];
+  const baslik = (f.teslim ? f.teslim + ". teslimat · " : "") + (f.kisa || KISA[f.id]);
   const alt = `${zaman.replace(" · ", " ")} · kare ${kareler}`;
   const kap = 20.5;
   const oran = satir(metin, 64) / kap;
