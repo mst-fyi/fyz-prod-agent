@@ -280,7 +280,7 @@ const FLOW = [
   { tip: "blok", saat: "07.00–09.00", baslik: "Sabah", satir: [
     ["07.00–07.45", "Kahvaltı · Ramada Tekirdağ", ""],
     ["07.45–08.00", "Çıkış > Dry Freedom Kuru Temizleme", ""],
-    ["08.00–09.00", "Dükkân: kamera + helmet rig testi, FKT yaka mikrofonu, araç teslim kontrolü, lastik kirletme, yük hazırlığı", "yolcu koltuğu kamera montajı; b team araç takip hazırlığı"],
+    ["08.00–09.00", "Dükkân: kamera + helmet rig testi, FKT yaka mikrofonu, araç teslim kontrolü, lastik kirletme, yük hazırlığı; askılı gömlekler dükkân içinde hazır", "yolcu koltuğu kamera montajı; b team araç takip hazırlığı"],
     ["08.00–09.00", "Mustafa + Görkem + Kaan mini scout: teslimat noktalarını buluruz", "1. teslimat dar sokak, 2. teslimat 5 katlı apartman, 3. teslimat son adres (uzun halı); park yeri, sürgülü kapı tarafı"],
   ]},
   { id: "2A", saat: "09.00–09.25", yer: "DÜKKÂN ÖNÜ · içeride" },
@@ -297,6 +297,19 @@ const FLOW = [
   { id: "8A", bteam: true, saat: "17.25–17.40", yer: "DÜKKÂN ÖNÜ · SON IŞIK" },
 ];
 const TEK = {"1A": ["helmet rig","yaka mik","açılış ve iddia aynı seans, aynı paspas","her tekrarda kum yeniden","kum makro"],"2A": ["helmet rig","yaka mik"],"3A": ["helmet rig","yaka mik","araç içi + kabin açısı","devamlılık: yük doluluğu","tripod / slider"],"3B": ["helmet rig, alçak açı","yaka mik","sabit kamera (hızlandırılmış)","zemin ıslanır"],"4A": ["yolcu koltuğu kamera","yaka mik","gerçek trafik","ekran makro"],"6A": ["yolcu koltuğu kamera","yaka mik","geri görüş ekranı","ekran yansıması"],"6B": ["helmet rig","yaka mik","dar kabin","kontrollü çay dökümü","yedek pantolon"],"6C": ["helmet rig","yaka mik","devamlılık: 1A ile aynı","kum makro"],"7B": ["yolcu koltuğu kamera","yaka mik (FKT + soru)","röportaj 30 dk, sürüşte","yol takip: ilk 15 dk"],"7A": ["helmet rig","yaka mik"],"5A": ["helmet rig","yaka mik","yüksek açı: pole / crane"],"5B": ["helmet rig","yaka mik","tilt up"],"8A": ["helmet rig","yaka mik","son ışık: gün batımı 17.44"]};
+const KUR = {
+  "2A": "Yükleme için: Proace'in yanına halılar ve yorganlar taşınır, arka kapılar kapalı. Uzun halı ve Smart Cargo bölmesi hazır.",
+  "3A": "Lastik için: kova, sabunlu su, lastik fırçası ve havlu aracın yanında; lastikler kirli. Hızlandırılmış için sabit kamera kurulur.",
+  "3B": "Sürüş için: FKT'nin telefonu ve kablosu, navigasyonda örnek adres, yolcu koltuğu kamerası. Gömlekler yan sürgülü kapı tarafında askıda.",
+  "4A": "1. teslimat için: dar sokakta park yeri; gömlekler yan sürgülü kapıdan alınacak şekilde, halılar ve yorganlar yerinde.",
+  "5A": "2. teslimat için: 5 katlı apartman önü; paketli halı ve kıyafet poşetleri arka kapının ağzında.",
+  "5B": "Uçmakdere için: katlanabilir masa, termos (çay), 2 bardak, simit, peçete, temiz bezler, yedek pantolon araçta. Paspas, kum ve halı fırçası da yanımızda.",
+  "6A": "Kabinde çay için: masa açılmaya hazır, termos dolu, bardaklar ve simitler; dökülecek çay ılık, yedek pantolonlar elde.",
+  "6B": "Açılış + paspas için: araç paspasına kum yedirilir, yedek paspas ve kum hazır, halı fırçası; FKT kostümü ve duruşu açılışa göre.",
+  "1A": "Son adres için: uzun paketli halı araçta, ucu tutulabilir durumda. Kabinde çay ve kum temizlenir.",
+  "7A": "Dönüş röportajı için: FKT yaka mik, sorular hazır, yolcu koltuğu kamerası; b team araç takip yerinde.",
+  "7B": "Dükkâna dönüş için: dükkân ışıkları açık, lastik fırçası elimizde.",
+};
 const SAHNE = Object.fromEntries(D.scenes.map((r) => [r[0], r]));
 const bosMu = (t) => /^[–-]\s*$/.test((t || "").trim()) || /^[–-]\s/.test((t || "").trim());
 function propsListe(t) { return bosMu(t) ? [] : t.split(/,\s*(?![^()]*\))/).map((x) => x.trim()).filter(Boolean); }
@@ -330,7 +343,8 @@ FLOW.forEach((f) => {
   const kareler = kareAraligi("_" + f.id);
   const baslik = (f.teslim ? f.teslim + ". teslimat · " : "") + (f.kisa || KISA[f.id]);
   const alt = `${zaman.replace(" · ", " ")} · kare ${kareler}`;
-  const kap = 20.5;
+  const kur = KUR[f.id];
+  const kap = kur ? 18.5 : 20.5;
   const oran = satir(metin, 64) / kap;
   const sigdir = oran <= 1.5;
   const sayfalar = sigdir ? [metin] : sayfala(metin, kap, 64, 20.5, 98);
@@ -345,7 +359,12 @@ FLOW.forEach((f) => {
       ust += 0.32;
     }
     const SW = devam ? 9 : 6.25;
-    s.addText(akisRuns(parca), { x: 0.5, y: ust, w: SW, h: 5.0 - ust, fontSize: punto, margin: 0, valign: "top", isTextBox: true, fit: "shrink", objectName: nm("akis") });
+    s.addText(akisRuns(parca), { x: 0.5, y: ust, w: SW, h: (kur ? 4.55 : 5.0) - ust, fontSize: punto, margin: 0, valign: "top", isTextBox: true, fit: "shrink", objectName: nm("akis") });
+    if (kur) {
+      kart(s, 0.5, 4.62, 9, 0.42);
+      s.addText([{ text: "kurulum > ", options: { bold: true, color: ACC } }, { text: kur, options: { color: INK } }],
+        { x: 0.6, y: 4.65, w: 8.8, h: 0.36, fontSize: 8.5, margin: 0, valign: "middle", isTextBox: true, fit: "shrink", objectName: nm("kurulum") });
+    }
     if (!devam) {
       const X = 6.95, W = 2.55;
       const ph = Math.min(2.0, 0.34 + Math.max(1, props.length) * 0.17);
@@ -356,15 +375,15 @@ FLOW.forEach((f) => {
       } else {
         checklist(s, props, X + 0.1, ust + 0.3, W - 0.2, ph - 0.34, 8);
       }
-      const ty = ust + ph + 0.1, th = Math.min(5.0 - ty, 0.42 + 0.2 * (TEK[f.id] || []).length);
+      const ty = ust + ph + 0.1, th = Math.min((kur ? 4.52 : 5.0) - ty, 0.42 + 0.2 * (TEK[f.id] || []).length);
       kart(s, X, ty, W, th);
       kutuBaslik(s, "teknik", X + 0.1, ty + 0.05, W - 0.2);
       notlar(s, TEK[f.id] || [], X + 0.1, ty + 0.3, W - 0.2, Math.min(th - 0.35, 0.2 * (TEK[f.id] || []).length + 0.1), 8);
       if (f.bteam) {
-        const by = ty + th + 0.1, bh = 0.42 + 0.2 * 3;
+        const by = ty + th + 0.1, bh = 0.42 + 0.2 * 2;
         kart(s, X, by, W, bh);
         kutuBaslik(s, "b team", X + 0.1, by + 0.05, W - 0.2);
-        notlar(s, ["araç takip", "FX3", "Movmax + Osmo Pocket 3"], X + 0.1, by + 0.3, W - 0.2, bh - 0.35, 8);
+        notlar(s, ["araç takip: FX3", "Movmax + Osmo Pocket 3"], X + 0.1, by + 0.3, W - 0.2, bh - 0.35, 8);
       }
     }
   });
