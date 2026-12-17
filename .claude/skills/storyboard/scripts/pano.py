@@ -124,10 +124,19 @@ def kare_bas(sayfa, cizim, x, y, film_no, k, gorsel_dir):
     nw, nh = 74, 58
     cizim.rectangle([x + KARE_W - nw, y + KARE_H - nh, x + KARE_W, y + KARE_H], fill=BEYAZ)
     cizim.text((x + KARE_W - nw / 2, y + KARE_H - nh / 2), k["no"], font=F_NO, fill=SIYAH, anchor="mm")
-    my = y + KARE_H + 14
-    for s in satirla(cizim, k["metin"].replace(" / ", "\n"), F_METIN, KARE_W - 10)[:4]:
-        cizim.text((x + 4, my), s, font=F_METIN, fill=BEYAZ)
-        my += 29
+    my = y + KARE_H + 12
+    alan = (SATIR_Y[1] - 12 if y == SATIR_Y[0] else H - 8) - my  # metne kalan yükseklik
+    metin = k["metin"].replace(" / ", "\n")
+    # Uzun diyalog kesilmesin: sığana kadar yazı küçülür (en az 13 px).
+    for boyut in range(22, 12, -1):
+        f = font("DejaVuSans-BoldOblique.ttf", boyut)
+        satir_h = int(boyut * 1.3)
+        satirlar = satirla(cizim, metin, f, KARE_W - 10)
+        if len(satirlar) * satir_h <= alan:
+            break
+    for s in satirlar[: max(1, alan // satir_h)]:
+        cizim.text((x + 4, my), s, font=f, fill=BEYAZ)
+        my += satir_h
 
 
 def pano(veri, gorsel_dir, cikti):

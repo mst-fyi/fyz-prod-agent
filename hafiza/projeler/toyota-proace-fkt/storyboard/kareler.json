@@ -1,0 +1,673 @@
+{
+  "proje": "Toyota Proace Cargo – Esnaflar Test Ediyor // Freedom Kuru Temizleme",
+  "stil": "Black and white detailed pencil and ink storyboard illustration, fine linework, grey shading, realistic proportions, warm slightly comic-book feel, 16:9 frame, no text except where specified. First-person point of view: the camera is the shop owner's new helper, so the viewer's own hands and forearms often appear at the bottom of the frame.",
+  "karakterler": {
+    "FKT": "the dry-cleaning shop owner, a friendly but teasing Turkish shopkeeper in his fifties with short greying hair and a trimmed moustache, wearing a dark work apron over a shirt with rolled-up sleeves",
+    "Eller": "the viewer's own two hands and forearms seen from first-person view at the bottom of the frame, sleeves of a plain dark sweatshirt",
+    "Proace Cargo": "Toyota Proace Cargo panel van, white, sliding side doors on both sides, twin rear doors that open 180 degrees, plain cargo area with no windows at the back"
+  },
+  "filmler": [
+    {
+      "no": 1,
+      "baslik": "ESNAFLAR TEST EDİYOR // FREEDOM KURU TEMİZLEME",
+      "kareler": [
+        {
+          "no": "01",
+          "sahne": "1A",
+          "plan": "Orta plan, POV",
+          "rec": false,
+          "karakterler": [
+            "FKT",
+            "Proace Cargo",
+            "Eller"
+          ],
+          "tarif": "Soğuk açılış. FKT aracın başında, bize konuşarak elindeki halı paspası uzatır. Alt kadrajda paspası almak için uzanan ellerimiz.",
+          "prompt": "FKT stands next to the parked Proace Cargo on a street and holds out a dirty fabric car floor mat towards the camera while talking straight to us; the viewer's hands reach in from the bottom of the frame to take the mat.",
+          "metin": "FKT: Siz arabanızın paspasını böyle silkeleyince temizlendiğini mi sanıyorsunuz? Al bakalım, bunu bir silkele. İstediğin kadar silkele ama. İçinde bir tane bile kum kalmasın."
+        },
+        {
+          "no": "02",
+          "sahne": "1A",
+          "plan": "Yakın plan, POV",
+          "rec": false,
+          "karakterler": [
+            "Eller"
+          ],
+          "tarif": "Paspası var gücümüzle silkeleriz. Ellerimizde paspas, havada toz ve kum.",
+          "prompt": "Close first-person view of the viewer's hands shaking a fabric car floor mat hard, motion lines, dust and sand flying off it.",
+          "metin": "—"
+        },
+        {
+          "no": "03",
+          "sahne": "1A",
+          "plan": "Göğüs plan, POV",
+          "rec": false,
+          "karakterler": [
+            "FKT"
+          ],
+          "tarif": "FKT kollarını kavuşturmuş, şüpheyle bize bakar.",
+          "prompt": "Chest-up shot of FKT with arms crossed looking at the camera with a sceptical, teasing raised eyebrow.",
+          "metin": "FKT: Bitti mi? Emin misin? Şimdi ben sana bundan bir avuç daha kum çıkartırsam ne olacak?"
+        },
+        {
+          "no": "04",
+          "sahne": "1A",
+          "plan": "Yakın plan",
+          "rec": false,
+          "karakterler": [
+            "FKT"
+          ],
+          "tarif": "FKT fırçayı alır; fırça tam paspasa değecekken keseriz.",
+          "prompt": "Close-up of FKT's hand bringing a stiff carpet brush down towards the fabric floor mat, the bristles a few centimetres from the mat surface, frozen moment.",
+          "metin": "—"
+        },
+        {
+          "no": "05",
+          "sahne": "1B",
+          "plan": "Başlık kartı",
+          "rec": false,
+          "karakterler": [],
+          "tarif": "Ekrana yazı: Esnaflar Test Ediyor @FreedomKuruTemizleme. (Tasarım post'ta; storyboard'da yer tutucu.)",
+          "prompt": "Plain title card layout: an empty mid-grey background with a simple rectangular placeholder box in the centre where a title will be added later.",
+          "metin": "EKRANA YAZI: Esnaflar Test Ediyor @FreedomKuruTemizleme"
+        },
+        {
+          "no": "06",
+          "sahne": "2A",
+          "plan": "Geniş plan, POV",
+          "rec": false,
+          "karakterler": [
+            "FKT"
+          ],
+          "tarif": "Başlangıca döneriz. Freedom Kuru Temizleme'ye gireriz; askılı gömlekler, ütü masası. FKT bizi fark eder.",
+          "prompt": "First-person view walking into a small neighbourhood dry-cleaning shop: rails of shirts on hangers in plastic covers, an ironing table with a steam iron, a counter; FKT looks up from the ironing and notices us with a smile.",
+          "metin": "FKT: Hoş geldin. Toyota bize bir Proace Cargo göndermiş. Bakalım bizim işe nasıl gelecek. Sen şimdi şu gömlekleri al. Aman dikkat et, sabahın köründen beri ütülüyorum onları."
+        },
+        {
+          "no": "07",
+          "sahne": "2A",
+          "plan": "Orta plan, POV",
+          "rec": false,
+          "karakterler": [
+            "FKT",
+            "Eller"
+          ],
+          "tarif": "FKT kollarımıza askıları ekler, birkaç tane daha… Gömlek yığını kadrajın çoğunu kapatır, önümüzü göremeyiz.",
+          "prompt": "First-person view of the viewer's arms held out, loaded with a tall pile of ironed shirts on hangers in plastic covers that blocks most of the frame; FKT, partly visible at the edge, hangs yet another shirt on top.",
+          "metin": "FKT: Görebiliyor musun önünü? Hadi takip et beni."
+        },
+        {
+          "no": "08",
+          "sahne": "3A",
+          "plan": "Geniş plan, POV",
+          "rec": false,
+          "karakterler": [
+            "FKT",
+            "Proace Cargo"
+          ],
+          "tarif": "Dışarı çıkarız. Proace Cargo'nun yanında rulo halılar ve katlı yorganlar. FKT yükü gösterir.",
+          "prompt": "Wide shot outside the shop: the Proace Cargo parked at the kerb with rolled carpets and stacks of folded quilts on the pavement next to it; FKT gestures at the pile, talking to the camera.",
+          "metin": "FKT: Bizim işi bilmeyen diyor ki kuru temizlemeci ne taşıyacak? İki gömlek, bir pantolon. Gel bak bakalım, iki gömlek mi taşıyoruz?"
+        },
+        {
+          "no": "09",
+          "sahne": "3A",
+          "plan": "Orta plan",
+          "rec": false,
+          "karakterler": [
+            "FKT",
+            "Proace Cargo"
+          ],
+          "tarif": "FKT arka kapıları sonuna kadar açar; boş yük alanı görünür.",
+          "prompt": "FKT swings both rear doors of the Proace Cargo wide open, folding them flat against the sides of the van, revealing the empty cargo area.",
+          "metin": "—"
+        },
+        {
+          "no": "10",
+          "sahne": "3A",
+          "plan": "Yakın plan, POV",
+          "rec": false,
+          "karakterler": [
+            "Eller"
+          ],
+          "tarif": "Bir yorganı kaldırırız; kadrajı tamamen kapatır (geçiş karesi).",
+          "prompt": "Extreme first-person close view: a thick folded quilt lifted by the viewer's hands fills almost the entire frame, only the edges of a street visible around it.",
+          "metin": "—"
+        },
+        {
+          "no": "11",
+          "sahne": "3A",
+          "plan": "Orta plan, POV",
+          "rec": false,
+          "karakterler": [
+            "FKT",
+            "Proace Cargo",
+            "Eller"
+          ],
+          "tarif": "Yorganı indirdiğimizde araç biraz daha dolmuştur. FKT bir yorgan daha uzatır.",
+          "prompt": "First-person view into the open rear of the Proace Cargo, now half full of quilts and rolled carpets; FKT hands the viewer another folded quilt.",
+          "metin": "FKT: Yorgan hafif ama çok yer kaplıyor. Halı desen hem ağır hem yer kaplıyor. Ver bakalım bir tane daha. / Benim de merak ettiğim bunların hepsi tek seferde sığacak mı? Hadi bakalım."
+        },
+        {
+          "no": "12",
+          "sahne": "3A",
+          "plan": "Geniş plan (insert)",
+          "rec": false,
+          "karakterler": [
+            "Proace Cargo"
+          ],
+          "tarif": "Ürün insert'i: 180° açık arka kapılar ve dolu yük alanı. Üzerinde özellik süperleri.",
+          "prompt": "Rear three-quarter view of the Proace Cargo with both rear doors opened flat to the sides and the cargo area packed with carpets and quilts; clean product shot with empty space for captions.",
+          "metin": "EKRANA YAZI: 180° açılabilen arka kapılar • 6,6 m³'e kadar yükleme hacmi / 1.360 kg taşıma kapasitesi (sürücü hariç)"
+        },
+        {
+          "no": "13",
+          "sahne": "3A",
+          "plan": "Orta plan, POV",
+          "rec": false,
+          "karakterler": [
+            "FKT",
+            "Eller"
+          ],
+          "tarif": "FKT uzun halının bir ucunu tutar, öbür ucunu bize uzatır.",
+          "prompt": "FKT holds one end of a very long rolled carpet and offers the other end to the camera; the viewer's hands reach in to grab it.",
+          "metin": "FKT: Gel, şu halının ucundan tut. Bizim esas sıkıntımız bunlar. Her halıyı da katlayamazsın."
+        },
+        {
+          "no": "14",
+          "sahne": "3A",
+          "plan": "Yakın plan (insert)",
+          "rec": false,
+          "karakterler": [
+            "FKT",
+            "Proace Cargo"
+          ],
+          "tarif": "FKT ön yolcu koltuğunun altındaki Smart Cargo bölmesini açar; uzun halı kabinin içine doğru ilerler.",
+          "prompt": "View inside the cab of the Proace Cargo: FKT opens a hatch in the bulkhead under the front passenger seat, and the end of a long rolled carpet slides through the opening from the cargo area into the cab.",
+          "metin": "FKT: Ha, burası da açılıyor. Sen oradan bir ittir bakalım. Gel, gel… Tamam! Bak bu benim çok işime yarar."
+        },
+        {
+          "no": "15",
+          "sahne": "3A",
+          "plan": "Kesit / üstten (insert)",
+          "rec": false,
+          "karakterler": [
+            "Proace Cargo"
+          ],
+          "tarif": "Smart Cargo özelliği: uzun halının yük alanından kabine uzandığı kesit görünüm.",
+          "prompt": "Clean cutaway side view of the Proace Cargo showing a long rolled carpet extending from the cargo area through a hatch under the passenger seat into the cab; simple technical illustration feel with space for a caption.",
+          "metin": "EKRANA YAZI: Smart Cargo / 116 cm ek yükleme uzunluğu"
+        },
+        {
+          "no": "16",
+          "sahne": "3A",
+          "plan": "Yakın plan",
+          "rec": false,
+          "karakterler": [
+            "FKT",
+            "Eller"
+          ],
+          "tarif": "Gömlekleri ezilmeyecek şekilde asar, yükleri sabitleriz. FKT temiz bezleri ön yolcu koltuğunun altına koyar (kısa detay; sonraki çay sahnesine hazırlık).",
+          "prompt": "Detail shot: FKT tucks a neat stack of clean white cloths into a storage compartment under the front passenger seat of the van, while in the background shirts hang neatly on a rail inside the cargo area.",
+          "metin": "—"
+        },
+        {
+          "no": "17",
+          "sahne": "3B",
+          "plan": "Yakın plan",
+          "rec": false,
+          "karakterler": [
+            "FKT",
+            "Proace Cargo"
+          ],
+          "tarif": "FKT araca binecekken durur, parmağını lastiğin yanağına sürer.",
+          "prompt": "Low close-up of FKT crouching by the front wheel of the van and running a finger along the dusty sidewall of the tyre, frowning at the dirt on his fingertip.",
+          "metin": "FKT: Senin araba temizliğiyle aran nasıl?"
+        },
+        {
+          "no": "18",
+          "sahne": "3B",
+          "plan": "Yakın plan, POV",
+          "rec": false,
+          "karakterler": [
+            "Eller"
+          ],
+          "tarif": "Elimizle thumbs up yaparız.",
+          "prompt": "First-person view: the viewer's hand gives a confident thumbs-up in the foreground, the van's wheel slightly out of focus behind it.",
+          "metin": "FKT: Hiç öyle gözükmüyor bu lastik ama. Bekle bakayım sen."
+        },
+        {
+          "no": "19",
+          "sahne": "3B",
+          "plan": "Orta plan, POV",
+          "rec": false,
+          "karakterler": [
+            "FKT",
+            "Eller"
+          ],
+          "tarif": "FKT bir kova su ve fırçayla döner; malzemeleri elimize tutuşturur.",
+          "prompt": "FKT walks back carrying a bucket of soapy water and a scrubbing brush and pushes them into the viewer's hands, which reach in from the bottom of the frame.",
+          "metin": "FKT: Ne bakıyorsun bana? Sen yapacaksın. Eğil bakalım. Fırçanı hafif sabunlu suya batır. Şuradan başla. Ama yarısını yap, diğer yarısına dokunma."
+        },
+        {
+          "no": "20",
+          "sahne": "3B",
+          "plan": "Detay plan, POV",
+          "rec": false,
+          "karakterler": [
+            "Eller",
+            "Proace Cargo"
+          ],
+          "tarif": "Lastiğin yanağını fırçalar, durularız; kirli su akar. İki yarı aynı kadrajda: bir yarısı kapkara ve temiz, öbürü tozlu.",
+          "prompt": "Close first-person view of the viewer's hands scrubbing the tyre sidewall with a soapy brush, dirty water running down; the tyre is clearly split in two halves, one half deep black and clean, the other half dusty grey.",
+          "metin": "FKT: Lastiklerin kendi siyah rengini ortaya çıkarmak için hafif sabunlu suyla fırçalayacaksın, sonra da bol suyla durulacaksın. Bak, daha parlatıcı bile sürmedik."
+        },
+        {
+          "no": "21",
+          "sahne": "3B",
+          "plan": "Orta plan, POV",
+          "rec": false,
+          "karakterler": [
+            "FKT"
+          ],
+          "tarif": "Ayağa kalkarız; FKT kaşlarını kaldırıp yarım kalan lastiği gösterir.",
+          "prompt": "First-person view from standing height: FKT points down at the half-clean tyre with mock indignation, looking straight at the camera.",
+          "metin": "FKT: Nereye? Öbür yarısını kim yapacak?"
+        },
+        {
+          "no": "22",
+          "sahne": "3B",
+          "plan": "Geniş plan (hızlandırılmış)",
+          "rec": false,
+          "karakterler": [
+            "Proace Cargo",
+            "Eller"
+          ],
+          "tarif": "Tekrar eğiliriz; kalan yarı ve diğer lastikler hızlandırılmış görüntüyle temizlenir.",
+          "prompt": "Sequence feel: the viewer's hands scrubbing several tyres of the van in quick succession, motion blur and speed lines suggesting a time-lapse, buckets and brushes around the wheels.",
+          "metin": "—"
+        },
+        {
+          "no": "23",
+          "sahne": "4A",
+          "plan": "Yakın plan (insert)",
+          "rec": false,
+          "karakterler": [
+            "FKT"
+          ],
+          "tarif": "Yola çıkmadan FKT telefonunu multimedya ekranına bağlar, ilk adresi açar.",
+          "prompt": "Close-up of the van's dashboard touchscreen showing a navigation map while FKT's hand connects a smartphone with a cable; screen content kept simple and generic.",
+          "metin": "—"
+        },
+        {
+          "no": "24",
+          "sahne": "4A",
+          "plan": "Orta plan, yolcu koltuğundan",
+          "rec": false,
+          "karakterler": [
+            "FKT"
+          ],
+          "tarif": "Sürüş. Yolcu koltuğundan FKT'yi ve gösterge panelini görürüz; gözleri yoldadır.",
+          "prompt": "View from the passenger seat of the van: FKT drives with his eyes on the busy Istanbul street ahead, the instrument cluster visible behind the steering wheel, city traffic through the windscreen.",
+          "metin": "FKT: Benim günümün yarısı arabada geçiyor. Müşteriden al, dükkâna getir, temizle, bir daha götür. İstanbul trafiğinde şu şerit takibiyle fren desteği de önemli benim için."
+        },
+        {
+          "no": "25",
+          "sahne": "4A",
+          "plan": "Detay plan (insert)",
+          "rec": false,
+          "karakterler": [],
+          "tarif": "Gösterge panelinde şerit takip ve ön çarpışma uyarı simgeleri.",
+          "prompt": "Close-up of a digital instrument cluster showing simple lane-keeping and forward collision warning icons, generic symbols, no readable text.",
+          "metin": "EKRANA YAZI: Şerit Takip Sistemi / Aktif Fren Destekli Ön Çarpışma Uyarı Sistemi"
+        },
+        {
+          "no": "26",
+          "sahne": "5A",
+          "plan": "Geniş plan",
+          "rec": false,
+          "karakterler": [
+            "FKT",
+            "Proace Cargo"
+          ],
+          "tarif": "Dar bir sokakta park ederiz. Arka kapılara yöneliriz; FKT bizi durdurur.",
+          "prompt": "Narrow cobbled Istanbul side street with parked cars on both sides; the Proace Cargo is parked tight against the kerb, FKT raises a hand to stop the camera from walking to the rear doors.",
+          "metin": "FKT: Dur, arkayı hiç açmayalım. Şu gömlekleri buradan alabiliyor muyuz?"
+        },
+        {
+          "no": "27",
+          "sahne": "5A",
+          "plan": "Orta plan, POV",
+          "rec": false,
+          "karakterler": [
+            "Proace Cargo",
+            "Eller"
+          ],
+          "tarif": "Yan sürgülü kapıdan askıları alırız; halılar ve yorganlar yerinde kalır.",
+          "prompt": "First-person view at the open sliding side door of the van: the viewer's hands lift shirts on hangers off a rail, while the rolled carpets and quilts stay stacked untouched deeper in the cargo area.",
+          "metin": "FKT: İyi, bir gömlek için o halıyı bir daha çekmedik. İki tarafta da var bunun kapısı. İstanbul'da çok iş görür bu."
+        },
+        {
+          "no": "28",
+          "sahne": "5A",
+          "plan": "Üstten (insert)",
+          "rec": false,
+          "karakterler": [
+            "Proace Cargo"
+          ],
+          "tarif": "Ürün insert'i: sağ ve sol sürgülü kapılar açık.",
+          "prompt": "High angle view of the Proace Cargo with both the left and right sliding side doors open, cargo visible through both openings; clean product shot with space for a caption.",
+          "metin": "EKRANA YAZI: Sağ ve sol sürgülü kapılar"
+        },
+        {
+          "no": "29",
+          "sahne": "5B",
+          "plan": "Orta plan",
+          "rec": false,
+          "karakterler": [
+            "FKT",
+            "Proace Cargo"
+          ],
+          "tarif": "Başka bir adrese geçeriz. FKT arka kapıları açar, ürünleri çıkarır.",
+          "prompt": "In front of an old five-storey apartment building, FKT opens the rear doors of the van wide and lifts out a wrapped carpet and a bag of cleaned clothes.",
+          "metin": "EKRANA YAZI: 180 derece açılan arka kapılar"
+        },
+        {
+          "no": "30",
+          "sahne": "5B",
+          "plan": "Orta plan, POV",
+          "rec": false,
+          "karakterler": [
+            "FKT"
+          ],
+          "tarif": "FKT yükü bize uzatır.",
+          "prompt": "FKT holds out a heavy wrapped carpet and a bag of clothes towards the camera with a mischievous grin, the apartment building entrance behind him.",
+          "metin": "FKT: Bunu da sen çıkart bakalım. Beşinci kat. Asansör yok."
+        },
+        {
+          "no": "31",
+          "sahne": "5B",
+          "plan": "Alt açı, POV",
+          "rec": false,
+          "karakterler": [],
+          "tarif": "Kameramız bir malzemelere, bir binaya bakar (binanın yüksekliğini alttan görürüz).",
+          "prompt": "Low-angle first-person view looking up at a tall old apartment building, five floors of balconies stretching up, conveying a daunting climb.",
+          "metin": "—"
+        },
+        {
+          "no": "32",
+          "sahne": "5B",
+          "plan": "Göğüs plan",
+          "rec": false,
+          "karakterler": [
+            "FKT"
+          ],
+          "tarif": "Sonra FKT'ye döneriz; kahkahayla yükü geri alır.",
+          "prompt": "Chest-up shot of FKT laughing and taking the carpet back from the camera, waving the joke away.",
+          "metin": "FKT: Şaka şaka, var. Hadi ben bırakıp geliyorum."
+        },
+        {
+          "no": "33",
+          "sahne": "6A",
+          "plan": "Orta plan, yolcu koltuğundan",
+          "rec": false,
+          "karakterler": [
+            "FKT"
+          ],
+          "tarif": "Teslimattan dönünce araca binilir. FKT telefonla konuşur gibidir, telefonu kapatır.",
+          "prompt": "From the passenger seat: FKT sits behind the wheel of the parked van, lowering a phone from his ear after a call and turning to the camera with a relaxed smile.",
+          "metin": "FKT: Halının sahibi daha eve geçmemiş. Bir yarım saatimiz var. Gel, sana bir çay ısmarlayayım."
+        },
+        {
+          "no": "34",
+          "sahne": "6A",
+          "plan": "Detay plan (insert)",
+          "rec": false,
+          "karakterler": [],
+          "tarif": "Uçmakdere'de uygun bir alana yanaşırken multimedya ekranında geniş açılı geri görüş görüntüsü.",
+          "prompt": "Close-up of the van's dashboard screen showing a wide-angle rear-view camera image of a gravel parking spot with simple guide lines; through the windscreen above, green hills and the sea.",
+          "metin": "FKT: Kameranın açısı bayağı genişmiş. Sabahtan akşama kaç kere park ediyoruz, biliyor musun?"
+        },
+        {
+          "no": "35",
+          "sahne": "6A",
+          "plan": "Geniş plan (insert)",
+          "rec": false,
+          "karakterler": [
+            "Proace Cargo"
+          ],
+          "tarif": "Ürün insert'i: araç manzaralı park alanına geri geri yerleşir.",
+          "prompt": "Wide shot of the Proace Cargo reversing into a spot on a hillside overlooking the sea and rolling green hills; clean product shot with space for a caption.",
+          "metin": "EKRANA YAZI: 180° geri görüş kamerası"
+        },
+        {
+          "no": "36",
+          "sahne": "6B",
+          "plan": "Orta plan",
+          "rec": false,
+          "karakterler": [
+            "FKT",
+            "Eller"
+          ],
+          "tarif": "Park halindeyken katlanabilir masayı açarız: termos, iki bardak, simitler. Kabinde manzaraya karşı çay keyfi.",
+          "prompt": "Inside the van cab, parked facing the sea: a fold-out table on the back of the middle seat holds a thermos, two tulip-shaped tea glasses and sesame simit rings; FKT relaxes with a glass of tea, the viewer's hand holds the other glass.",
+          "metin": "EKRANA YAZI: Katlanabilir masa / FKT: Oh be. İnsan bazen böyle beş dakika oturacak. Hiçbir şey düşünmeyecek…"
+        },
+        {
+          "no": "37",
+          "sahne": "6B",
+          "plan": "Yakın plan, POV",
+          "rec": false,
+          "karakterler": [
+            "Eller"
+          ],
+          "tarif": "Birkaç damla çayı üzerimize dökeriz; peçeteyle ovalamaya başlarız.",
+          "prompt": "First-person view looking down at a few drops of tea spilled on the knee of the viewer's trousers, one hand starting to rub the stain with a paper napkin.",
+          "metin": "FKT: Hop hop hop! Dur, kalk bakayım bir saniye."
+        },
+        {
+          "no": "38",
+          "sahne": "6B",
+          "plan": "Detay plan (insert)",
+          "rec": false,
+          "karakterler": [
+            "FKT"
+          ],
+          "tarif": "FKT ön yolcu koltuğu altındaki saklama bölmesini açar; sabah koyduğu temiz bezler görünür.",
+          "prompt": "Close-up of FKT's hands opening the storage compartment under the front passenger seat, revealing the stack of clean white cloths placed there earlier.",
+          "metin": "EKRANA YAZI: Ön yolcu koltuğu altı saklama alanı"
+        },
+        {
+          "no": "39",
+          "sahne": "6B",
+          "plan": "Detay plan, POV",
+          "rec": false,
+          "karakterler": [
+            "FKT",
+            "Eller"
+          ],
+          "tarif": "Beyaz bezle lekeyi dıştan içe tampon yaparak emdiririz; FKT eliyle tarif eder.",
+          "prompt": "Close first-person view: the viewer's hand dabs the tea stain on the trousers with a folded clean white cloth, pressing gently from the outside in, while FKT's finger points at the stain giving instructions.",
+          "metin": "FKT: Çay döküldüğünde sakın ovalama. Temiz, beyaz bir bezle dıştan içe doğru tampon yaparak çayı emdirin ki leke daha fazla yayılmasın. Şu beyazı al. Ovalama. Hafifçe bastır, kaldır. Bir daha. Şimdi bezin temiz tarafını çevir. Hah, şöyle. / Önce fazlasını alacaksın. Ovalarsan lekeyi yayarsın. İyi ki kuru temizlemeciyle çay içiyorsun."
+        },
+        {
+          "no": "40",
+          "sahne": "6B",
+          "plan": "Yakın plan",
+          "rec": false,
+          "karakterler": [
+            "FKT"
+          ],
+          "tarif": "FKT ayaklarımızın olduğu yere, paspasa bakar.",
+          "prompt": "FKT leans over and looks down at the floor mat under the passenger's feet with a knowing look.",
+          "metin": "FKT: Şu ayaklarını bir kaldırsana. Sen bu paspası temiz görüyor musun? / Gel o zaman seninle bir iddiaya girelim."
+        },
+        {
+          "no": "41",
+          "sahne": "6C",
+          "plan": "Orta plan, POV",
+          "rec": false,
+          "karakterler": [
+            "FKT",
+            "Proace Cargo",
+            "Eller"
+          ],
+          "tarif": "Araçtan ineriz; açılıştaki ana döneriz. FKT paspası uzatır.",
+          "prompt": "Outside the parked van on the seaside hill, FKT holds out the fabric floor mat to the camera again; the viewer's hands reach in to take it.",
+          "metin": "FKT: Al bakalım. İstediğin kadar silkele. İçinde bir tane bile kum kalmasın."
+        },
+        {
+          "no": "42",
+          "sahne": "6C",
+          "plan": "Yakın plan, POV",
+          "rec": false,
+          "karakterler": [
+            "FKT",
+            "Eller"
+          ],
+          "tarif": "Silkeleriz; FKT parmağıyla bir daha işareti yapar, tekrarlarız. Artık kum dökülmez. İlk silkelemede çıkan kum ayrı bir öbek.",
+          "prompt": "First-person view shaking the floor mat again while FKT holds up one finger meaning once more; on the ground below, a small pile of sand from the first shake, nothing new falling now.",
+          "metin": "FKT: Bitti mi? Emin misin? Şimdi ben sana bundan bir avuç daha kum çıkartırsam ne olacak?"
+        },
+        {
+          "no": "43",
+          "sahne": "6C",
+          "plan": "Orta plan, POV",
+          "rec": false,
+          "karakterler": [
+            "FKT",
+            "Eller"
+          ],
+          "tarif": "FKT fırçayı bize uzatır; bir fırçaya, bir FKT'ye bakarız.",
+          "prompt": "FKT offers a stiff carpet brush to the camera, eyebrows raised, the viewer's hand hesitating in the foreground.",
+          "metin": "FKT: Ne oldu? Öğrenmeye gelmedin mi sen? Paspasın içine işlemiş kumları çıkarmanın püf noktası, halı fırçasıyla tüylerin ters yönüne doğru fırçalayıp dipteki kumları yüzeye çıkarmak."
+        },
+        {
+          "no": "44",
+          "sahne": "6C",
+          "plan": "Makro detay",
+          "rec": false,
+          "karakterler": [
+            "Eller"
+          ],
+          "tarif": "Müzik kesilir. Halı fırçası paspasın tüylerini ters yönde taradıkça yüzeye çıkan kum taneleri; sadece fırça sesi.",
+          "prompt": "Macro close-up of a carpet brush combing the pile of a floor mat against the grain, tiny grains of sand rising to the surface between the fibres.",
+          "metin": "—"
+        },
+        {
+          "no": "45",
+          "sahne": "6C",
+          "plan": "Yakın plan, POV",
+          "rec": false,
+          "karakterler": [
+            "Eller"
+          ],
+          "tarif": "Bir daha silkeleriz; yere dökülen kumu görürüz. Önce yere, sonra FKT'ye bakarız.",
+          "prompt": "First-person view looking down at a fresh, noticeably larger pile of sand that has just fallen from the shaken floor mat onto the ground.",
+          "metin": "FKT: Hadi şimdi bir daha silkele. / Eee? Hani tertemizdi bu? Liflerin arasına giriyor. Önce yüzeye çıkartacaksın, sonra süpüreceksin."
+        },
+        {
+          "no": "46",
+          "sahne": "7A",
+          "plan": "Orta plan",
+          "rec": false,
+          "karakterler": [
+            "FKT",
+            "Proace Cargo",
+            "Eller"
+          ],
+          "tarif": "Son adres: uzun halıyı birlikte indiririz; FKT halının yere değmemesi için uyarır.",
+          "prompt": "Outside a house, FKT carries one end of a long wrapped carpet out of the open rear doors of the van, the viewer's hands holding the other end in the foreground, both keeping it off the ground.",
+          "metin": "FKT: Sen şu ucundan tut. Aman yere değmesin. Sabah temizledik bunu, akşam bir daha temizlemeyelim."
+        },
+        {
+          "no": "47",
+          "sahne": "7B",
+          "plan": "Göğüs plan, yolcu koltuğundan",
+          "rec": false,
+          "karakterler": [
+            "FKT"
+          ],
+          "tarif": "Dönüş yolu röportajı: kameradan sorular, FKT sürerken cevaplar. (Cevaplar çekimde FKT'nin kendi sözleri olacak; burada senaryodaki örnekler.)",
+          "prompt": "From the passenger seat at golden hour: FKT drives and answers a question, glancing briefly at the camera with an easy smile, warm low sunlight through the side window.",
+          "metin": "SORU: Bugün kendi aracınla yapıp da Proace Cargo'yla daha kolay yaptığın neler oldu? / FKT: Benim en çok şu halı meselesi hoşuma gitti. Sabah ne varsa yükledik, çıktık. Bir gömlek alacağız diye de halıyı indirip bindirmedik."
+        },
+        {
+          "no": "48",
+          "sahne": "7B",
+          "plan": "Göğüs plan, yolcu koltuğundan",
+          "rec": false,
+          "karakterler": [
+            "FKT"
+          ],
+          "tarif": "Röportaj devam: uzun yıllık kullanım ve garanti.",
+          "prompt": "Same passenger-seat view: FKT, hands on the wheel, talking thoughtfully about long-term ownership, the evening city passing by outside.",
+          "metin": "SORU: Bir ticari araç aldığında kaç sene kullanmayı düşünürsün? / FKT: Ben araba aldım mı uzun yıllar bineyim isterim. Bir de Toyota Garanti ON varmış. Şartlarını sağladığında 10 yıla, 160 bin kilometreye kadar garanti imkânı var. Ben ona da bakarım."
+        },
+        {
+          "no": "49",
+          "sahne": "7B",
+          "plan": "Geniş plan (insert)",
+          "rec": false,
+          "karakterler": [
+            "Proace Cargo"
+          ],
+          "tarif": "Garanti süperi için araç yolda, temiz plan.",
+          "prompt": "Wide shot of the Proace Cargo driving along a city road at dusk, clean product shot with empty space for a caption.",
+          "metin": "EKRANA YAZI: Toyota Garanti ON / 10 yıl veya 160.000 km'ye kadar"
+        },
+        {
+          "no": "50",
+          "sahne": "8A",
+          "plan": "Orta plan",
+          "rec": false,
+          "karakterler": [
+            "FKT",
+            "Proace Cargo"
+          ],
+          "tarif": "Dükkâna geri döneriz. FKT araçtan iner, bize döner.",
+          "prompt": "Evening in front of the dry-cleaning shop with lights on inside; the Proace Cargo parked at the kerb, FKT standing by the door and turning to the camera, satisfied.",
+          "metin": "FKT: Evet, arabayı test ettik, işlerimizi hallettik. Sana da bayağı bir şey öğrettik. Nasıl, memnun musun?"
+        },
+        {
+          "no": "51",
+          "sahne": "8A",
+          "plan": "Göğüs plan, POV",
+          "rec": false,
+          "karakterler": [
+            "FKT"
+          ],
+          "tarif": "Başımızla evet deriz. FKT memnun; ertesi sabah için talimat verir. Kamera bir an durur.",
+          "prompt": "Chest-up shot of FKT pointing at the camera with a friendly but bossy expression, as if giving an order.",
+          "metin": "FKT: Güzel. O zaman sen yarın sabah sekizde dükkânda ol. / Niye şaşırdın? Ben de senden memnun kaldım. İşe aldım seni."
+        },
+        {
+          "no": "52",
+          "sahne": "8A",
+          "plan": "Orta plan, POV",
+          "rec": false,
+          "karakterler": [
+            "FKT",
+            "Eller"
+          ],
+          "tarif": "Fırçayı yavaşça FKT'ye uzatırız, arkamızı dönüp uzaklaşırız.",
+          "prompt": "First-person view: the viewer's hand slowly hands the scrubbing brush back to FKT, who takes it looking surprised.",
+          "metin": "—"
+        },
+        {
+          "no": "53",
+          "sahne": "8A",
+          "plan": "Geniş plan, POV (arkaya dönük)",
+          "rec": false,
+          "karakterler": [
+            "FKT",
+            "Proace Cargo"
+          ],
+          "tarif": "Uzaklaşırken FKT arkamızdan seslenir, kahkaha atar. Film biter.",
+          "prompt": "First-person view walking away down the evening street; behind, small in the frame, FKT stands by the van in front of the lit shop, laughing and waving the brush.",
+          "metin": "FKT: Nereye gidiyorsun? Daha üç tane lastik var! (FKT'nin kahkahasıyla film biter.)"
+        }
+      ]
+    }
+  ]
+}
