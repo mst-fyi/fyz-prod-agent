@@ -92,7 +92,7 @@ function checklist(s, items, x, y, w, h, size = 11) {
 
 // ---------- Kısa sahne adları ----------
 const KISA = {
-  "1A": "Soğuk açılış: paspas", "1B": "Başlık grafiği", "2A": "Dükkân, gömlek yığını",
+  "1A": "Açılış: paspas", "1B": "Başlık grafiği", "2A": "Dükkân, gömlek yığını",
   "3A": "Yükleme, Smart Cargo", "3B": "Lastik temizliği", "3C": "Insert: yükleme özellikleri",
   "4A": "Yola çıkış, sürüş", "4B": "Insert: ekran ve gösterge", "5A": "Dar sokak, sürgülü kapı",
   "5B": "Apartman, 5. kat şakası", "5C": "Insert: sağ-sol sürgülü kapı", "6A": "Çay teklifi, Uçmakdere park",
@@ -212,7 +212,7 @@ pres.addSection({ title: "Program" });
   });
   s.addText([
     { text: "akış: ", options: { bold: true, color: ACC } },
-    { text: "DÜKKÂN ÖNÜ 09.00–11.25 (1A soğuk açılışla başlar) > YOL 11.25–12.30 > yemek > UÇMAKDERE 13.45–15.15 > YOL 15.15–17.10 (dönüş, Sezer Tem, müşteri evi) > DÜKKÂN ÖNÜ 17.10–17.30", options: { color: INK, breakLine: true } },
+    { text: "DÜKKÂN ÖNÜ 09.00–11.25 (film 1A ile açılır) > YOL 11.25–12.30 > yemek > UÇMAKDERE 13.45–15.15 > YOL 15.15–17.10 (dönüş, Sezer Tem, müşteri evi) > DÜKKÂN ÖNÜ 17.10–17.30", options: { color: INK, breakLine: true } },
     { text: "cast: ", options: { bold: true, color: ACC } },
     { text: "FKT · kamera operatörü (helmet rig, elleri kadrajda)", options: { color: INK, breakLine: true } },
     { text: "2. ünite (insert): ", options: { bold: true, color: ACC } },
