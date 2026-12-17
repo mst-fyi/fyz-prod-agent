@@ -11,7 +11,7 @@ Tek film, gerçek bir esnafla (Freedom Kuru Temizleme sahibi, metinde FKT) bir i
 | 1 – Esnaflar Test Ediyor: Freedom Kuru Temizleme | FKT (gerçek esnaf) | FKT, "biz" (helmet rig'li kamera operatörü) | FKT dükkânı ve önü (Tekirdağ), Tekirdağ içi yollar, dar sokak, 5 katlı apartman önü, son teslimat adresi, Uçmakdere manzaralı alan | 180° arka kapılar, 6,6 m³ hacim, 1.360 kg kapasite, Smart Cargo (116 cm), şerit takip, aktif fren destekli ön çarpışma uyarı, sağ-sol sürgülü kapılar, 180° geri görüş kamerası, katlanabilir masa, ön yolcu koltuğu altı saklama, Toyota Garanti ON |
 
 Varsayımlar:
-- Açılış (1A, paspas silkeleme) hikâyenin sonundaki iddia sahnesinin (6C) ileri sarılmış hali; aynı lokasyonda (Uçmakdere) aynı seansta çekilir.
+- Açılış (1A, paspas silkeleme) hikâyenin sonundaki iddia sahnesinin (6C) ileri sarılmış hali. 1A dükkân önünde, günün ilk çekimi olarak çekilir (Mustafa, 2026-12-17; önceki: Uçmakdere'de 6C ile aynı seans).
 - "Biz" hiç konuşmaz; cevaplar baş sallama, el hareketi ve kamera hareketiyle verilir.
 - Replikler örnek; FKT'nin kendi sözleriyle söyleyeceği, ürün özelliği geçen cümlelerin (garanti, şerit takip vb.) ise metne yakın kalması gerektiği varsayıldı.
 - Dükkâna dönüş (8A) akşamüstü/gün batımı olarak yorumlandı; senaryoda "gece" geçmiyor.

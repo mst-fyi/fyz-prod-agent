@@ -198,7 +198,7 @@ const P = [
 pres.addSection({ title: "Program" });
 // 1. sayfa: künye
 {
-  const s = slide("> set dosyası · çekim akışı v3", "Cumartesi 19.12 · Tekirdağ", "Program");
+  const s = slide("> set dosyası · çekim akışı v4", "Cumartesi 19.12 · Tekirdağ", "Program");
   const bilgi = [
     ["tarih", "Cumartesi 19.12.2026"], ["kahvaltı / çıkış", "07.00 / 07.45 · Ramada"], ["dükkân · hazırlık", "08.00"],
     ["ilk motor", "09.00"], ["öğle", "12.30–13.45 · Uçmakdere"], ["son sahne (8A)", "17.10–17.30"],
@@ -212,7 +212,7 @@ pres.addSection({ title: "Program" });
   });
   s.addText([
     { text: "akış: ", options: { bold: true, color: ACC } },
-    { text: "DÜKKÂN ÖNÜ 09.00–11.25 > YOL 11.25–12.30 > yemek > UÇMAKDERE 13.45–15.15 > YOL 15.15–17.10 (dönüş, Sezer Tem, müşteri evi) > DÜKKÂN ÖNÜ 17.10–17.30", options: { color: INK, breakLine: true } },
+    { text: "DÜKKÂN ÖNÜ 09.00–11.25 (1A soğuk açılışla başlar) > YOL 11.25–12.30 > yemek > UÇMAKDERE 13.45–15.15 > YOL 15.15–17.10 (dönüş, Sezer Tem, müşteri evi) > DÜKKÂN ÖNÜ 17.10–17.30", options: { color: INK, breakLine: true } },
     { text: "cast: ", options: { bold: true, color: ACC } },
     { text: "FKT · kamera operatörü (helmet rig, elleri kadrajda)", options: { color: INK, breakLine: true } },
     { text: "2. ünite (insert): ", options: { bold: true, color: ACC } },
@@ -247,10 +247,11 @@ const FLOW = [
     ["08.00–09.00", "Dükkân: kamera + helmet rig testi, FKT yaka mikrofonu, dükkân ışığı, araç teslim kontrolü, lastik kirletme, yük hazırlığı", "yolcu koltuğu kamera montajı; insert ünitesi hazır"],
     ["08.00–09.00", "Mustafa + reji mini scout: Sezer Tem ve müşteri evi", "park yeri, sürgülü kapı tarafı, 5 katlı bina, 16.00 sonrası güneş"],
   ]},
-  { tip: "sahne", id: "2A", saat: "09.00–09.30", yer: "DÜKKÂN ÖNÜ · içeride", pt: "iç destek ışığı" },
-  { tip: "sahne", id: "3A", saat: "09.30–10.30", yer: "DÜKKÂN ÖNÜ", slot: "09.30 dışarı, arka kapılar · 09.50 yorgan geçişleri · 10.10 uzun halı, Smart Cargo, bezler" },
-  { tip: "sahne", id: "3C", saat: "10.30–10.45", yer: "DÜKKÂN ÖNÜ", pt: "insert ünitesi + ana kamera" },
-  { tip: "sahne", id: "3B", saat: "10.45–11.25", yer: "DÜKKÂN ÖNÜ", pt: "hızlandırılmış: insert ünitesi sabit kamera" },
+  { tip: "sahne", id: "1A", saat: "09.00–09.20", yer: "DÜKKÂN ÖNÜ · soğuk açılış", pt: "günün ilk çekimi; aracın yanına dar kadraj (6C Uçmakdere'de, arka plan tutmalı)", pp: "1B başlık grafiği bu kesmeye gelir" },
+  { tip: "sahne", id: "2A", saat: "09.20–09.45", yer: "DÜKKÂN ÖNÜ · içeride", pt: "iç destek ışığı" },
+  { tip: "sahne", id: "3A", saat: "09.45–10.35", yer: "DÜKKÂN ÖNÜ", slot: "09.45 dışarı, arka kapılar · 10.05 yorgan geçişleri · 10.20 uzun halı, Smart Cargo, bezler" },
+  { tip: "sahne", id: "3C", saat: "10.35–10.50", yer: "DÜKKÂN ÖNÜ", pt: "insert ünitesi + ana kamera" },
+  { tip: "sahne", id: "3B", saat: "10.50–11.25", yer: "DÜKKÂN ÖNÜ", pt: "hızlandırılmış: insert ünitesi sabit kamera" },
   { tip: "sahne", id: "4A", saat: "11.25–12.30", yer: "YOL · Uçmakdere'ye gidiş", slot: "11.25 park: telefon multimedyaya · 11.35–12.30 yolda sürüş (55 dk boyunca çekim)" },
   { tip: "sahne", id: "4B", saat: "11.25–12.30", yer: "YOL · insert", pt: "gösterge planları gidiş yolunda" },
   { tip: "blok", saat: "12.30–13.45", baslik: "Öğle yemeği · Uçmakdere", satir: [
@@ -259,8 +260,7 @@ const FLOW = [
   { tip: "sahne", id: "6A", saat: "13.45–14.05", yer: "UÇMAKDERE", slot: "13.45 park halinde araçta telefon, çay teklifi · 13.55 manzaraya geri park, geri görüş ekranı" },
   { tip: "sahne", id: "6D", saat: "13.55–14.05", yer: "UÇMAKDERE · insert ünitesi", pt: "dıştan geri park; masa ve koltuk altı detayları 6C sırasında" },
   { tip: "sahne", id: "6B", saat: "14.05–14.40", yer: "UÇMAKDERE · kabin içi" },
-  { tip: "sahne", id: "6C", saat: "14.40–15.15", yer: "UÇMAKDERE", pt: "1A aynı seansta; kum makrosu insert ünitesinde" },
-  { tip: "sahne", id: "1A", saat: "14.40–15.15", yer: "UÇMAKDERE · 6C ile aynı seans", pp: "1B başlık grafiği bu kesmeye gelir" },
+  { tip: "sahne", id: "6C", saat: "14.40–15.15", yer: "UÇMAKDERE", pt: "açılıştaki ana dönüş: paspas, kostüm ve FKT'nin duruşu sabahki 1A ile aynı; kum makrosu insert ünitesinde" },
   { tip: "sahne", id: "7B", saat: "15.15–16.10", yer: "YOL · dönüş", pt: "Uçmakdere'den 15.15'te çıkış; röportaj 55 dk boyunca" },
   { tip: "sahne", id: "7C", saat: "15.15–16.10", yer: "YOL · insert ünitesi", pt: "insert ünitesi önden gider, yol kenarından geçişi çeker; ana araç durmaz", sonra: "16.10–16.25 · 7A Son adres: uzun halı · YOL · Sezer Tem (sanat yükü teslimat öncesine getirir)" },
   { tip: "sahne", id: "7A", saat: "16.10–16.25", yer: "YOL · Sezer Tem (halı teslimi)", sonra: "16.25–16.35 taşınma > müşteri evi (≈ 3,4 km) · gömlekler ve paketler geri yüklenir" },
@@ -364,6 +364,7 @@ pres.addSection({ title: "Sonuç" });
 {
   const s = slide("> açık sorular · çekimden önce", "Kapanması gerekenler", "Sonuç");
   checklist(s, [
+    "1A dükkân önünde, 6C Uçmakdere'de: arka plan kurguda tutacak mı? (dar kadraj ya da 6C paspas kısmı da dükkân önünde)",
     "5B için 5 katlı apartman: müşteri evi mi, yakınında bir bina mı? (sabah scout)",
     "Uçmakdere'de kesin nokta: geri geri park, açık manzara",
     "Hava durumu 19.12: yağmurda yedek plan",
