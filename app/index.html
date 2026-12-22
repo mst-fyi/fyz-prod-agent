@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>fyz Set</title>
-<meta name="claude:search" content="Prodüksiyon set takip uygulaması: çekim günü sahneleri sırayla listeler, her sahnede senaryo metni, storyboard karesi, props ve kurulum kontrol listeleri bulunur. Ekip tablet ya da telefondan sahneyi çekiliyor ya da çekildi diye işaretler, işaretler herkeste anında görünür. Koyu mavi, monospace yazılı bir call sheet ve set dosyası uygulaması.">
+<meta name="claude:search" content="Prodüksiyon set takip uygulaması: çekim günü sahneleri sırayla listeler, her sahnede senaryo metni, storyboard karesi, unutulmaması gerekenler, props ve kurulum kontrol listeleri bulunur. Ekip tablet ya da telefondan sahneyi çekiliyor ya da çekildi diye işaretler, işaretler herkeste anında görünür. Koyu mavi, monospace yazılı bir call sheet ve set dosyası uygulaması.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kode+Mono:wght@400;600;700&display=swap">
 <style>
@@ -107,6 +107,13 @@ main{max-width:1400px;margin:0 auto;padding:14px 16px 60px}
 .tl{margin:0;padding:0;list-style:none}
 .tl li{font-size:14px;padding:3px 0}
 .tl li::before{content:"· ";color:var(--acc)}
+.unut{background:#3a2a00;border:2px solid var(--warn);border-radius:10px;padding:12px 14px;margin:0 0 16px}
+.unut h3{margin:0 0 6px;font-size:14px;color:var(--warn)}
+.unut .ck input{accent-color:var(--warn)}
+.ekle{display:flex;gap:8px;margin-top:8px}
+.ekle input{flex:1;min-height:44px;background:#00000040;border:1px solid var(--warn);border-radius:8px;padding:0 10px;font-size:16px}
+.ekle button{min-height:44px;padding:0 14px;border-radius:8px;background:var(--warn);color:#2a1d00;font-weight:700}
+.sil{color:var(--soft);font-size:18px;padding:0 6px}
 .kur{background:var(--card);border-radius:10px;padding:12px 14px;margin-top:16px}
 .kur h3{margin:0 0 4px;font-size:13px;color:var(--acc)}
 textarea{width:100%;min-height:70px;background:#06132e;border:1px solid var(--line);border-radius:8px;padding:8px;font-size:16px}
@@ -144,7 +151,7 @@ const h = (t) => { let x = 5381; for (const c of t) x = ((x * 33) ^ c.charCodeAt
 const DURUM = [["bekliyor", "Bekliyor"], ["cekiliyor", "Çekiliyor"], ["cekildi", "Çekildi"]];
 
 let P = null, db = null, user = null, assets = null, ben = null;
-const S = { sahne: {}, tik: {}, stb: {}, not: {} };
+const S = { sahne: {}, tik: {}, stb: {}, not: {}, unutma: {} };
 let adlar = {};
 
 const saatTxt = (ms) => { const d = new Date(ms); return String(d.getHours()).padStart(2, "0") + "." + String(d.getMinutes()).padStart(2, "0"); };
@@ -204,7 +211,7 @@ function listeHtml(secili) {
     const y = s.yer.split(" · ")[0];
     if (y !== yer) { o += '<div class="ara">' + esc(y) + "</div>"; yer = y; }
     const d = durumOf(s.id);
-    const items = s.props.map((p) => s.id + ":p:" + h(p)).concat([s.id + ":kur"]);
+    const items = unutmaKeys(s).concat(s.props.map((p) => s.id + ":p:" + h(p)), [s.id + ":kur"]);
     const ok = items.filter((k) => S.tik[k]?.ok).length;
     o += '<button class="sc ' + d + (s.id === secili ? " sel" : "") + '" data-s="' + s.id + '"><i class="dot ' + d + '"></i><span><span class="h">' + esc(s.baslik) + '</span><br><span class="m">' + esc(s.saat) + "</span></span><span class=\"c\">" + ok + "/" + items.length + "</span></button>";
   });
@@ -225,6 +232,7 @@ function detayHtml(s) {
   let o = '<button class="back" data-go="set">‹ sahneler</button>';
   o += '<div class="dh"><span class="saat">' + esc(s.saat) + '</span><span class="yer">' + esc(s.yer) + "</span><h1>" + esc(s.baslik) + '</h1><span class="meta">' + esc(s.ic) + (s.kare ? " · storyboard kare " + esc(s.kare) : "") + "</span></div>";
   o += '<div class="st">' + DURUM.map(([k, t]) => '<button data-d="' + k + '" class="' + (d === k ? "on" : "") + '">' + t + "</button>").join("") + (r && r.kim ? '<span class="kim">' + esc(kimYaz(r)) + "</span>" : "") + "</div>";
+  o += unutmaHtml(s);
   o += '<div class="grid"><div>';
   o += '<div class="stb">' + (img ? '<img alt="storyboard karesi ' + esc(s.stb_kare) + '" src="' + esc(img) + '">' : '<div class="ph">storyboard · kare ' + esc(s.stb_kare || s.kare) + "<br>görsel henüz yüklenmedi</div>") +
     (assets ? '<label>' + (img ? "kareyi değiştir" : "kare yükle") + '<input type="file" accept="image/*" data-up="' + s.id + '"></label>' : "") + "</div>";
@@ -239,6 +247,15 @@ function detayHtml(s) {
   if (s.kurulum) o += '<div class="kur"><h3>kurulum › bir sonraki sahne için</h3>' + ckHtml(s.id + ":kur", s.kurulum) + "</div>";
   o += '<div class="nav2">' + (i > 0 ? '<button data-s="' + P.sahneler[i - 1].id + '">‹ ' + esc(P.sahneler[i - 1].baslik) + "</button>" : "<span></span>") +
     (i < P.sahneler.length - 1 ? '<button data-s="' + P.sahneler[i + 1].id + '">' + esc(P.sahneler[i + 1].baslik) + " ›</button>" : "") + "</div>";
+  return o;
+}
+
+function ekUnutma(s) { return Object.entries(S.unutma).filter(([, r]) => r.sahne === s.id && r.metin).sort((a, b) => a[1].zaman - b[1].zaman); }
+function unutmaKeys(s) { return (s.unutma || []).map((u) => s.id + ":u:" + h(u)).concat(ekUnutma(s).map(([id]) => "u:" + id)); }
+function unutmaHtml(s) {
+  let o = '<div class="unut"><h3>unutma</h3>' + (s.unutma || []).map((u) => ckHtml(s.id + ":u:" + h(u), u)).join("");
+  ekUnutma(s).forEach(([id, r]) => { o += '<div style="display:flex;align-items:start">' + '<div style="flex:1">' + ckHtml("u:" + id, r.metin + (kimYaz(r) ? "  (" + kimYaz(r) + ")" : "")) + '</div><button class="sil" title="sil" data-sil="' + esc(id) + '">×</button></div>'; });
+  o += '<form class="ekle" data-ekle="' + s.id + '"><input id="ekle-' + s.id + '" placeholder="unutulmaması gereken bir şey ekle" autocomplete="off"><button>Ekle</button></form></div>';
   return o;
 }
 
@@ -274,6 +291,7 @@ function ciz(tam) {
   ["Set", "Haz", "Sur"].forEach((k, i) => $("#n" + k).classList.toggle("on", gorunum === ["set", "hazirlik", "surec"][i]));
   const m = $("#main");
   const odak = document.activeElement && document.activeElement.dataset && document.activeElement.dataset.not;
+  const ekOdak = document.activeElement && document.activeElement.id && document.activeElement.id.startsWith("ekle-") ? [document.activeElement.id, document.activeElement.value] : null;
   if (gorunum === "set") {
     const genis = innerWidth >= 900;
     const s = P.sahneler.find((x) => x.id === secili) || (genis ? simdiki() || P.sahneler[0] : null);
@@ -287,6 +305,7 @@ function ciz(tam) {
         two.querySelector(".det").innerHTML = detayHtml(s);
         const yeni = $("#not-" + s.id); yeni.value = deger; yeni.focus(); yeni.setSelectionRange(poz, poz);
       } else two.querySelector(".det").innerHTML = detayHtml(s);
+      if (ekOdak && $("#" + ekOdak[0])) { const x = $("#" + ekOdak[0]); x.value = ekOdak[1]; x.focus(); }
     }
   } else m.innerHTML = gorunum === "hazirlik" ? hazirlikHtml() : surecHtml();
 }
@@ -306,6 +325,18 @@ document.addEventListener("change", async (e) => {
     try { const a = await assets.upload(t.files[0]); await yaz("stb", t.dataset.up, { asset: a.id }); setDurum("kare yüklendi"); }
     catch (err) { setDurum("yüklenemedi: " + (err.message || "hata")); }
   }
+});
+document.addEventListener("submit", (e) => {
+  const f = e.target.closest("[data-ekle]"); if (!f) return;
+  e.preventDefault();
+  const inp = f.querySelector("input"), t = inp.value.trim(); if (!t) return;
+  inp.value = "";
+  yaz("unutma", Date.now().toString(36) + Math.random().toString(36).slice(2, 6), { sahne: f.dataset.ekle, metin: t });
+});
+document.addEventListener("click", async (e) => {
+  const b = e.target.closest("[data-sil]"); if (!b) return;
+  const id = b.dataset.sil; delete S.unutma[id]; ciz();
+  if (db) try { await db.doc("unutma/" + id).delete(); } catch (err) { setDurum("silinemedi"); }
 });
 document.addEventListener("focusout", (e) => {
   const t = e.target;
@@ -331,12 +362,12 @@ setInterval(() => gorunum === "set" && ciz(), 60000);
   if (user) { try { const me = await user.me(); ben = (me && me.id) || (await user.id()); } catch (e) {} }
   if (!db) { clearTimeout(zt); setDurum("çevrimdışı: işaretler kaydedilmez"); ciz(); return; }
   let gelen = 0;
-  ["sahne", "tik", "stb", "not"].forEach((kol) => {
+  ["sahne", "tik", "stb", "not", "unutma"].forEach((kol) => {
     db.collection(kol).onSnapshot((snap) => {
       const yeni = {};
       snap.docs.forEach((d) => (yeni[d.id] = Object.assign({}, d.data())));
       S[kol] = yeni;
-      if (++gelen >= 4) { clearTimeout(zt); setDurum("canlı"); }
+      if (++gelen >= 5) { clearTimeout(zt); setDurum("canlı"); }
       ciz(); isimler();
     }, (err) => { clearTimeout(zt); setDurum("bağlantı hatası: " + (err.message || "")); });
   });
