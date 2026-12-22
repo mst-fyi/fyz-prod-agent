@@ -56,10 +56,8 @@ nav a.on{color:var(--ink);border-color:var(--acc)}
 <style>
 main{max-width:1400px;margin:0 auto;padding:14px 16px 60px}
 .two{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
-@media(min-width:900px){.two{grid-template-columns:340px minmax(0,1fr)}.two .ozet{grid-column:1;grid-row:1}.two .list{grid-row:2}.two .det{grid-column:2;grid-row:1/span 2}}
-@media(min-width:1280px){.two{grid-template-columns:300px minmax(0,1fr) 260px}.two .ozet{grid-column:3;grid-row:1;position:sticky;top:120px}.two .list{grid-row:1/span 2}.two .det{grid-row:1/span 2}}
+@media(min-width:900px){.two{grid-template-columns:340px minmax(0,1fr)}}
 @media(min-width:900px){.two .list{position:sticky;top:120px;max-height:calc(100vh - 135px);overflow:auto}}
-@media(min-width:900px){.now{display:none}}
 .now{background:var(--card);border-radius:10px;padding:12px 14px;margin-bottom:12px}
 .now small{color:var(--acc);font-weight:700;display:block}
 .now .t{font-size:18px;font-weight:700}
@@ -129,18 +127,6 @@ main{max-width:1400px;margin:0 auto;padding:14px 16px 60px}
 .kt i{display:block;color:var(--soft);margin-top:4px}
 .kok{display:flex;align-items:center;gap:8px;padding:8px 12px;border-top:1px solid #ffffff10;font-size:13px;min-height:44px;cursor:pointer}
 .kok input{width:22px;height:22px;accent-color:var(--ok)}
-.ozet{background:var(--card2);border-radius:10px;padding:12px 14px;align-self:start}
-.ozet h3{margin:0 0 10px;font-size:13px;color:var(--acc)}
-.oz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.oz div{background:var(--bg);border-radius:8px;padding:8px 10px}
-.oz b{display:block;font-size:26px;line-height:1.1}
-.oz small{color:var(--soft);font-size:11px}
-.oz .w{grid-column:1/-1}
-.oz .uy b{color:var(--warn)}
-.kb{height:6px;background:var(--line);border-radius:3px;margin-top:6px;overflow:hidden}.kb i{display:block;height:100%;background:var(--ok)}
-.kal{margin:10px 0 0;padding:0;list-style:none;font-size:12px}
-.kal li{display:flex;justify-content:space-between;padding:3px 0;border-bottom:1px solid #ffffff10}
-@media(max-width:899px){.two.detay .ozet{display:none}.kal{display:none}}
 .unut{background:#3a2a00;border:2px solid var(--warn);border-radius:10px;padding:12px 14px;margin:16px 0 0}
 .unut h3{margin:0 0 6px;font-size:14px;color:var(--warn)}
 .unut .ck input{accent-color:var(--warn)}
@@ -214,8 +200,12 @@ async function yaz(kol, id, veri) {
 }
 
 function ilerleme() {
+  const L = P.sahneler, K = [...new Map(L.flatMap((s) => s.kareler || []).map((k) => [k.no, k])).values()], kc = K.filter((k) => S.tik["k:" + k.no]?.ok).length;
+  const uk = L.flatMap((s) => unutmaKeys(s)).filter((k) => !S.tik[k]?.ok).length;
+  let gb = P.gun_batimi || "";
+  if (bugun() === P.tarih && gb) { const d = new Date(), f = dk(gb) - (d.getHours() * 60 + d.getMinutes()); gb = f > 0 ? Math.floor(f / 60) + " sa " + (f % 60) + " dk kaldı" : "battı"; }
   const n = P.sahneler.length, c = P.sahneler.filter((s) => durumOf(s.id) === "cekildi").length;
-  $("#prog").innerHTML = "<b>" + c + "/" + n + "</b> sahne çekildi";
+  $("#prog").innerHTML = "sahne <b>" + c + "/" + n + "</b> · kare <b>" + kc + "/" + K.length + "</b> · <span style=\"color:var(--warn)\">unutma <b style=\"color:var(--warn)\">" + uk + "</b> açık</span>" + (gb ? " · gün batımı <b>" + gb + "</b>" : "");
   $("#barI").style.width = (100 * c / n) + "%";
 }
 
@@ -281,24 +271,6 @@ function detayHtml(s) {
   return o;
 }
 
-function ozetHtml() {
-  const L = P.sahneler, n = L.length, c = L.filter((s) => durumOf(s.id) === "cekildi").length;
-  const K = [...new Map(L.flatMap((s) => s.kareler || []).map((k) => [k.no, k])).values()], kc = K.filter((k) => S.tik["k:" + k.no]?.ok).length;
-  const U = L.flatMap((s) => unutmaKeys(s)), uk = U.filter((k) => !S.tik[k]?.ok).length;
-  const sm = simdiki(), g = gecikme(sm);
-  let gb = "";
-  if (bugun() === P.tarih && P.gun_batimi) { const d = new Date(), f = dk(P.gun_batimi) - (d.getHours() * 60 + d.getMinutes()); gb = f > 0 ? Math.floor(f / 60) + " sa " + (f % 60) + " dk" : "battı"; }
-  const kalan = L.filter((s) => durumOf(s.id) !== "cekildi").map((s) => [s.baslik, (s.kareler || []).filter((k) => !S.tik["k:" + k.no]?.ok).length]);
-  let o = "<h3>genel durum</h3><div class=\"oz\">";
-  o += "<div><b>" + (n - c) + "</b><small>sahne kaldı · " + c + "/" + n + " çekildi</small></div>";
-  o += "<div><b>" + (K.length - kc) + "</b><small>kare kaldı · " + kc + "/" + K.length + '</small><div class="kb"><i style="width:' + (K.length ? 100 * kc / K.length : 0) + '%"></i></div></div>';
-  o += '<div class="uy"><b>' + uk + "</b><small>unutma maddesi açık</small></div>";
-  o += "<div><b>" + (gb || P.gun_batimi || "–") + "</b><small>" + (gb ? "gün batımına" : "gün batımı") + "</small></div>";
-  if (sm) o += '<div class="w"><small>' + (durumOf(sm.id) === "cekiliyor" ? "şimdi" : "sıradaki") + "</small><br>" + esc(sm.baslik) + (g ? "<br><small>" + esc(g) + "</small>" : "") + "</div>";
-  o += "</div>";
-  if (kalan.length) o += '<ul class="kal">' + kalan.map(([a, b]) => "<li><span>" + esc(a) + "</span><span>" + b + " kare</span></li>").join("") + "</ul>";
-  return o;
-}
 function karelerHtml(s) {
   const K = s.kareler || [];
   if (!K.length) return "";
@@ -358,11 +330,10 @@ function ciz(tam) {
   if (gorunum === "set") {
     const genis = innerWidth >= 900;
     const s = P.sahneler.find((x) => x.id === secili) || (genis ? simdiki() || P.sahneler[0] : null);
-    if (!m.querySelector(".two") || tam) m.innerHTML = '<div class="two"><div class="ozet"></div><div class="list"></div><div class="det"></div></div>';
+    if (!m.querySelector(".two") || tam) m.innerHTML = '<div class="two"><div class="list"></div><div class="det"></div></div>';
     const two = m.querySelector(".two");
     two.classList.toggle("detay", !!secili);
     two.querySelector(".list").innerHTML = listeHtml(s && s.id);
-    two.querySelector(".ozet").innerHTML = ozetHtml();
     if (s) {
       const ks = two.querySelector(".kars"), kx = ks && two.dataset.ks === s.id ? ks.scrollLeft : 0;
       if (odak === s.id) {
