@@ -145,6 +145,7 @@ main{max-width:1400px;margin:0 auto;padding:14px 16px 60px}
 .kform button{min-height:44px;padding:0 16px;border-radius:8px;background:var(--acc);color:var(--bg);font-weight:700}
 .gbas{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
 .gbas a{color:var(--acc);font-weight:700}
+.yen{min-height:40px;padding:0 12px;border-radius:8px;background:var(--card2);color:var(--acc);font-weight:700}
 .gozet{color:var(--soft);font-size:13px;margin:0 0 12px}
 .gfaz{margin-bottom:12px}
 .gp{width:36px;height:36px;border-radius:8px;color:var(--acc);font-size:20px}
@@ -477,7 +478,7 @@ async function gorevEkle() {
 }
 
 function gorevHtml() {
-  let o = '<div class="sec"><div class="gbas"><h2>Görevler · ' + esc(P.notion ? P.notion.proje_ad : "") + "</h2>" + (P.notion ? '<a href="' + esc(P.notion.proje) + '" target="_blank" rel="noopener">Notion\'da aç ›</a>' : "") + "</div>";
+  let o = '<div class="sec"><div class="gbas"><h2>Görevler · ' + esc(P.notion ? P.notion.proje_ad : "") + "</h2>" + (P.notion ? '<a href="' + esc(P.notion.proje) + '" target="_blank" rel="noopener">Notion\'da aç ›</a>' : "") + (mcp ? '<button class="yen" data-yenile="1">↻ yenile</button>' : "") + "</div>";
   if (N.durum === "yok") return o + '<div class="yakinda">Notion bağlantısı bu cihazda kullanılamıyor. Görevleri görmek için Claude\'da Notion bağlayıcısının bağlı olması ve bu sayfaya izin vermen gerekiyor.</div></div>';
   if (N.durum === "bekliyor") return o + '<div class="yakinda">Notion\'dan görevler alınıyor…</div></div>';
   if (N.durum === "hata" && !N.gorevler.length) return o + '<div class="yakinda">Notion\'dan alınamadı: ' + esc(N.hata) + "</div></div>";
@@ -562,7 +563,7 @@ function ciz(tam) {
   } else {
     const keep = ["k-ad", "k-link", "k-not", "g-ad", "g-ust", "g-tarih", "gt-bas", "gt-bit"].map((i) => [i, $("#" + i)?.value || ""]), fo = document.activeElement?.id, sy = scrollY;
     m.innerHTML = gorunum === "hazirlik" ? hazirlikHtml() : gorunum === "gorevler" ? gorevHtml() : surecHtml();
-    if (gorunum === "gorevler") notionBasla();
+    if (gorunum === "gorevler") { if (nIzle && mcp && tam) nYenile(); notionBasla(); }
     keep.forEach(([i, v]) => { if ($("#" + i)) $("#" + i).value = v; });
     if (fo && $("#" + fo)) $("#" + fo).focus({ preventScroll: true });
     scrollTo(0, sy);
@@ -617,6 +618,7 @@ document.addEventListener("submit", (e) => {
 document.addEventListener("click", async (e) => {
   const gk = e.target.closest("[data-gkim]");
   if (gk) { const id = gk.dataset.gkim; gKim.has(id) ? gKim.delete(id) : gKim.add(id); gk.classList.toggle("on", gKim.has(id)); gk.setAttribute("aria-pressed", gKim.has(id)); return; }
+  if (e.target.closest("[data-yenile]")) { setDurum("Notion'dan yenileniyor…"); nYenile().then(() => setDurum("canlı")); return; }
   const gt = e.target.closest("[data-gtar]");
   if (gt) { gTarih = gt.dataset.gtar; ciz(); setTimeout(() => $("#gt-bas")?.focus(), 0); return; }
   if (e.target.closest("[data-gtvaz]")) { gTarih = null; ciz(); return; }
