@@ -46,9 +46,9 @@ nav a.on{color:var(--ink);border-color:var(--acc)}
   </div>
   <div class="bar"><i id="barI"></i></div>
   <nav>
-    <a href="#set" id="nSet">Set</a>
-    <a href="#hazirlik" id="nHaz">Hazırlık</a>
     <a href="#gorevler" id="nGor">Görevler</a>
+    <a href="#hazirlik" id="nHaz">Program</a>
+    <a href="#set" id="nSet">Akış</a>
     <a href="#surec" id="nSur">Süreç</a>
     <span id="durum">bağlanıyor…</span>
   </nav>
@@ -470,7 +470,7 @@ function surecHtml() {
 
 let gorunum = "set", secili = null;
 function rota() {
-  const x = (location.hash || "#set").slice(1);
+  const x = (location.hash || "#gorevler").slice(1);
   if (x.startsWith("s-") && P.sahneler.some((s) => s.id === x.slice(2))) { gorunum = "set"; secili = x.slice(2); }
   else { gorunum = ["hazirlik", "gorevler", "surec"].includes(x) ? x : "set"; secili = gorunum === "set" ? null : secili; }
   ciz(true);
