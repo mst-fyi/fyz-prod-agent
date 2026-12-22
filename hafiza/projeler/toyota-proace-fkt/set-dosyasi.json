@@ -1,0 +1,468 @@
+{
+ "dosya": "Proace FKT set dosyasi 19.12.pptx",
+ "alt_bilgi": "Toyota Proace Cargo · Esnaflar Test Ediyor // FKT · set dosyası · 19.12.2026 · Tekirdağ",
+ "akis_versiyonu": "akis-v6.md",
+ "kunye": {
+  "etiket": "> set dosyası · çekim akışı v6",
+  "baslik": "Cumartesi 19.12 · Tekirdağ",
+  "bilgi": [
+   [
+    "tarih",
+    "19.12.2026 Cumartesi"
+   ],
+   [
+    "kahvaltı / çıkış",
+    "07.00 / 07.45 · Ramada"
+   ],
+   [
+    "ilk motor",
+    "09.00 · dükkân"
+   ],
+   [
+    "gün batımı / paydos",
+    "17.44 / 18.15"
+   ]
+  ],
+  "akis": [
+   [
+    "09.00–11.05",
+    "DÜKKÂN ÖNÜ",
+    "dükkân, yükleme, lastik"
+   ],
+   [
+    "11.05–11.35",
+    "YOLA ÇIKIŞ",
+    "sürüş, Tekirdağ içi"
+   ],
+   [
+    "11.40–11.55",
+    "1. TESLİMAT",
+    "dar sokak, müşteri evi"
+   ],
+   [
+    "11.55–12.10",
+    "2. TESLİMAT",
+    "5 katlı apartman"
+   ],
+   [
+    "12.10–13.05",
+    "UÇMAKDERE YOLU",
+    "55 dk"
+   ],
+   [
+    "13.05–13.55",
+    "ÖĞLE YEMEĞİ",
+    "Uçmakdere"
+   ],
+   [
+    "13.55–15.45",
+    "UÇMAKDERE",
+    "çay, leke, açılış + paspas"
+   ],
+   [
+    "15.45–16.40",
+    "DÖNÜŞ YOLU",
+    "55 dk, son adrese"
+   ],
+   [
+    "16.40–16.55",
+    "3. TESLİMAT",
+    "son adres, uzun halı"
+   ],
+   [
+    "16.55–17.25",
+    "DÖNÜŞ RÖPORTAJI",
+    "yolda, dükkâna"
+   ],
+   [
+    "17.25–17.40",
+    "DÜKKÂN ÖNÜ",
+    "dükkâna dönüş, son ışık"
+   ]
+  ],
+  "alt": [
+   [
+    "cast",
+    "FKT · kamera operatörü (helmet rig, elleri kadrajda)"
+   ],
+   [
+    "2. ünite (b team)",
+    "sadece yol takipleri, araç takip (FX3, Movmax + Osmo Pocket 3)"
+   ]
+  ]
+ },
+ "sayfalar": [
+  {
+   "tip": "blok",
+   "saat": "07.00–09.00",
+   "baslik": "Sabah",
+   "satir": [
+    [
+     "07.00–07.45",
+     "Kahvaltı · Ramada Tekirdağ",
+     ""
+    ],
+    [
+     "07.45–08.00",
+     "Çıkış > Dry Freedom Kuru Temizleme",
+     ""
+    ],
+    [
+     "08.00–09.00",
+     "Dükkân: kamera + helmet rig testi, FKT yaka mikrofonu, araç teslim kontrolü, lastik kirletme, yük hazırlığı; askılı gömlekler dükkân içinde hazır",
+     "yolcu koltuğu kamera montajı; b team araç takip hazırlığı"
+    ],
+    [
+     "08.00–09.00",
+     "Mustafa + Görkem + Kaan mini scout: teslimat noktalarını buluruz",
+     "1. teslimat dar sokak, 2. teslimat 5 katlı apartman, 3. teslimat son adres (uzun halı); park yeri, sürgülü kapı tarafı"
+    ]
+   ]
+  },
+  {
+   "saat": "09.00–09.25",
+   "yer": "DÜKKÂN ÖNÜ · içeride",
+   "baslik": "Dükkân, gömlek yığını",
+   "alt": "İç Gün · kare 06–07",
+   "metin": [
+    "2A"
+   ],
+   "props": [
+    "Askılı ütülü gömlekler (naylon kılıflı, çok sayıda)",
+    "ütü masası",
+    "buharlı ütü",
+    "askı rayları"
+   ],
+   "teknik": [
+    "helmet rig",
+    "yaka mik"
+   ],
+   "bteam": [],
+   "kurulum": "Yükleme için: Proace'in yanına halılar ve yorganlar taşınır, arka kapılar kapalı. Uzun halı ve Smart Cargo bölmesi hazır."
+  },
+  {
+   "saat": "09.25–10.30",
+   "yer": "DÜKKÂN ÖNÜ",
+   "baslik": "Yükleme, Smart Cargo",
+   "alt": "Dış Gün (park) · kare 08–16",
+   "metin": [
+    "3A"
+   ],
+   "props": [
+    "Rulo halılar (biri çok uzun, katlanmaz)",
+    "katlı yorganlar",
+    "askılı gömlekler",
+    "gömlek askı rayı/askılık",
+    "yük sabitleme kayışı",
+    "temiz beyaz bezler",
+    "Dolu yük alanı düzeni",
+    "temiz bezler"
+   ],
+   "teknik": [
+    "helmet rig",
+    "yaka mik",
+    "araç içi + kabin açısı",
+    "devamlılık: yük doluluğu",
+    "tripod / slider"
+   ],
+   "bteam": [],
+   "kurulum": "Lastik için: kova, sabunlu su, lastik fırçası ve havlu aracın yanında; lastikler kirli. Hızlandırılmış için sabit kamera kurulur."
+  },
+  {
+   "saat": "10.30–11.05",
+   "yer": "DÜKKÂN ÖNÜ",
+   "baslik": "Lastik temizliği",
+   "alt": "Dış Gün (park) · kare 17–22",
+   "metin": [
+    "3B"
+   ],
+   "props": [
+    "Kova",
+    "hafif sabunlu su",
+    "lastik fırçası",
+    "durulama suyu (hortum ya da ikinci kova)",
+    "tozlu/kirli lastikler",
+    "havlu"
+   ],
+   "teknik": [
+    "helmet rig, alçak açı",
+    "yaka mik",
+    "sabit kamera (hızlandırılmış)",
+    "zemin ıslanır"
+   ],
+   "bteam": [],
+   "kurulum": "Sürüş için: FKT'nin telefonu ve kablosu, navigasyonda örnek adres, yolcu koltuğu kamerası. Gömlekler yan sürgülü kapı tarafında askıda."
+  },
+  {
+   "saat": "11.05–11.35",
+   "yer": "YOL · Tekirdağ içi",
+   "baslik": "Yola çıkış, sürüş",
+   "alt": "İç Gün (hareket) · kare 23–25",
+   "metin": [
+    "4A"
+   ],
+   "props": [
+    "FKT'nin telefonu",
+    "kablo",
+    "Navigasyon içeriği (markasız/örnek adres)"
+   ],
+   "teknik": [
+    "yolcu koltuğu kamera",
+    "yaka mik",
+    "gerçek trafik",
+    "ekran makro"
+   ],
+   "bteam": [
+    "araç takip: FX3",
+    "Movmax + Osmo Pocket 3"
+   ],
+   "kurulum": "1. teslimat için: dar sokakta park yeri; gömlekler yan sürgülü kapıdan alınacak şekilde, halılar ve yorganlar yerinde."
+  },
+  {
+   "saat": "11.40–11.55",
+   "yer": "MÜŞTERİ EVİ",
+   "baslik": "1. teslimat · Dar sokak, sürgülü kapı",
+   "alt": "Dış Gün (park) · kare 26–28",
+   "metin": [
+    "5A"
+   ],
+   "props": [
+    "Askılı gömlekler",
+    "arkada yerinde duran halı/yorgan",
+    "Yük alanı düzeni"
+   ],
+   "teknik": [
+    "helmet rig",
+    "yaka mik",
+    "yüksek açı: pole / crane"
+   ],
+   "bteam": [],
+   "kurulum": "2. teslimat için: 5 katlı apartman önü; paketli halı ve kıyafet poşetleri arka kapının ağzında."
+  },
+  {
+   "saat": "11.55–12.10",
+   "yer": "MÜŞTERİ EVİ · 5 katlı apartman",
+   "baslik": "2. teslimat · Apartman, 5. kat şakası",
+   "alt": "Dış Gün (park) · kare 29–32",
+   "metin": [
+    "5B"
+   ],
+   "props": [
+    "Paketli halı",
+    "temiz kıyafet poşeti/askılar"
+   ],
+   "teknik": [
+    "helmet rig",
+    "yaka mik",
+    "tilt up"
+   ],
+   "bteam": [
+    "araç takip: FX3",
+    "Movmax + Osmo Pocket 3"
+   ],
+   "kurulum": "Uçmakdere için: katlanabilir masa, termos (çay), 2 bardak, simit, peçete, temiz bezler, yedek pantolon araçta. Paspas, kum ve halı fırçası da yanımızda."
+  },
+  {
+   "saat": "13.55–14.15",
+   "yer": "UÇMAKDERE",
+   "baslik": "Çay teklifi, Uçmakdere park",
+   "alt": "İç Gün (hareket) · kare 33–36, 38",
+   "metin": [
+    "6A"
+   ],
+   "props": [
+    "FKT'nin telefonu",
+    "Masa düzeni"
+   ],
+   "teknik": [
+    "yolcu koltuğu kamera",
+    "yaka mik",
+    "geri görüş ekranı",
+    "ekran yansıması"
+   ],
+   "bteam": [
+    "araç takip: FX3",
+    "Movmax + Osmo Pocket 3"
+   ],
+   "kurulum": "Kabinde çay için: masa açılmaya hazır, termos dolu, bardaklar ve simitler; dökülecek çay ılık, yedek pantolonlar elde."
+  },
+  {
+   "saat": "14.15–14.50",
+   "yer": "UÇMAKDERE · kabin içi",
+   "baslik": "Kabinde çay, leke dersi",
+   "alt": "İç Gün (park) · kare 36–40",
+   "metin": [
+    "6B"
+   ],
+   "props": [
+    "Katlanabilir masa (araç donanımı)",
+    "termos",
+    "iki çay bardağı",
+    "simitler",
+    "peçete",
+    "çay",
+    "temiz beyaz bezler",
+    "açık renk pantolon (leke için, yedekli)"
+   ],
+   "teknik": [
+    "helmet rig",
+    "yaka mik",
+    "dar kabin",
+    "kontrollü çay dökümü",
+    "yedek pantolon"
+   ],
+   "bteam": [],
+   "kurulum": "Açılış + paspas için: araç paspasına kum yedirilir, yedek paspas ve kum hazır, halı fırçası; FKT kostümü ve duruşu açılışa göre."
+  },
+  {
+   "saat": "14.50–15.45",
+   "yer": "UÇMAKDERE",
+   "baslik": "Açılış + paspas iddiası",
+   "alt": "Dış Gün (park) · kare 01–04, 41–45",
+   "metin": [
+    "1A",
+    {
+     "ayrac": "Paspas iddiası"
+    },
+    "6C"
+   ],
+   "props": [
+    "araç paspası (yedekli)",
+    "kum (paspasa yedirilmiş)",
+    "halı fırçası",
+    "ilk silkelemenin kum öbeği"
+   ],
+   "teknik": [
+    "helmet rig",
+    "yaka mik",
+    "açılış ve iddia aynı seans, aynı paspas",
+    "her tekrarda kum yeniden",
+    "kum makro"
+   ],
+   "bteam": [],
+   "kurulum": "Son adres için: uzun paketli halı araçta, ucu tutulabilir durumda. Kabinde çay ve kum temizlenir."
+  },
+  {
+   "saat": "16.40–16.55",
+   "yer": "SON ADRES",
+   "baslik": "3. teslimat · Son adres: uzun halı",
+   "alt": "Dış Gün (park) · kare 46",
+   "metin": [
+    "7A"
+   ],
+   "props": [
+    "Uzun paketli halı"
+   ],
+   "teknik": [
+    "helmet rig",
+    "yaka mik"
+   ],
+   "bteam": [
+    "araç takip: FX3",
+    "Movmax + Osmo Pocket 3"
+   ],
+   "kurulum": "Dönüş röportajı için: FKT yaka mik, sorular hazır, yolcu koltuğu kamerası; b team araç takip yerinde."
+  },
+  {
+   "saat": "16.55–17.25",
+   "yer": "YOL · dönüş",
+   "baslik": "Dönüş yolu röportajı",
+   "alt": "İç Akşam (hareket) · kare 47–49",
+   "metin": [
+    "7B"
+   ],
+   "props": [],
+   "teknik": [
+    "yolcu koltuğu kamera",
+    "yaka mik (FKT + soru)",
+    "röportaj 30 dk, sürüşte",
+    "yol takip: ilk 15 dk"
+   ],
+   "bteam": [
+    "araç takip: FX3",
+    "Movmax + Osmo Pocket 3"
+   ],
+   "kurulum": "Dükkâna dönüş için: dükkân ışıkları açık, lastik fırçası elimizde."
+  },
+  {
+   "saat": "17.25–17.40",
+   "yer": "DÜKKÂN ÖNÜ · SON IŞIK",
+   "baslik": "Dükkâna dönüş, işe alındın",
+   "alt": "Dış Akşam (park) · kare 50–53",
+   "metin": [
+    "8A"
+   ],
+   "props": [
+    "Lastik fırçası",
+    "dükkân ışıkları açık"
+   ],
+   "teknik": [
+    "helmet rig",
+    "yaka mik",
+    "son ışık: gün batımı 17.44"
+   ],
+   "bteam": [
+    "araç takip: FX3",
+    "Movmax + Osmo Pocket 3"
+   ],
+   "kurulum": ""
+  }
+ ],
+ "acik_sorular": [
+  "5. kat şakası için 5 katlı apartman: müşteri evi mi, yakınında bir bina mı? (sabah scout)",
+  "Uçmakdere'de kesin nokta: geri geri park, açık manzara",
+  "Hava durumu 19.12: yağmurda yedek plan",
+  "Sürüş ve dar sokak repliklerinde \"İstanbul\": FKT Tekirdağ'a göre mi söyleyecek?",
+  "Dönüş röportajı soruları VO mu, ekranda yazı mı? 2. sorunun cevabı yarım",
+  "Şerit takip ve ön çarpışma uyarısı sette gösterilebilir mi?",
+  "Teslimat noktalarında izin / haber"
+ ],
+ "ihtiyaclar_baslik": "fyz.fyi · kuru temizlemeci · Toyota",
+ "ihtiyaclar": [
+  [
+   "fyz.fyi",
+   [
+    "Helmet rig + operatör, hafif kamera, geniş lens",
+    "Yolcu koltuğu kamera rig'i",
+    "Tripod, slider, makro, pole",
+    "Yaka mikrofonu x2, ses kayıtçı",
+    "B team araç takip: FX3, Movmax + Osmo Pocket 3",
+    "Kum, termos, 2 çay bardağı, simit, peçete",
+    "Lastik kirletme, durulama suyu, havlu",
+    "Markasızlaştırma bantları",
+    "Operatör üstü; açık renk pantolon x3–4",
+    "İzinler, muvafakatnameler, Ramada, ulaşım, catering"
+   ]
+  ],
+  [
+   "kuru temizlemeci",
+   [
+    "Askılı ütülü gömlekler, naylon kılıflı (çok)",
+    "Uzun, katlanmayan halı + rulo halılar",
+    "Katlı yorganlar",
+    "Teslimat paketleri, kıyafet poşetleri",
+    "Halı paspas + yedek",
+    "Halı fırçası, lastik fırçası, kova",
+    "Temiz beyaz bezler",
+    "Dükkân: ütü masası, ütü, askı rayları",
+    "Dükkân + önü kullanımı, elektrik",
+    "FKT: muvafakat, ehliyet, iş kıyafeti, telefon"
+   ]
+  ],
+  [
+   "Toyota",
+   [
+    "Proace Cargo: renk / versiyon",
+    "Teslim: 19.12 sabahı, 08.00 dükkânda (teyit)",
+    "Yakıt dolu, temiz, yedek anahtar, plaka kararı",
+    "Sette teknisyen",
+    "Çalışır: kapılar, Smart Cargo, masa, koltuk altı",
+    "Multimedya, geri görüş; şerit / çarpışma demo",
+    "Yazılı teyit: 6,6 m³ · 1.360 kg · 116 cm",
+    "Garanti ON yasal yazı metni",
+    "İzin: FKT sürer (sigorta), lastik yıkama, kabinde çay",
+    "Paspas aracın kendi paspası mı? (kum izni)"
+   ]
+  ]
+ ]
+}
