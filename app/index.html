@@ -34,7 +34,8 @@ nav{display:flex;gap:4px;margin-top:6px}
 nav a{padding:10px 14px;color:var(--soft);text-decoration:none;border-bottom:3px solid transparent;font-weight:600}
 nav a.on{color:var(--ink);border-color:var(--acc)}
 #durum{font-size:12px;color:var(--soft);margin-left:auto;align-self:center}
-@media(max-width:600px){nav{flex-wrap:wrap}#durum{flex-basis:100%;margin:0 0 6px}.day{flex-basis:100%;order:3}}
+#navsaat{align-self:center;font-size:20px;margin-left:14px;color:var(--ink)}
+@media(max-width:600px){nav{flex-wrap:wrap}#navsaat{margin-left:auto;font-size:16px}#durum{flex-basis:100%;margin:0 0 6px;order:9}.day{flex-basis:100%;order:3}}
 </style>
 <header>
   <div class="top">
@@ -51,6 +52,7 @@ nav a.on{color:var(--ink);border-color:var(--acc)}
     <a href="#set" id="nSet">Akış</a>
     <a href="#surec" id="nSur">Süreç</a>
     <span id="durum">bağlanıyor…</span>
+    <b id="navsaat" data-saat></b>
   </nav>
 </header>
 
@@ -231,6 +233,7 @@ const S = { sahne: {}, tik: {}, stb: {}, not: {}, unutma: {}, konum: {}, ngorev:
 let adlar = {};
 
 const simdiTxt = () => { const d = new Date(); return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0"); };
+document.addEventListener("DOMContentLoaded", () => document.querySelectorAll("[data-saat]").forEach((e) => (e.textContent = simdiTxt())));
 setInterval(() => document.querySelectorAll("[data-saat]").forEach((e) => (e.textContent = simdiTxt())), 10000);
 const saatTxt = (ms) => { const d = new Date(ms); return String(d.getHours()).padStart(2, "0") + "." + String(d.getMinutes()).padStart(2, "0"); };
 const dk = (s) => { const [a, b] = s.split(/[.:]/).map(Number); return a * 60 + b; };
