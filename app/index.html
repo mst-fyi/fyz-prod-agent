@@ -80,6 +80,9 @@ main{max-width:1400px;margin:0 auto;padding:14px 16px 60px}
 .dh{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px}
 .dh .saat{font-size:clamp(26px,4vw,40px);font-weight:700;color:var(--acc);line-height:1.05}
 .dh .yer{font-size:18px;font-weight:700}
+.simdi{margin-left:auto;text-align:right;line-height:1}
+.simdi small{display:block;font-size:11px;color:var(--soft)}
+.simdi b{font-size:clamp(26px,4vw,40px);color:var(--ink)}
 .dh h1{flex-basis:100%;margin:2px 0 0;font-size:clamp(20px,2.6vw,28px);line-height:1.1}
 .dh .meta{flex-basis:100%;font-size:12px;color:var(--soft)}
 .st{display:flex;gap:8px;margin:14px 0;flex-wrap:wrap}
@@ -222,6 +225,8 @@ let P = null, db = null, user = null, assets = null, ben = null;
 const S = { sahne: {}, tik: {}, stb: {}, not: {}, unutma: {}, konum: {}, ngorev: {} };
 let adlar = {};
 
+const simdiTxt = () => { const d = new Date(); return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0"); };
+setInterval(() => document.querySelectorAll("[data-saat]").forEach((e) => (e.textContent = simdiTxt())), 10000);
 const saatTxt = (ms) => { const d = new Date(ms); return String(d.getHours()).padStart(2, "0") + "." + String(d.getMinutes()).padStart(2, "0"); };
 const dk = (s) => { const [a, b] = s.split(/[.:]/).map(Number); return a * 60 + b; };
 const bugun = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
@@ -300,7 +305,7 @@ function metinHtml(m) {
 function detayHtml(s) {
   const i = P.sahneler.indexOf(s), d = durumOf(s.id), r = S.sahne[s.id];
   let o = '<button class="back" data-go="set">‹ sahneler</button>';
-  o += '<div class="dh"><span class="saat">' + esc(s.saat) + '</span><span class="yer">' + esc(s.yer) + "</span><h1>" + esc(s.baslik) + '</h1><span class="meta">' + esc(s.ic) + (s.kare ? " · storyboard kare " + esc(s.kare) : "") + "</span></div>";
+  o += '<div class="dh"><span class="saat">' + esc(s.saat) + '</span><span class="yer">' + esc(s.yer) + '</span><span class="simdi"><small>şimdi</small><b data-saat>' + simdiTxt() + "</b></span><h1>" + esc(s.baslik) + '</h1><span class="meta">' + esc(s.ic) + (s.kare ? " · storyboard kare " + esc(s.kare) : "") + "</span></div>";
   o += '<div class="st">' + DURUM.map(([k, t]) => '<button data-d="' + k + '" class="' + (d === k ? "on" : "") + '">' + t + "</button>").join("") + (r && r.kim ? '<span class="kim">' + esc(kimYaz(r)) + "</span>" : "") + "</div>";
   o += karelerHtml(s);
   o += '<div class="grid"><div>';
