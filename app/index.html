@@ -163,7 +163,15 @@ main{max-width:1400px;margin:0 auto;padding:14px 16px 60px}
 .gp:hover{background:var(--card)}
 .gbt{display:flex}
 .gx{color:var(--soft)}.gx:hover{color:var(--live)}
-.gr{display:grid;grid-template-columns:28px minmax(0,1fr) auto auto 72px;gap:4px 10px;align-items:center;padding:7px 0 7px calc(var(--d) * 22px);border-bottom:1px solid #ffffff10;font-size:14px}
+.tut{cursor:grab;touch-action:none;user-select:none;color:var(--soft);font-size:18px;width:28px;height:36px;display:grid;place-items:center;border-radius:6px}
+.tut:hover{background:var(--card);color:var(--ink)}
+.gr.drg{opacity:.35}
+.gr.d-once{box-shadow:inset 0 3px 0 var(--acc)}
+.gr.d-sonra{box-shadow:inset 0 -3px 0 var(--acc)}
+.gr.d-ic{background:#00deff22;outline:2px solid var(--acc)}
+.ghost{position:fixed;z-index:30;pointer-events:none;background:var(--card);border:1px solid var(--acc);border-radius:8px;padding:6px 12px;font-weight:700;font-size:14px;box-shadow:0 6px 20px #0008}
+body.surukle{user-select:none;-webkit-user-select:none}
+.gr{display:grid;grid-template-columns:28px 28px minmax(0,1fr) auto auto 72px;gap:4px 10px;align-items:center;padding:7px 0 7px calc(var(--d) * 22px);border-bottom:1px solid #ffffff10;font-size:14px}
 .gr input{width:22px;height:22px;margin:0;accent-color:var(--ok)}
 .gr[style*="--d:0"] .ga{font-weight:700;font-size:15px}
 .gr.ok .ga{color:var(--soft);text-decoration:line-through}
@@ -171,14 +179,14 @@ main{max-width:1400px;margin:0 auto;padding:14px 16px 60px}
 .gk{color:var(--soft);font-size:12px}
 .gt{font-size:12px;color:var(--soft);min-width:44px;min-height:36px;text-align:right;padding:0 6px;border-radius:6px;border:1px dashed transparent}
 .gt:hover{border-color:var(--line);color:var(--ink)}
-.gted{display:flex;flex-wrap:wrap;gap:6px;grid-column:2/-1}
+.gted{display:flex;flex-wrap:wrap;gap:6px;grid-column:3/-1}
 .gted input{width:170px;min-height:40px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:0 8px;font-size:16px}
 .gted button{min-height:40px;padding:0 12px;border-radius:8px;background:var(--card);font-weight:700}
 .gted button[data-gtkay]{background:var(--acc);color:var(--bg)}
 .gt.gec{color:var(--live);font-weight:700}
-.gs{grid-column:2/-1;font-size:11px;color:var(--warn)}
+.gs{grid-column:3/-1;font-size:11px;color:var(--warn)}
 .gs:empty{display:none}
-@media(max-width:600px){.gr{grid-template-columns:28px minmax(0,1fr) auto 72px}.gk{grid-column:2;grid-row:2}}
+@media(max-width:600px){.gr{grid-template-columns:28px 28px minmax(0,1fr) auto 72px}.gk{grid-column:3;grid-row:2}}
 .msil{position:fixed;inset:0;background:#000a;display:grid;place-items:center;z-index:20;padding:16px}
 .mk{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:16px 18px;max-width:440px;width:100%}
 .mk h3{margin:0 0 8px;color:var(--live)}
@@ -241,7 +249,7 @@ const h = (t) => { let x = 5381; for (const c of t) x = ((x * 33) ^ c.charCodeAt
 const DURUM = [["bekliyor", "Bekliyor"], ["cekiliyor", "Çekiliyor"], ["cekildi", "Çekildi"]];
 
 let P = null, db = null, user = null, assets = null, ben = null;
-const S = { sahne: {}, tik: {}, stb: {}, not: {}, unutma: {}, konum: {}, ngorev: {} };
+const S = { sahne: {}, tik: {}, stb: {}, not: {}, unutma: {}, konum: {}, ngorev: {}, sira: {} };
 let adlar = {};
 
 const simdiTxt = () => { const d = new Date(); return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0"); };
@@ -413,7 +421,7 @@ const gun = (s) => s ? s.slice(8, 10) + "." + s.slice(5, 7) : "";
 function gorevSatir(g, derin, cocuk) {
   const ok = g.durum === "Done", gec = !ok && g.bas && (g.bit || g.bas) < bugun();
   const alt = cocuk[g.id] || [], ak = alt.filter((x) => x.durum === "Done").length;
-  let o = '<div class="gr' + (ok ? " ok" : "") + '" style="--d:' + derin + '"><input type="checkbox" data-ng="' + esc(g.id) + '"' + (ok ? " checked" : "") + (bekleyen[g.id] || !mcp ? " disabled" : "") + ' aria-label="' + esc(g.ad) + '">' +
+  let o = '<div class="gr' + (ok ? " ok" : "") + '" style="--d:' + derin + '" data-row="' + esc(g.id) + '" data-ust="' + esc(g.ust && N.gorevler.some((x) => x.id === g.ust) ? g.ust : "") + '" data-derin="' + derin + '"><span class="tut" data-tut="' + esc(g.id) + '" title="sürükle" aria-hidden="true">⠿</span><input type="checkbox" data-ng="' + esc(g.id) + '"' + (ok ? " checked" : "") + (bekleyen[g.id] || !mcp ? " disabled" : "") + ' aria-label="' + esc(g.ad) + '">' +
     '<span class="ga">' + esc(g.ad) + (alt.length ? ' <small>' + ak + "/" + alt.length + "</small>" : "") + "</span>" +
     '<span class="gk">' + esc(g.kisi.join(", ")) + "</span>" + (gTarih === g.id ? '<span class="gted"><input type="date" id="gt-bas" value="' + esc(g.bas) + '" aria-label="başlangıç"><input type="date" id="gt-bit" value="' + esc(g.bit) + '" aria-label="bitiş (isteğe bağlı)"><button data-gtkay="' + esc(g.id) + '">Kaydet</button><button data-gtvaz="1">Vazgeç</button></span>'
       : '<button class="gt' + (gec ? " gec" : "") + '" data-gtar="' + esc(g.id) + '" title="tarihi değiştir"' + (mcp ? "" : " disabled") + ">" + esc(g.bas ? gun(g.bas) + (g.bit ? "–" + gun(g.bit) : "") : "tarih") + "</button>") +
@@ -423,6 +431,59 @@ function gorevSatir(g, derin, cocuk) {
   return o;
 }
 let gEkleniyor = false, gSil = null, gTarih = null;
+let DRG = null, cizBekle = false, G_COCUK = {}, G_KOK = [];
+function hedefBul(x, y) {
+  const el = document.elementFromPoint(x, y), r = el && el.closest(".gr[data-row]");
+  if (!r || r.dataset.row === DRG.id || DRG.yasak.has(r.dataset.row)) return null;
+  const b = r.getBoundingClientRect(), ust = y < b.top + b.height / 2;
+  const kok0 = r.dataset.derin === "0", sag = x > b.left + 140 + 22 * +r.dataset.derin;
+  const mod = ust ? (kok0 && DRG.kok0 ? "once" : kok0 ? "ic" : "once") : kok0 && !DRG.kok0 ? "ic" : sag ? "ic" : "sonra";
+  return { r, mod };
+}
+function isaretTemizle() { document.querySelectorAll(".d-once,.d-sonra,.d-ic").forEach((e) => e.classList.remove("d-once", "d-sonra", "d-ic")); }
+document.addEventListener("pointerdown", (e) => {
+  const t = e.target.closest("[data-tut]"); if (!t || !mcp) return;
+  e.preventDefault();
+  const id = t.dataset.tut, g = N.gorevler.find((x) => x.id === id); if (!g) return;
+  const gh = document.createElement("div"); gh.className = "ghost"; gh.textContent = g.ad; document.body.appendChild(gh);
+  DRG = { id, gh, hedef: null, kok0: t.closest(".gr").dataset.derin === "0", yasak: new Set(altlari(id).map((x) => x.id)) };
+  t.closest(".gr").classList.add("drg"); document.body.classList.add("surukle");
+  try { t.setPointerCapture(e.pointerId); } catch (err) {}
+  gh.style.left = e.clientX + 12 + "px"; gh.style.top = e.clientY + 8 + "px";
+});
+document.addEventListener("pointermove", (e) => {
+  if (!DRG) return;
+  DRG.gh.style.left = e.clientX + 12 + "px"; DRG.gh.style.top = e.clientY + 8 + "px";
+  isaretTemizle();
+  DRG.hedef = hedefBul(e.clientX, e.clientY);
+  if (DRG.hedef) DRG.hedef.r.classList.add("d-" + DRG.hedef.mod);
+  if (e.clientY < 70) scrollBy(0, -12); else if (e.clientY > innerHeight - 50) scrollBy(0, 12);
+});
+async function birak() {
+  const d = DRG; DRG = null; d.gh.remove(); isaretTemizle(); document.body.classList.remove("surukle");
+  document.querySelectorAll(".gr.drg").forEach((e) => e.classList.remove("drg"));
+  const h = d.hedef, g = N.gorevler.find((x) => x.id === d.id);
+  if (!h || !g) { if (cizBekle) { cizBekle = false; ciz(); } return; }
+  const tid = h.r.dataset.row, yeniUst = h.mod === "ic" ? tid : h.r.dataset.ust || "";
+  const kardes = (yeniUst ? G_COCUK[yeniUst] || [] : G_KOK).map((x) => x.id).filter((x) => x !== d.id);
+  let i = h.mod === "ic" ? 0 : kardes.indexOf(tid) + (h.mod === "sonra" ? 1 : 0);
+  if (i < 0) i = kardes.length;
+  kardes.splice(i, 0, d.id);
+  const eskiUst = g.ust && N.gorevler.some((x) => x.id === g.ust) ? g.ust : "";
+  g.ust = yeniUst; cizBekle = false;
+  yaz("sira", yeniUst || "kok", { ids: kardes });
+  if (yeniUst !== eskiUst) {
+    bekleyen[g.id] = true; ciz();
+    try {
+      await mcp.callTool("Notion", "notion-update-page", { page_id: g.id, command: "update_properties", properties: { "Parent-task": yeniUst ? ["https://app.notion.com/p/" + yeniUst] : [] } });
+      setDurum("taşındı: " + g.ad);
+    } catch (err) { g.ust = eskiUst; setDurum("taşınamadı: " + (err.message || err.code || "hata")); }
+    delete bekleyen[g.id];
+  }
+  ciz();
+}
+document.addEventListener("pointerup", () => { if (DRG) birak(); });
+document.addEventListener("pointercancel", () => { if (DRG) { DRG.hedef = null; birak(); } });
 async function tarihKaydet(id) {
   const g = N.gorevler.find((x) => x.id === id); if (!g) return;
   let bas = $("#gt-bas").value, bit = $("#gt-bit").value;
@@ -517,9 +578,11 @@ function gorevHtml() {
   const G = N.gorevler, byId = Object.fromEntries(G.map((g) => [g.id, g])), cocuk = {};
   const sira = (a, b) => (a.bas || "9").localeCompare(b.bas || "9") || a.ad.localeCompare(b.ad, "tr");
   G.forEach((g) => { if (g.ust && byId[g.ust]) (cocuk[g.ust] = cocuk[g.ust] || []).push(g); });
-  Object.values(cocuk).forEach((l) => l.sort(sira));
+  const sirali = (l, k) => { const ord = (S.sira[k] && S.sira[k].ids) || []; if (ord.length) l.sort((a, b) => { const i = ord.indexOf(a.id), j = ord.indexOf(b.id); return (i < 0 ? 1e6 : i) - (j < 0 ? 1e6 : j); }); return l; };
+  Object.entries(cocuk).forEach(([k, l]) => { l.sort(sira); sirali(l, k); });
   const faz = (g) => { const a = g.ad.toLocaleLowerCase("tr"); return /conception/.test(a) ? 0 : /ön prod/.test(a) ? 1 : /post prod/.test(a) ? 3 : /prodüksiyon/.test(a) ? 2 : 4; };
-  const kok = G.filter((g) => !g.ust || !byId[g.ust]).sort((a, b) => faz(a) - faz(b) || sira(a, b));
+  const kok = sirali(G.filter((g) => !g.ust || !byId[g.ust]).sort((a, b) => faz(a) - faz(b) || sira(a, b)), "kok");
+  G_COCUK = cocuk; G_KOK = kok;
   const done = G.filter((g) => g.durum === "Done").length, gec = G.filter((g) => g.durum !== "Done" && g.bas && (g.bit || g.bas) < bugun()).length;
   o += '<p class="gozet">' + done + "/" + G.length + " tamam" + (gec ? ' · <b style="color:var(--live)">' + gec + " gecikmiş</b>" : "") + " · son güncelleme " + saatTxt(N.zaman) + (N.hata ? " · " + esc(N.hata) : "") + "</p>";
   o += panoHtml(G, kok);
@@ -572,6 +635,7 @@ function rota() {
 
 function ciz(tam) {
   if (!P) return;
+  if (DRG) { cizBekle = true; return; }
   ilerleme();
   ["Set", "Haz", "Gor", "Sur"].forEach((k, i) => $("#n" + k).classList.toggle("on", gorunum === ["set", "hazirlik", "gorevler", "surec"][i]));
   const m = $("#main");
@@ -702,12 +766,12 @@ setInterval(() => gorunum === "set" && ciz(), 60000);
   if (user) { try { const me = await user.me(); ben = (me && me.id) || (await user.id()); } catch (e) {} }
   if (!db) { clearTimeout(zt); setDurum("çevrimdışı: işaretler kaydedilmez"); ciz(); return; }
   let gelen = 0;
-  ["sahne", "tik", "stb", "not", "unutma", "konum", "ngorev"].forEach((kol) => {
+  ["sahne", "tik", "stb", "not", "unutma", "konum", "ngorev", "sira"].forEach((kol) => {
     db.collection(kol).onSnapshot((snap) => {
       const yeni = {};
       snap.docs.forEach((d) => (yeni[d.id] = Object.assign({}, d.data())));
       S[kol] = yeni;
-      if (++gelen >= 7) { clearTimeout(zt); setDurum("canlı"); }
+      if (++gelen >= 8) { clearTimeout(zt); setDurum("canlı"); }
       ciz(); isimler();
     }, (err) => { clearTimeout(zt); setDurum("bağlantı hatası: " + (err.message || "")); });
   });
