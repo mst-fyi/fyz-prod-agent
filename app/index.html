@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>fyz Set</title>
 <meta name="claude:search" content="Prodüksiyon set takip uygulaması: çekim günü sahneleri sırayla listeler, her sahnede senaryo metni, storyboard karesi, unutulmaması gerekenler, props ve kurulum kontrol listeleri bulunur. Ekip tablet ya da telefondan sahneyi çekiliyor ya da çekildi diye işaretler, işaretler herkeste anında görünür. Koyu mavi, monospace yazılı bir call sheet ve set dosyası uygulaması.">
+<script type="application/json" id="claude-artifacts-manifest">{"desktop":{"uses":[]}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kode+Mono:wght@400;600;700&display=swap">
 <style>
@@ -41,6 +42,7 @@ nav a.on{color:var(--ink);border-color:var(--acc)}
     <span class="proj" id="proj">Proace FKT</span>
     <span class="day" id="day"></span>
     <span class="prog" id="prog"></span>
+    <button id="kur" hidden style="min-height:36px;padding:0 12px;border-radius:8px;background:var(--acc);color:var(--bg);font-weight:700">Uygulama olarak kur</button>
   </div>
   <div class="bar"><i id="barI"></i></div>
   <nav>
@@ -398,6 +400,14 @@ setInterval(() => gorunum === "set" && ciz(), 60000);
     const c = window.claude;
     [db, user, assets] = await Promise.all([c?.use("db"), c?.use("user"), c?.use("assets")].map((p) => Promise.resolve(p).catch(() => null)));
   } catch (e) {}
+  (async () => { try {
+    const dk = await window.claude?.use("desktop");
+    if (dk && dk.install) {
+      const st = await dk.install.state(), b = $("#kur");
+      if (st === "available") { b.hidden = false; b.onclick = async () => { try { await dk.install.request(); b.hidden = true; } catch (e) { setDurum("kurulamadı"); } }; }
+      else if (st === "installed" && dk.install.open) { b.hidden = false; b.textContent = "Uygulamada aç"; b.onclick = () => dk.install.open(); }
+    }
+  } catch (e) {} })();
   if (user) { try { const me = await user.me(); ben = (me && me.id) || (await user.id()); } catch (e) {} }
   if (!db) { clearTimeout(zt); setDurum("çevrimdışı: işaretler kaydedilmez"); ciz(); return; }
   let gelen = 0;
