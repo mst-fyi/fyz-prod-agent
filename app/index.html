@@ -107,7 +107,24 @@ main{max-width:1400px;margin:0 auto;padding:14px 16px 60px}
 .tl{margin:0;padding:0;list-style:none}
 .tl li{font-size:14px;padding:3px 0}
 .tl li::before{content:"· ";color:var(--acc)}
-.unut{background:#3a2a00;border:2px solid var(--warn);border-radius:10px;padding:12px 14px;margin:0 0 16px}
+.kar{margin-bottom:16px}
+.karh{display:flex;align-items:center;justify-content:space-between}
+.karh h3{margin:0;font-size:13px;color:var(--acc)}
+.karh button{width:44px;height:44px;border-radius:8px;background:var(--card2);font-size:22px;margin-left:6px}
+.kars{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 0 6px}
+.kc{flex:0 0 min(80%,300px);scroll-snap-align:start;background:var(--card2);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.kc.ok{outline:2px solid var(--ok)}
+.ki{aspect-ratio:16/9;background:#06132e;display:grid;place-items:center;position:relative;color:var(--soft);font-size:12px;text-align:center}
+.ki img{width:100%;height:100%;object-fit:cover}
+.kn{position:absolute;left:8px;top:6px;background:var(--bg);padding:2px 8px;border-radius:6px;color:var(--acc)}
+.ku{position:absolute;right:8px;bottom:8px;background:var(--card);padding:6px 10px;border-radius:8px;font-size:12px;cursor:pointer}
+.ku input{display:none}
+.kt{padding:8px 12px;font-size:13px;flex:1}
+.kt small{display:block;color:var(--acc);font-size:11px}
+.kt i{display:block;color:var(--soft);margin-top:4px}
+.kok{display:flex;align-items:center;gap:8px;padding:8px 12px;border-top:1px solid #ffffff10;font-size:13px;min-height:44px;cursor:pointer}
+.kok input{width:22px;height:22px;accent-color:var(--ok)}
+.unut{background:#3a2a00;border:2px solid var(--warn);border-radius:10px;padding:12px 14px;margin:16px 0 0}
 .unut h3{margin:0 0 6px;font-size:14px;color:var(--warn)}
 .unut .ck input{accent-color:var(--warn)}
 .ekle{display:flex;gap:8px;margin-top:8px}
@@ -213,7 +230,7 @@ function listeHtml(secili) {
     const d = durumOf(s.id);
     const items = unutmaKeys(s).concat(s.props.map((p) => s.id + ":p:" + h(p)), [s.id + ":kur"]);
     const ok = items.filter((k) => S.tik[k]?.ok).length;
-    o += '<button class="sc ' + d + (s.id === secili ? " sel" : "") + '" data-s="' + s.id + '"><i class="dot ' + d + '"></i><span><span class="h">' + esc(s.baslik) + '</span><br><span class="m">' + esc(s.saat) + "</span></span><span class=\"c\">" + ok + "/" + items.length + "</span></button>";
+    o += '<button class="sc ' + d + (s.id === secili ? " sel" : "") + '" data-s="' + s.id + '"><i class="dot ' + d + '"></i><span><span class="h">' + esc(s.baslik) + '</span><br><span class="m">' + esc(s.saat) + "</span></span><span class=\"c\">" + ok + "/" + items.length + ((s.kareler || []).length ? "<br>kare " + s.kareler.filter((k) => S.tik["k:" + k.no]?.ok).length + "/" + s.kareler.length : "") + "</span></button>";
   });
   return o;
 }
@@ -227,15 +244,11 @@ function metinHtml(m) {
 
 function detayHtml(s) {
   const i = P.sahneler.indexOf(s), d = durumOf(s.id), r = S.sahne[s.id];
-  const st = S.stb[s.id];
-  const img = st && st.asset ? "/_blob/" + st.asset : s.stb_dosya || "";
   let o = '<button class="back" data-go="set">‹ sahneler</button>';
   o += '<div class="dh"><span class="saat">' + esc(s.saat) + '</span><span class="yer">' + esc(s.yer) + "</span><h1>" + esc(s.baslik) + '</h1><span class="meta">' + esc(s.ic) + (s.kare ? " · storyboard kare " + esc(s.kare) : "") + "</span></div>";
   o += '<div class="st">' + DURUM.map(([k, t]) => '<button data-d="' + k + '" class="' + (d === k ? "on" : "") + '">' + t + "</button>").join("") + (r && r.kim ? '<span class="kim">' + esc(kimYaz(r)) + "</span>" : "") + "</div>";
-  o += unutmaHtml(s);
+  o += karelerHtml(s);
   o += '<div class="grid"><div>';
-  o += '<div class="stb">' + (img ? '<img alt="storyboard karesi ' + esc(s.stb_kare) + '" src="' + esc(img) + '">' : '<div class="ph">storyboard · kare ' + esc(s.stb_kare || s.kare) + "<br>görsel henüz yüklenmedi</div>") +
-    (assets ? '<label>' + (img ? "kareyi değiştir" : "kare yükle") + '<input type="file" accept="image/*" data-up="' + s.id + '"></label>' : "") + "</div>";
   o += '<div class="box txt"><h3>senaryo</h3>' + metinHtml(s.metin) + "</div></div><div>";
   o += '<div class="box"><h3>props</h3>' + (s.props.length ? s.props.map((p) => ckHtml(s.id + ":p:" + h(p), p)).join("") : '<span class="m">–</span>') + "</div>";
   o += '<div class="box" style="margin-top:16px"><h3>teknik</h3><ul class="tl">' + s.teknik.map((t) => "<li>" + esc(t) + "</li>").join("") + "</ul>";
@@ -244,12 +257,27 @@ function detayHtml(s) {
   const not = S.not[s.id];
   o += '<div class="box" style="margin-top:16px"><h3>set notu</h3><textarea id="not-' + s.id + '" data-not="' + s.id + '" placeholder="tekrar sayısı, iyi tek, eksik plan…">' + esc(not ? not.metin : "") + "</textarea>" + (not && not.kim ? '<span class="m" style="font-size:11px;color:var(--soft)">' + esc(kimYaz(not)) + "</span>" : "") + "</div>";
   o += "</div></div>";
+  o += unutmaHtml(s);
   if (s.kurulum) o += '<div class="kur"><h3>kurulum › bir sonraki sahne için</h3>' + ckHtml(s.id + ":kur", s.kurulum) + "</div>";
   o += '<div class="nav2">' + (i > 0 ? '<button data-s="' + P.sahneler[i - 1].id + '">‹ ' + esc(P.sahneler[i - 1].baslik) + "</button>" : "<span></span>") +
     (i < P.sahneler.length - 1 ? '<button data-s="' + P.sahneler[i + 1].id + '">' + esc(P.sahneler[i + 1].baslik) + " ›</button>" : "") + "</div>";
   return o;
 }
 
+function karelerHtml(s) {
+  const K = s.kareler || [];
+  if (!K.length) return "";
+  const cek = K.filter((k) => S.tik["k:" + k.no]?.ok).length;
+  let o = '<div class="kar"><div class="karh"><h3>kareler · ' + cek + "/" + K.length + ' çekildi</h3><span><button data-kay="-1" aria-label="önceki kare">‹</button><button data-kay="1" aria-label="sonraki kare">›</button></span></div><div class="kars">';
+  K.forEach((k) => {
+    const st = S.stb["k" + k.no], img = st && st.asset ? "/_blob/" + st.asset : "", r = S.tik["k:" + k.no], ok = r && r.ok;
+    o += '<div class="kc' + (ok ? " ok" : "") + '"><div class="ki">' + (img ? '<img alt="kare ' + esc(k.no) + '" src="' + esc(img) + '">' : '<span>kare ' + esc(k.no) + "<br>görsel yok</span>") +
+      '<b class="kn">' + esc(k.no) + "</b>" + (assets ? '<label class="ku">' + (img ? "değiştir" : "yükle") + '<input type="file" accept="image/*" data-up="k' + esc(k.no) + '"></label>' : "") + "</div>" +
+      '<div class="kt"><small>' + esc(k.plan) + "</small>" + esc(k.tarif) + (k.metin ? '<i>' + esc(k.metin) + "</i>" : "") + "</div>" +
+      '<label class="kok"><input type="checkbox" data-k="k:' + esc(k.no) + '"' + (ok ? " checked" : "") + "> " + (ok && kimYaz(r) ? "çekildi · " + esc(kimYaz(r)) : "çekildi") + "</label></div>";
+  });
+  return o + "</div></div>";
+}
 function ekUnutma(s) { return Object.entries(S.unutma).filter(([, r]) => r.sahne === s.id && r.metin).sort((a, b) => a[1].zaman - b[1].zaman); }
 function unutmaKeys(s) { return (s.unutma || []).map((u) => s.id + ":u:" + h(u)).concat(ekUnutma(s).map(([id]) => "u:" + id)); }
 function unutmaHtml(s) {
@@ -300,11 +328,13 @@ function ciz(tam) {
     two.classList.toggle("detay", !!secili);
     two.querySelector(".list").innerHTML = listeHtml(s && s.id);
     if (s) {
+      const ks = two.querySelector(".kars"), kx = ks && two.dataset.ks === s.id ? ks.scrollLeft : 0;
       if (odak === s.id) {
         const ta = $("#not-" + s.id), deger = ta.value, poz = ta.selectionStart;
         two.querySelector(".det").innerHTML = detayHtml(s);
         const yeni = $("#not-" + s.id); yeni.value = deger; yeni.focus(); yeni.setSelectionRange(poz, poz);
       } else two.querySelector(".det").innerHTML = detayHtml(s);
+      two.dataset.ks = s.id; const ks2 = two.querySelector(".kars"); if (ks2 && kx) ks2.scrollLeft = kx;
       if (ekOdak && $("#" + ekOdak[0])) { const x = $("#" + ekOdak[0]); x.value = ekOdak[1]; x.focus(); }
     }
   } else m.innerHTML = gorunum === "hazirlik" ? hazirlikHtml() : surecHtml();
@@ -325,6 +355,15 @@ document.addEventListener("change", async (e) => {
     try { const a = await assets.upload(t.files[0]); await yaz("stb", t.dataset.up, { asset: a.id }); setDurum("kare yüklendi"); }
     catch (err) { setDurum("yüklenemedi: " + (err.message || "hata")); }
   }
+});
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-kay]"); if (!b) return;
+  const sc = b.closest(".kar").querySelector(".kars"), c = sc.querySelector(".kc");
+  sc.scrollBy({ left: (+b.dataset.kay) * (c ? c.offsetWidth + 12 : 300), behavior: "smooth" });
+});
+document.addEventListener("keydown", (e) => {
+  if (!/Arrow(Left|Right)/.test(e.key) || /INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
+  const sc = document.querySelector(".kars"); if (sc) sc.scrollBy({ left: (e.key === "ArrowRight" ? 1 : -1) * 300, behavior: "smooth" });
 });
 document.addEventListener("submit", (e) => {
   const f = e.target.closest("[data-ekle]"); if (!f) return;
