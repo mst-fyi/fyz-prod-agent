@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>fyz Set</title>
+<meta name="claude:search" content="Prodüksiyon set takip uygulaması: çekim günü sahneleri sırayla listeler, her sahnede senaryo metni, storyboard karesi, props ve kurulum kontrol listeleri bulunur. Ekip tablet ya da telefondan sahneyi çekiliyor ya da çekildi diye işaretler, işaretler herkeste anında görünür. Koyu mavi, monospace yazılı bir call sheet ve set dosyası uygulaması.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kode+Mono:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#000D21;--card:#120A8F;--card2:#0a1a3d;--line:#1d2f63;--ink:#EFF8FF;--soft:#8ACFEF;--acc:#00DEFF;--ok:#3ee08f;--warn:#ffcf4a;--live:#ff5a5f;font-family:"Kode Mono",ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:15px/1.5 "Kode Mono",ui-monospace,monospace;overflow-x:clip}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px 0}
+.top{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.logo{color:var(--acc);font-weight:700}
+.proj{font-weight:600;font-size:15px}
+.day{color:var(--soft);font-size:13px}
+.prog{margin-left:auto;font-size:13px;color:var(--soft)}
+.prog b{color:var(--ink)}
+.bar{height:6px;background:var(--card2);border-radius:3px;margin:8px 0 0;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ok);width:0;transition:width .4s}
+nav{display:flex;gap:4px;margin-top:6px}
+nav a{padding:10px 14px;color:var(--soft);text-decoration:none;border-bottom:3px solid transparent;font-weight:600}
+nav a.on{color:var(--ink);border-color:var(--acc)}
+#durum{font-size:12px;color:var(--soft);margin-left:auto;align-self:center}
+@media(max-width:600px){nav{flex-wrap:wrap}#durum{flex-basis:100%;margin:0 0 6px}.day{flex-basis:100%;order:3}}
+</style>
+<header>
+  <div class="top">
+    <span class="logo">fyz(·)fyi</span>
+    <span class="proj" id="proj">Proace FKT</span>
+    <span class="day" id="day"></span>
+    <span class="prog" id="prog"></span>
+  </div>
+  <div class="bar"><i id="barI"></i></div>
+  <nav>
+    <a href="#set" id="nSet">Set</a>
+    <a href="#hazirlik" id="nHaz">Hazırlık</a>
+    <a href="#surec" id="nSur">Süreç</a>
+    <span id="durum">bağlanıyor…</span>
+  </nav>
+</header>
+
+<style>
+main{max-width:1400px;margin:0 auto;padding:14px 16px 60px}
+.two{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+@media(min-width:900px){.two{grid-template-columns:340px minmax(0,1fr)}.two .list{position:sticky;top:120px;max-height:calc(100vh - 135px);overflow:auto}}
+.now{background:var(--card);border-radius:10px;padding:12px 14px;margin-bottom:12px}
+.now small{color:var(--acc);font-weight:700;display:block}
+.now .t{font-size:18px;font-weight:700}
+.now .d{font-size:13px;color:var(--soft)}
+.sc{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;text-align:left;padding:12px 10px;border-radius:8px;border-bottom:1px solid var(--line)}
+.sc:hover,.sc.sel{background:var(--card2)}
+.dot{width:12px;height:12px;border-radius:50%;border:2px solid var(--soft)}
+.dot.cekiliyor{background:var(--live);border-color:var(--live);box-shadow:0 0 0 4px #ff5a5f33}
+.dot.cekildi{background:var(--ok);border-color:var(--ok)}
+.sc .h{font-weight:600;font-size:14px}
+.sc .m{font-size:12px;color:var(--soft)}
+.sc .c{font-size:12px;color:var(--soft);text-align:right}
+.sc.cekildi .h{color:var(--soft)}
+.ara{font-size:11px;color:var(--soft);padding:10px 10px 2px;text-transform:none}
+</style>
+
+<style>
+.det{min-height:60vh}
+.dh{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px}
+.dh .saat{font-size:clamp(26px,4vw,40px);font-weight:700;color:var(--acc);line-height:1.05}
+.dh .yer{font-size:18px;font-weight:700}
+.dh h1{flex-basis:100%;margin:2px 0 0;font-size:clamp(20px,2.6vw,28px);line-height:1.1}
+.dh .meta{flex-basis:100%;font-size:12px;color:var(--soft)}
+.st{display:flex;gap:8px;margin:14px 0;flex-wrap:wrap}
+.st button{min-height:48px;padding:0 18px;border-radius:24px;border:2px solid var(--line);font-weight:700}
+.st button.on[data-d=bekliyor]{border-color:var(--soft);background:var(--card2)}
+.st button.on[data-d=cekiliyor]{border-color:var(--live);background:var(--live);color:#fff}
+.st button.on[data-d=cekildi]{border-color:var(--ok);background:var(--ok);color:#00210f}
+.st .kim{align-self:center;font-size:12px;color:var(--soft)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+@media(min-width:1100px){.grid{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}}
+.box{background:var(--card2);border-radius:10px;padding:12px 14px}
+.box h3{margin:0 0 8px;font-size:13px;color:var(--acc)}
+.stb{aspect-ratio:16/9;background:#06132e;border-radius:10px;display:grid;place-items:center;overflow:hidden;position:relative;margin-bottom:16px}
+.stb img{width:100%;height:100%;object-fit:cover}
+.stb .ph{color:var(--soft);font-size:13px;text-align:center;padding:12px}
+.stb label{position:absolute;right:8px;bottom:8px;background:var(--card);padding:8px 12px;border-radius:8px;font-size:12px;cursor:pointer}
+.stb input{display:none}
+.txt p{margin:0 0 9px}
+.txt .aksiyon{color:var(--soft);font-style:italic}
+.txt .replik{font-size:17px}
+.txt .replik b{color:var(--acc)}
+.txt .super{color:#7fb2ff;font-weight:700}
+.txt .ayrac{color:var(--acc);font-weight:700;margin-top:14px}
+.ck{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;align-items:start;padding:7px 0;cursor:pointer;border-bottom:1px solid #ffffff10}
+.ck input{width:24px;height:24px;margin:0;accent-color:var(--ok)}
+.ck span{font-size:14px}
+.ck.ok span{color:var(--soft);text-decoration:line-through}
+.ck em{display:block;font-style:normal;font-size:11px;color:var(--ok);text-decoration:none}
+.tl{margin:0;padding:0;list-style:none}
+.tl li{font-size:14px;padding:3px 0}
+.tl li::before{content:"· ";color:var(--acc)}
+.kur{background:var(--card);border-radius:10px;padding:12px 14px;margin-top:16px}
+.kur h3{margin:0 0 4px;font-size:13px;color:var(--acc)}
+textarea{width:100%;min-height:70px;background:#06132e;border:1px solid var(--line);border-radius:8px;padding:8px;font-size:16px}
+.nav2{display:flex;justify-content:space-between;margin-top:18px;gap:8px}
+.nav2 button{min-height:48px;padding:0 16px;border-radius:8px;background:var(--card2);font-weight:600}
+.back{display:none;min-height:44px;color:var(--acc);font-weight:600;margin-bottom:6px}
+@media(max-width:899px){.two.detay .list{display:none}.two:not(.detay) .det{display:none}.back{display:inline-block}}
+</style>
+
+<style>
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.sec h2{font-size:22px;margin:6px 0 12px}
+.sab{display:grid;grid-template-columns:110px minmax(0,1fr);gap:6px 14px;padding:8px 0;border-bottom:1px solid var(--line)}
+.sab b{color:var(--acc)}
+.sab small{display:block;color:var(--soft)}
+.akis{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-bottom:20px}
+.akis div{background:var(--card);border-radius:8px;padding:8px 10px}
+.akis b{display:block;color:var(--acc);font-size:12px}
+.akis span{display:block;font-weight:700;font-size:13px}
+.akis small{color:var(--soft);font-size:11px}
+.sur{display:grid;grid-template-columns:22px minmax(0,1fr);gap:4px 12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.sur i{width:14px;height:14px;border-radius:50%;margin-top:4px;background:var(--line)}
+.sur i.tamam{background:var(--ok)}.sur i.devam{background:var(--warn)}
+.sur b{font-size:16px}.sur small{grid-column:2;color:var(--soft)}
+.yakinda{margin-top:22px;border:1px dashed var(--line);border-radius:10px;padding:14px;color:var(--soft)}
+</style>
+<main id="main"></main>
+
+<script type="application/json" id="veri-yolu">"proace-fkt.json"</script>
+<script>
+{
+const $ = (s, r = document) => r.querySelector(s);
+const esc = (t) => String(t ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const h = (t) => { let x = 5381; for (const c of t) x = ((x * 33) ^ c.charCodeAt(0)) >>> 0; return x.toString(36); };
+const DURUM = [["bekliyor", "Bekliyor"], ["cekiliyor", "Çekiliyor"], ["cekildi", "Çekildi"]];
+
+let P = null, db = null, user = null, assets = null, ben = null;
+const S = { sahne: {}, tik: {}, stb: {}, not: {} };
+let adlar = {};
+
+const saatTxt = (ms) => { const d = new Date(ms); return String(d.getHours()).padStart(2, "0") + "." + String(d.getMinutes()).padStart(2, "0"); };
+const dk = (s) => { const [a, b] = s.split(/[.:]/).map(Number); return a * 60 + b; };
+const bugun = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+const durumOf = (id) => S.sahne[id]?.durum || "bekliyor";
+const kimYaz = (r) => r && r.kim ? (adlar[r.kim] || "biri") + " " + saatTxt(r.zaman) : "";
+
+async function isimler() {
+  if (!user) return;
+  const ids = new Set();
+  for (const k in S) for (const id in S[k]) S[k][id].kim && ids.add(S[k][id].kim);
+  const eksik = [...ids].filter((i) => !(i in adlar));
+  if (!eksik.length) return;
+  try { const ps = await user.profiles(eksik); eksik.forEach((i) => (adlar[i] = (ps[i] && ps[i].name) || "biri")); ciz(); } catch (e) {}
+}
+
+function setDurum(t) { $("#durum").textContent = t; }
+
+async function yaz(kol, id, veri) {
+  S[kol][id] = Object.assign({}, S[kol][id], veri, { kim: ben, zaman: Date.now() });
+  ciz();
+  if (!db) { setDurum("kaydedilmiyor: bağlantı yok"); return; }
+  try { await db.doc(kol + "/" + id).set(S[kol][id]); }
+  catch (e) { setDurum("kaydedilemedi: " + (e.message || "hata")); }
+}
+
+function ilerleme() {
+  const n = P.sahneler.length, c = P.sahneler.filter((s) => durumOf(s.id) === "cekildi").length;
+  $("#prog").innerHTML = "<b>" + c + "/" + n + "</b> sahne çekildi";
+  $("#barI").style.width = (100 * c / n) + "%";
+}
+
+function simdiki() {
+  return P.sahneler.find((s) => durumOf(s.id) === "cekiliyor") || P.sahneler.find((s) => durumOf(s.id) !== "cekildi");
+}
+function gecikme(s) {
+  if (!s || bugun() !== P.tarih) return "";
+  const d = new Date(), simdi = d.getHours() * 60 + d.getMinutes(), bas = dk(s.saat.split("–")[0]);
+  const f = simdi - bas;
+  if (durumOf(s.id) === "cekiliyor" || f > 0) return f > 5 ? "plandan " + f + " dk geride" : f < -5 ? "plandan " + -f + " dk önde" : "planda";
+  return "";
+}
+
+function ckHtml(key, text) {
+  const r = S.tik[key], ok = r && r.ok;
+  return '<label class="ck' + (ok ? " ok" : "") + '"><input type="checkbox" data-k="' + esc(key) + '"' + (ok ? " checked" : "") + '><span>' + esc(text) +
+    (ok ? "<em>✓ " + esc(kimYaz(r)) + "</em>" : "") + "</span></label>";
+}
+
+function listeHtml(secili) {
+  const sm = simdiki();
+  let o = "";
+  if (sm) o += '<div class="now"><small>' + (durumOf(sm.id) === "cekiliyor" ? "şimdi çekiliyor" : "sıradaki") + '</small><div class="t">' + esc(sm.saat) + " · " + esc(sm.baslik) + '</div><div class="d">' + esc(sm.yer) + (gecikme(sm) ? " · " + esc(gecikme(sm)) : "") + "</div></div>";
+  let yer = "";
+  P.sahneler.forEach((s) => {
+    const y = s.yer.split(" · ")[0];
+    if (y !== yer) { o += '<div class="ara">' + esc(y) + "</div>"; yer = y; }
+    const d = durumOf(s.id);
+    const items = s.props.map((p) => s.id + ":p:" + h(p)).concat([s.id + ":kur"]);
+    const ok = items.filter((k) => S.tik[k]?.ok).length;
+    o += '<button class="sc ' + d + (s.id === secili ? " sel" : "") + '" data-s="' + s.id + '"><i class="dot ' + d + '"></i><span><span class="h">' + esc(s.baslik) + '</span><br><span class="m">' + esc(s.saat) + "</span></span><span class=\"c\">" + ok + "/" + items.length + "</span></button>";
+  });
+  return o;
+}
+
+function metinHtml(m) {
+  return m.map(([t, x]) => {
+    if (t === "replik") { const r = x.match(/^([^:]{1,12}):\s*(.*)$/); return r ? '<p class="replik"><b>' + esc(r[1]) + ":</b> " + esc(r[2]) + "</p>" : '<p class="replik">' + esc(x) + "</p>"; }
+    return '<p class="' + (t === "super" ? "super" : t === "ayrac" ? "ayrac" : "aksiyon") + '">' + (t === "ayrac" ? "> " : "") + esc(x) + "</p>";
+  }).join("");
+}
+
+function detayHtml(s) {
+  const i = P.sahneler.indexOf(s), d = durumOf(s.id), r = S.sahne[s.id];
+  const st = S.stb[s.id];
+  const img = st && st.asset ? "/_blob/" + st.asset : s.stb_dosya || "";
+  let o = '<button class="back" data-go="set">‹ sahneler</button>';
+  o += '<div class="dh"><span class="saat">' + esc(s.saat) + '</span><span class="yer">' + esc(s.yer) + "</span><h1>" + esc(s.baslik) + '</h1><span class="meta">' + esc(s.ic) + (s.kare ? " · storyboard kare " + esc(s.kare) : "") + "</span></div>";
+  o += '<div class="st">' + DURUM.map(([k, t]) => '<button data-d="' + k + '" class="' + (d === k ? "on" : "") + '">' + t + "</button>").join("") + (r && r.kim ? '<span class="kim">' + esc(kimYaz(r)) + "</span>" : "") + "</div>";
+  o += '<div class="grid"><div>';
+  o += '<div class="stb">' + (img ? '<img alt="storyboard karesi ' + esc(s.stb_kare) + '" src="' + esc(img) + '">' : '<div class="ph">storyboard · kare ' + esc(s.stb_kare || s.kare) + "<br>görsel henüz yüklenmedi</div>") +
+    (assets ? '<label>' + (img ? "kareyi değiştir" : "kare yükle") + '<input type="file" accept="image/*" data-up="' + s.id + '"></label>' : "") + "</div>";
+  o += '<div class="box txt"><h3>senaryo</h3>' + metinHtml(s.metin) + "</div></div><div>";
+  o += '<div class="box"><h3>props</h3>' + (s.props.length ? s.props.map((p) => ckHtml(s.id + ":p:" + h(p), p)).join("") : '<span class="m">–</span>') + "</div>";
+  o += '<div class="box" style="margin-top:16px"><h3>teknik</h3><ul class="tl">' + s.teknik.map((t) => "<li>" + esc(t) + "</li>").join("") + "</ul>";
+  if (s.bteam.length) o += '<h3 style="margin-top:12px">b team</h3><ul class="tl">' + s.bteam.map((t) => "<li>" + esc(t) + "</li>").join("") + "</ul>";
+  o += "</div>";
+  const not = S.not[s.id];
+  o += '<div class="box" style="margin-top:16px"><h3>set notu</h3><textarea id="not-' + s.id + '" data-not="' + s.id + '" placeholder="tekrar sayısı, iyi tek, eksik plan…">' + esc(not ? not.metin : "") + "</textarea>" + (not && not.kim ? '<span class="m" style="font-size:11px;color:var(--soft)">' + esc(kimYaz(not)) + "</span>" : "") + "</div>";
+  o += "</div></div>";
+  if (s.kurulum) o += '<div class="kur"><h3>kurulum › bir sonraki sahne için</h3>' + ckHtml(s.id + ":kur", s.kurulum) + "</div>";
+  o += '<div class="nav2">' + (i > 0 ? '<button data-s="' + P.sahneler[i - 1].id + '">‹ ' + esc(P.sahneler[i - 1].baslik) + "</button>" : "<span></span>") +
+    (i < P.sahneler.length - 1 ? '<button data-s="' + P.sahneler[i + 1].id + '">' + esc(P.sahneler[i + 1].baslik) + " ›</button>" : "") + "</div>";
+  return o;
+}
+
+function hazirlikHtml() {
+  const K = P.kunye;
+  let o = '<div class="sec"><h2>' + esc(P.tarih_yazi) + " · " + esc(P.yer) + "</h2>";
+  o += '<div class="akis">' + K.akis.map(([a, b, c]) => "<div><b>" + esc(a) + "</b><span>" + esc(b) + "</span><small>" + esc(c) + "</small></div>").join("") + "</div>";
+  o += '<div class="cols"><div class="box"><h3>sabah</h3>' + P.sabah.map(([a, b, c]) => '<div class="sab"><b>' + esc(a) + "</b><span>" + esc(b) + (c ? "<small>" + esc(c) + "</small>" : "") + "</span></div>").join("") +
+    K.alt.map(([a, b]) => '<div class="sab"><b>' + esc(a) + "</b><span>" + esc(b) + "</span></div>").join("") + "</div>";
+  o += '<div class="box"><h3>açık sorular</h3>' + P.acik_sorular.map((q) => ckHtml("soru:" + h(q), q)).join("") + "</div></div>";
+  o += '<h2 style="margin-top:26px">İhtiyaçlar · kimden ne gelecek</h2><div class="cols">' + P.ihtiyaclar.map(([ad, l]) => '<div class="box"><h3>' + esc(ad) + "</h3>" + l.map((x) => ckHtml("ih:" + h(ad + x), x)).join("") + "</div>").join("") + "</div></div>";
+  return o;
+}
+
+function surecHtml() {
+  let o = '<div class="sec"><h2>' + esc(P.ad) + "</h2>";
+  o += P.surec.map(([a, b, c]) => '<div class="sur"><i class="' + c + '"></i><b>' + esc(a) + "</b><small>" + esc(b) + "</small></div>").join("");
+  o += '<div class="yakinda">Yeni proje: senaryoyu yapıştırıp breakdown, akış, storyboard ve checklist\'leri buradan üretmek bir sonraki sürümde. Şimdilik yeni projeler Claude\'la hazırlanıp bu uygulamaya eklenir.</div></div>';
+  return o;
+}
+
+let gorunum = "set", secili = null;
+function rota() {
+  const x = (location.hash || "#set").slice(1);
+  if (x.startsWith("s-") && P.sahneler.some((s) => s.id === x.slice(2))) { gorunum = "set"; secili = x.slice(2); }
+  else { gorunum = ["hazirlik", "surec"].includes(x) ? x : "set"; secili = gorunum === "set" ? null : secili; }
+  ciz(true);
+}
+
+function ciz(tam) {
+  if (!P) return;
+  ilerleme();
+  ["Set", "Haz", "Sur"].forEach((k, i) => $("#n" + k).classList.toggle("on", gorunum === ["set", "hazirlik", "surec"][i]));
+  const m = $("#main");
+  const odak = document.activeElement && document.activeElement.dataset && document.activeElement.dataset.not;
+  if (gorunum === "set") {
+    const genis = innerWidth >= 900;
+    const s = P.sahneler.find((x) => x.id === secili) || (genis ? simdiki() || P.sahneler[0] : null);
+    if (!m.querySelector(".two") || tam) m.innerHTML = '<div class="two"><div class="list"></div><div class="det"></div></div>';
+    const two = m.querySelector(".two");
+    two.classList.toggle("detay", !!secili);
+    two.querySelector(".list").innerHTML = listeHtml(s && s.id);
+    if (s) {
+      if (odak === s.id) {
+        const ta = $("#not-" + s.id), deger = ta.value, poz = ta.selectionStart;
+        two.querySelector(".det").innerHTML = detayHtml(s);
+        const yeni = $("#not-" + s.id); yeni.value = deger; yeni.focus(); yeni.setSelectionRange(poz, poz);
+      } else two.querySelector(".det").innerHTML = detayHtml(s);
+    }
+  } else m.innerHTML = gorunum === "hazirlik" ? hazirlikHtml() : surecHtml();
+}
+
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-s],[data-d],[data-go]");
+  if (!b) return;
+  if (b.dataset.s) { location.hash = "s-" + b.dataset.s; scrollTo({ top: 0 }); }
+  else if (b.dataset.go) location.hash = b.dataset.go;
+  else if (b.dataset.d) { const s = secili || (simdiki() || P.sahneler[0]).id; yaz("sahne", s, { durum: b.dataset.d }); }
+});
+document.addEventListener("change", async (e) => {
+  const t = e.target;
+  if (t.dataset.k) yaz("tik", t.dataset.k, { ok: t.checked });
+  if (t.dataset.up && t.files[0] && assets) {
+    setDurum("kare yükleniyor…");
+    try { const a = await assets.upload(t.files[0]); await yaz("stb", t.dataset.up, { asset: a.id }); setDurum("kare yüklendi"); }
+    catch (err) { setDurum("yüklenemedi: " + (err.message || "hata")); }
+  }
+});
+document.addEventListener("focusout", (e) => {
+  const t = e.target;
+  if (t.dataset && t.dataset.not && t.value !== (S.not[t.dataset.not]?.metin || "")) yaz("not", t.dataset.not, { metin: t.value });
+});
+addEventListener("hashchange", rota);
+addEventListener("resize", () => ciz());
+setInterval(() => gorunum === "set" && ciz(), 60000);
+
+(async () => {
+  try {
+    const r = await fetch(JSON.parse($("#veri-yolu").textContent));
+    P = await r.json();
+  } catch (e) { $("#main").textContent = "Proje verisi yüklenemedi."; return; }
+  $("#proj").textContent = P.kisa;
+  $("#day").textContent = P.tarih_yazi + " · " + P.yer;
+  rota();
+  const zt = setTimeout(() => setDurum("çevrimdışı: işaretler bu cihazda görünür ama kaydedilmez"), 10000);
+  try {
+    const c = window.claude;
+    [db, user, assets] = await Promise.all([c?.use("db"), c?.use("user"), c?.use("assets")].map((p) => Promise.resolve(p).catch(() => null)));
+  } catch (e) {}
+  if (user) { try { const me = await user.me(); ben = (me && me.id) || (await user.id()); } catch (e) {} }
+  if (!db) { clearTimeout(zt); setDurum("çevrimdışı: işaretler kaydedilmez"); ciz(); return; }
+  let gelen = 0;
+  ["sahne", "tik", "stb", "not"].forEach((kol) => {
+    db.collection(kol).onSnapshot((snap) => {
+      const yeni = {};
+      snap.docs.forEach((d) => (yeni[d.id] = Object.assign({}, d.data())));
+      S[kol] = yeni;
+      if (++gelen >= 4) { clearTimeout(zt); setDurum("canlı"); }
+      ciz(); isimler();
+    }, (err) => { clearTimeout(zt); setDurum("bağlantı hatası: " + (err.message || "")); });
+  });
+  ciz();
+})();
+}
+</script>
+</body>
+</html>
