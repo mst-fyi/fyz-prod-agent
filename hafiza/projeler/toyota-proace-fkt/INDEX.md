@@ -27,3 +27,4 @@ Mustafa breakdown'ı ve açık soruları gözden geçirecek. Sonra: çekim akı�
 - 2026-12-17 (Mustafa): **Akış v6** akis-v6.md — 1A açılış Uçmakdere'de 6C ile aynı seans (14.50–15.45); gün 2A ile 09.00 başlar; yemek 13.05–13.55. "1A/6C arka plan" açık sorusu kapandı.
 - 2026-12-17 (Mustafa): ayrı insert ünitesi yok; 2. ünite (b team) sadece yol takiplerinde araç takip çeker (FX3, Movmax + Osmo Pocket 3).
 - 2026-12-22: Set uygulaması "fyz Set" (artifact 1298a71d-4e8f-4a5c-919a-6f6cab1b5e0e): sahne durumu, props ve kurulum tikleri, set notu, storyboard karesi yükleme; ortak veritabanı. Veri dosyası proace-fkt.json (senaryo içerir, Mustafa uygulama için onay verdi; repoya girmez).
+- 2026-12-22: fyz Set Görevler sekmesi Notion "Esnaf Olan Anlar v3" projesine bağlandı (çekim 19–20.12 yapıldı; post: offline 21–24, color 25, online 26–29, teslim 29.12 Notion verisi).

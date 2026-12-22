@@ -45,3 +45,13 @@ Amaç: sette tek elde tutulan, sayfa sayfa çevrilen belge. Reji ve prodüksiyon
 
 - 2026-12-17: Program ayrı tablo sayfalarındaydı, sette işe yaramadı; saat ve mekân sahne sayfasına alındı.
 - 2026-12-17: 1A'nın ilk senaryo satırı eksik kaldı; senaryo satırlarının hepsinin dosyada olduğu ayrıca kontrol edilir.
+
+## Uygulama: fyz Set (2026-12-22)
+
+Set dosyasıyla aynı veri "fyz Set" uygulamasına da girer (artifact 1298a71d-4e8f-4a5c-919a-6f6cab1b5e0e, kaynak `app/index.html`). Proje verisi `app/<proje>.json` (senaryo içerir; repoya girmez, Mustafa uygulama için onay verdi):
+
+- `sahneler`: set-dosyasi.json sayfaları + senaryo metni + `kareler` (storyboard kareleri; üretilmiş görsel `stb/NN.jpg` olarak uygulamaya eklenir) + `unutma` maddeleri (senaryo, açık sorular ve ihtiyaçlardan; uydurma yok).
+- `konumlar`: Mustafa'nın verdiği harita linkleri. Sezer Tem gibi müşteri dışı işletme adları yazılmaz.
+- `notion`: projenin Notion sayfası ve Tasks görünümü (`view://…`). Görevler sekmesi bu görünümü viewer'ın Notion bağlantısıyla okur; tik = Status Done, tik kaldırma = önceki durum. Yorum ve etiket yok.
+- Notion'da proje yoksa `notion-kurulum` ile açılır (takvim ve teslimler Mustafa'dan, önizleme ve onay). Proje zaten varsa (ör. ekip elle açtıysa) yenisi açılmaz, var olan bağlanır.
+- `ekip`: Notion kullanıcı kimliği → ad (`hafiza/ic-ekip.md`).

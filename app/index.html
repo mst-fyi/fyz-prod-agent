@@ -48,6 +48,7 @@ nav a.on{color:var(--ink);border-color:var(--acc)}
   <nav>
     <a href="#set" id="nSet">Set</a>
     <a href="#hazirlik" id="nHaz">Hazırlık</a>
+    <a href="#gorevler" id="nGor">Görevler</a>
     <a href="#surec" id="nSur">Süreç</a>
     <span id="durum">bağlanıyor…</span>
   </nav>
@@ -137,6 +138,21 @@ main{max-width:1400px;margin:0 auto;padding:14px 16px 60px}
 .kform input{flex:1 1 220px}
 .kform input{min-height:44px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:0 10px;font-size:16px}
 .kform button{min-height:44px;padding:0 16px;border-radius:8px;background:var(--acc);color:var(--bg);font-weight:700}
+.gbas{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+.gbas a{color:var(--acc);font-weight:700}
+.gozet{color:var(--soft);font-size:13px;margin:0 0 12px}
+.gfaz{margin-bottom:12px}
+.gr{display:grid;grid-template-columns:28px minmax(0,1fr) auto auto;gap:4px 10px;align-items:center;padding:7px 0 7px calc(var(--d) * 22px);border-bottom:1px solid #ffffff10;font-size:14px}
+.gr input{width:22px;height:22px;margin:0;accent-color:var(--ok)}
+.gr[style*="--d:0"] .ga{font-weight:700;font-size:15px}
+.gr.ok .ga{color:var(--soft);text-decoration:line-through}
+.gr small{color:var(--soft)}
+.gk{color:var(--soft);font-size:12px}
+.gt{font-size:12px;color:var(--soft);min-width:44px;text-align:right}
+.gt.gec{color:var(--live);font-weight:700}
+.gs{grid-column:2/-1;font-size:11px;color:var(--warn)}
+.gs:empty{display:none}
+@media(max-width:600px){.gr{grid-template-columns:28px minmax(0,1fr) auto}.gk{grid-column:2;grid-row:2}}
 .unut{background:#3a2a00;border:2px solid var(--warn);border-radius:10px;padding:12px 14px;margin:16px 0 0}
 .unut h3{margin:0 0 6px;font-size:14px;color:var(--warn)}
 .unut .ck input{accent-color:var(--warn)}
@@ -181,7 +197,7 @@ const h = (t) => { let x = 5381; for (const c of t) x = ((x * 33) ^ c.charCodeAt
 const DURUM = [["bekliyor", "Bekliyor"], ["cekiliyor", "Çekiliyor"], ["cekildi", "Çekildi"]];
 
 let P = null, db = null, user = null, assets = null, ben = null;
-const S = { sahne: {}, tik: {}, stb: {}, not: {}, unutma: {}, konum: {} };
+const S = { sahne: {}, tik: {}, stb: {}, not: {}, unutma: {}, konum: {}, ngorev: {} };
 let adlar = {};
 
 const saatTxt = (ms) => { const d = new Date(ms); return String(d.getHours()).padStart(2, "0") + "." + String(d.getMinutes()).padStart(2, "0"); };
@@ -304,6 +320,79 @@ function unutmaHtml(s) {
   return o;
 }
 
+// ---------- Notion görevleri ----------
+let mcp = null, N = { durum: "bekliyor", gorevler: [], zaman: 0, hata: "" }, nIzle = false, bekleyen = {};
+const nid = (u) => (String(u).match(/[0-9a-f]{32}/i) || [""])[0];
+const pars = (v) => { if (Array.isArray(v)) return v; try { return JSON.parse(v || "[]"); } catch (e) { return []; } };
+function nVeri(result) {
+  let p = result && result.payload;
+  if (typeof p === "string") { try { p = JSON.parse(p); } catch (e) { p = null; } }
+  if (!p || !p.results) {
+    for (const c of (result && result.content) || []) if (c.type === "text") { try { const j = JSON.parse(c.text); if (j.results) { p = j; break; } } catch (e) {} }
+  }
+  return p && p.results ? p.results : null;
+}
+function nYukle(rows) {
+  N.gorevler = rows.map((r) => ({
+    id: nid(r.url), url: r.url, ad: r.Tasks || "(adsız)", durum: r.Status || "", kisi: pars(r.Assigned).map((u) => P.ekip[String(u).replace("user://", "")] || "?"),
+    bas: r["date:Due Date:start"] || "", bit: r["date:Due Date:end"] || "", ust: pars(r["Parent-task"]).map(nid)[0] || "",
+  }));
+  N.durum = "tamam"; N.zaman = Date.now(); N.hata = "";
+}
+async function notionBasla() {
+  if (nIzle || !P.notion) return;
+  nIzle = true;
+  try { mcp = await window.claude?.use("mcp"); } catch (e) { mcp = null; }
+  if (!mcp) { N.durum = "yok"; ciz(); return; }
+  const input = { data: { mode: "view", view_url: P.notion.view, page_size: 100, filter_properties: ["Tasks", "Status", "Assigned", "Due Date", "Parent-task"] } };
+  try {
+    mcp.watchTool("Notion", "notion-query-data-sources", input, (ev) => {
+      if (ev.type === "data") { const r = nVeri(ev.result); if (r) nYukle(r); else { N.durum = "hata"; N.hata = "Notion yanıtı okunamadı"; } }
+      else if (ev.type === "error") { N.durum = N.gorevler.length ? "tamam" : "hata"; N.hata = (ev.error && (ev.error.message || ev.error.code)) || "bağlantı hatası"; }
+      if (gorunum === "gorevler") ciz();
+    }, { refetchInterval: 60000 });
+  } catch (e) { N.durum = "hata"; N.hata = e.message || "Notion'a bağlanılamadı"; ciz(); }
+}
+async function notionDurum(g, done) {
+  const eski = g.durum, yeni = done ? "Done" : (S.ngorev[g.id]?.onceki || null);
+  bekleyen[g.id] = true; g.durum = yeni || ""; ciz();
+  try {
+    await mcp.callTool("Notion", "notion-update-page", { page_id: g.id, command: "update_properties", properties: { Status: yeni } });
+    if (done) yaz("ngorev", g.id, { onceki: eski && eski !== "Done" ? eski : null });
+  } catch (e) { g.durum = eski; setDurum("Notion'a yazılamadı: " + (e.message || e.code || "hata")); }
+  delete bekleyen[g.id]; ciz();
+}
+const gun = (s) => s ? s.slice(8, 10) + "." + s.slice(5, 7) : "";
+function gorevSatir(g, derin, cocuk) {
+  const ok = g.durum === "Done", gec = !ok && g.bas && (g.bit || g.bas) < bugun();
+  const alt = cocuk[g.id] || [], ak = alt.filter((x) => x.durum === "Done").length;
+  let o = '<div class="gr' + (ok ? " ok" : "") + '" style="--d:' + derin + '"><input type="checkbox" data-ng="' + esc(g.id) + '"' + (ok ? " checked" : "") + (bekleyen[g.id] || !mcp ? " disabled" : "") + ' aria-label="' + esc(g.ad) + '">' +
+    '<span class="ga">' + esc(g.ad) + (alt.length ? ' <small>' + ak + "/" + alt.length + "</small>" : "") + "</span>" +
+    '<span class="gk">' + esc(g.kisi.join(", ")) + "</span>" + '<span class="gt' + (gec ? " gec" : "") + '">' + esc(gun(g.bas) + (g.bit ? "–" + gun(g.bit) : "")) + "</span>" +
+    '<span class="gs">' + (g.durum && !ok ? esc(g.durum) : "") + "</span></div>";
+  alt.forEach((x) => (o += gorevSatir(x, derin + 1, cocuk)));
+  return o;
+}
+function gorevHtml() {
+  let o = '<div class="sec"><div class="gbas"><h2>Görevler · ' + esc(P.notion ? P.notion.proje_ad : "") + "</h2>" + (P.notion ? '<a href="' + esc(P.notion.proje) + '" target="_blank" rel="noopener">Notion\'da aç ›</a>' : "") + "</div>";
+  if (N.durum === "yok") return o + '<div class="yakinda">Notion bağlantısı bu cihazda kullanılamıyor. Görevleri görmek için Claude\'da Notion bağlayıcısının bağlı olması ve bu sayfaya izin vermen gerekiyor.</div></div>';
+  if (N.durum === "bekliyor") return o + '<div class="yakinda">Notion\'dan görevler alınıyor…</div></div>';
+  if (N.durum === "hata" && !N.gorevler.length) return o + '<div class="yakinda">Notion\'dan alınamadı: ' + esc(N.hata) + "</div></div>";
+  const G = N.gorevler, byId = Object.fromEntries(G.map((g) => [g.id, g])), cocuk = {};
+  const sira = (a, b) => (a.bas || "9").localeCompare(b.bas || "9") || a.ad.localeCompare(b.ad, "tr");
+  G.forEach((g) => { if (g.ust && byId[g.ust]) (cocuk[g.ust] = cocuk[g.ust] || []).push(g); });
+  Object.values(cocuk).forEach((l) => l.sort(sira));
+  const kok = G.filter((g) => !g.ust || !byId[g.ust]).sort(sira);
+  const done = G.filter((g) => g.durum === "Done").length, gec = G.filter((g) => g.durum !== "Done" && g.bas && (g.bit || g.bas) < bugun()).length;
+  o += '<p class="gozet">' + done + "/" + G.length + " tamam" + (gec ? ' · <b style="color:var(--live)">' + gec + " gecikmiş</b>" : "") + " · son güncelleme " + saatTxt(N.zaman) + (N.hata ? " · " + esc(N.hata) : "") + "</p>";
+  kok.forEach((g) => {
+    const alt = [], top = (x) => (cocuk[x.id] || []).forEach((c) => { alt.push(c); top(c); }); top(g);
+    const t = alt.length ? alt.filter((x) => x.durum === "Done").length / alt.length : g.durum === "Done" ? 1 : 0;
+    o += '<div class="box gfaz"><div class="kb" style="margin:0 0 8px"><i style="width:' + Math.round(t * 100) + '%"></i></div>' + gorevSatir(g, 0, cocuk) + "</div>";
+  });
+  return o + '<p class="gozet">İşaretlediğin görev Notion\'da Done olur, işareti kaldırınca önceki durumuna döner. Yorum ya da etiket yazılmaz, kimseye bildirim gitmez.</p></div>';
+}
+
 const guvenli = (u) => /^https:\/\//i.test(u || "");
 function konumHtml() {
   const ek = Object.entries(S.konum).filter(([, r]) => r.ad).sort((a, b) => a[1].zaman - b[1].zaman);
@@ -337,14 +426,14 @@ let gorunum = "set", secili = null;
 function rota() {
   const x = (location.hash || "#set").slice(1);
   if (x.startsWith("s-") && P.sahneler.some((s) => s.id === x.slice(2))) { gorunum = "set"; secili = x.slice(2); }
-  else { gorunum = ["hazirlik", "surec"].includes(x) ? x : "set"; secili = gorunum === "set" ? null : secili; }
+  else { gorunum = ["hazirlik", "gorevler", "surec"].includes(x) ? x : "set"; secili = gorunum === "set" ? null : secili; }
   ciz(true);
 }
 
 function ciz(tam) {
   if (!P) return;
   ilerleme();
-  ["Set", "Haz", "Sur"].forEach((k, i) => $("#n" + k).classList.toggle("on", gorunum === ["set", "hazirlik", "surec"][i]));
+  ["Set", "Haz", "Gor", "Sur"].forEach((k, i) => $("#n" + k).classList.toggle("on", gorunum === ["set", "hazirlik", "gorevler", "surec"][i]));
   const m = $("#main");
   const odak = document.activeElement && document.activeElement.dataset && document.activeElement.dataset.not;
   const ekOdak = document.activeElement && document.activeElement.id && document.activeElement.id.startsWith("ekle-") ? [document.activeElement.id, document.activeElement.value] : null;
@@ -367,7 +456,8 @@ function ciz(tam) {
     }
   } else {
     const keep = ["k-ad", "k-link", "k-not"].map((i) => [i, $("#" + i)?.value || ""]), fo = document.activeElement?.id, sy = scrollY;
-    m.innerHTML = gorunum === "hazirlik" ? hazirlikHtml() : surecHtml();
+    m.innerHTML = gorunum === "hazirlik" ? hazirlikHtml() : gorunum === "gorevler" ? gorevHtml() : surecHtml();
+    if (gorunum === "gorevler") notionBasla();
     keep.forEach(([i, v]) => { if ($("#" + i)) $("#" + i).value = v; });
     if (fo && $("#" + fo)) $("#" + fo).focus({ preventScroll: true });
     scrollTo(0, sy);
@@ -384,6 +474,7 @@ document.addEventListener("click", (e) => {
 document.addEventListener("change", async (e) => {
   const t = e.target;
   if (t.dataset.k) yaz("tik", t.dataset.k, { ok: t.checked });
+  if (t.dataset.ng) { const g = N.gorevler.find((x) => x.id === t.dataset.ng); if (g && mcp) notionDurum(g, t.checked); }
   if (t.dataset.up && t.files[0] && assets) {
     setDurum("kare yükleniyor…");
     try { const a = await assets.upload(t.files[0]); await yaz("stb", t.dataset.up, { asset: a.id }); setDurum("kare yüklendi"); }
@@ -455,12 +546,12 @@ setInterval(() => gorunum === "set" && ciz(), 60000);
   if (user) { try { const me = await user.me(); ben = (me && me.id) || (await user.id()); } catch (e) {} }
   if (!db) { clearTimeout(zt); setDurum("çevrimdışı: işaretler kaydedilmez"); ciz(); return; }
   let gelen = 0;
-  ["sahne", "tik", "stb", "not", "unutma", "konum"].forEach((kol) => {
+  ["sahne", "tik", "stb", "not", "unutma", "konum", "ngorev"].forEach((kol) => {
     db.collection(kol).onSnapshot((snap) => {
       const yeni = {};
       snap.docs.forEach((d) => (yeni[d.id] = Object.assign({}, d.data())));
       S[kol] = yeni;
-      if (++gelen >= 6) { clearTimeout(zt); setDurum("canlı"); }
+      if (++gelen >= 7) { clearTimeout(zt); setDurum("canlı"); }
       ciz(); isimler();
     }, (err) => { clearTimeout(zt); setDurum("bağlantı hatası: " + (err.message || "")); });
   });
