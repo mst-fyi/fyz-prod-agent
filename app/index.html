@@ -155,7 +155,12 @@ main{max-width:1400px;margin:0 auto;padding:14px 16px 60px}
 .gr.ok .ga{color:var(--soft);text-decoration:line-through}
 .gr small{color:var(--soft)}
 .gk{color:var(--soft);font-size:12px}
-.gt{font-size:12px;color:var(--soft);min-width:44px;text-align:right}
+.gt{font-size:12px;color:var(--soft);min-width:44px;min-height:36px;text-align:right;padding:0 6px;border-radius:6px;border:1px dashed transparent}
+.gt:hover{border-color:var(--line);color:var(--ink)}
+.gted{display:flex;flex-wrap:wrap;gap:6px;grid-column:2/-1}
+.gted input{width:170px;min-height:40px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:0 8px;font-size:16px}
+.gted button{min-height:40px;padding:0 12px;border-radius:8px;background:var(--card);font-weight:700}
+.gted button[data-gtkay]{background:var(--acc);color:var(--bg)}
 .gt.gec{color:var(--live);font-weight:700}
 .gs{grid-column:2/-1;font-size:11px;color:var(--warn)}
 .gs:empty{display:none}
@@ -395,13 +400,28 @@ function gorevSatir(g, derin, cocuk) {
   const alt = cocuk[g.id] || [], ak = alt.filter((x) => x.durum === "Done").length;
   let o = '<div class="gr' + (ok ? " ok" : "") + '" style="--d:' + derin + '"><input type="checkbox" data-ng="' + esc(g.id) + '"' + (ok ? " checked" : "") + (bekleyen[g.id] || !mcp ? " disabled" : "") + ' aria-label="' + esc(g.ad) + '">' +
     '<span class="ga">' + esc(g.ad) + (alt.length ? ' <small>' + ak + "/" + alt.length + "</small>" : "") + "</span>" +
-    '<span class="gk">' + esc(g.kisi.join(", ")) + "</span>" + '<span class="gt' + (gec ? " gec" : "") + '">' + esc(gun(g.bas) + (g.bit ? "–" + gun(g.bit) : "")) + "</span>" +
+    '<span class="gk">' + esc(g.kisi.join(", ")) + "</span>" + (gTarih === g.id ? '<span class="gted"><input type="date" id="gt-bas" value="' + esc(g.bas) + '" aria-label="başlangıç"><input type="date" id="gt-bit" value="' + esc(g.bit) + '" aria-label="bitiş (isteğe bağlı)"><button data-gtkay="' + esc(g.id) + '">Kaydet</button><button data-gtvaz="1">Vazgeç</button></span>'
+      : '<button class="gt' + (gec ? " gec" : "") + '" data-gtar="' + esc(g.id) + '" title="tarihi değiştir"' + (mcp ? "" : " disabled") + ">" + esc(g.bas ? gun(g.bas) + (g.bit ? "–" + gun(g.bit) : "") : "tarih") + "</button>") +
     '<span class="gbt"><button class="gp" data-gust="' + esc(g.id) + '" title="alt görev ekle" aria-label="' + esc(g.ad) + ' altına görev ekle">+</button><button class="gp gx" data-gsil="' + esc(g.id) + '" title="sil" aria-label="' + esc(g.ad) + ' sil"' + (mcp ? "" : " disabled") + '>×</button></span>' +
     '<span class="gs">' + (g.durum && !ok ? esc(g.durum) : "") + "</span></div>";
   alt.forEach((x) => (o += gorevSatir(x, derin + 1, cocuk)));
   return o;
 }
-let gEkleniyor = false, gSil = null;
+let gEkleniyor = false, gSil = null, gTarih = null;
+async function tarihKaydet(id) {
+  const g = N.gorevler.find((x) => x.id === id); if (!g) return;
+  let bas = $("#gt-bas").value, bit = $("#gt-bit").value;
+  if (!bas && bit) { bas = bit; bit = ""; }
+  if (bit && bit < bas) [bas, bit] = [bit, bas];
+  if (bit === bas) bit = "";
+  const eski = [g.bas, g.bit];
+  g.bas = bas; g.bit = bit; gTarih = null; bekleyen[id] = true; ciz();
+  try {
+    await mcp.callTool("Notion", "notion-update-page", { page_id: id, command: "update_properties", properties: { "date:Due Date:start": bas || null, "date:Due Date:end": bit || null, "date:Due Date:is_datetime": 0 } });
+    setDurum("tarih güncellendi: " + g.ad);
+  } catch (e) { [g.bas, g.bit] = eski; setDurum("tarih değiştirilemedi: " + (e.message || e.code || "hata")); }
+  delete bekleyen[id]; ciz();
+}
 function altlari(id) { const out = []; const git = (x) => N.gorevler.filter((g) => g.ust === x).forEach((g) => { out.push(g); git(g.id); }); git(id); return out; }
 function silHtml() {
   if (!gSil) return "";
@@ -537,7 +557,7 @@ function ciz(tam) {
       if (ekOdak && $("#" + ekOdak[0])) { const x = $("#" + ekOdak[0]); x.value = ekOdak[1]; x.focus(); }
     }
   } else {
-    const keep = ["k-ad", "k-link", "k-not", "g-ad", "g-ust", "g-tarih"].map((i) => [i, $("#" + i)?.value || ""]), fo = document.activeElement?.id, sy = scrollY;
+    const keep = ["k-ad", "k-link", "k-not", "g-ad", "g-ust", "g-tarih", "gt-bas", "gt-bit"].map((i) => [i, $("#" + i)?.value || ""]), fo = document.activeElement?.id, sy = scrollY;
     m.innerHTML = gorunum === "hazirlik" ? hazirlikHtml() : gorunum === "gorevler" ? gorevHtml() : surecHtml();
     if (gorunum === "gorevler") notionBasla();
     keep.forEach(([i, v]) => { if ($("#" + i)) $("#" + i).value = v; });
@@ -569,7 +589,7 @@ document.addEventListener("click", (e) => {
   sc.scrollBy({ left: (+b.dataset.kay) * (c ? c.offsetWidth + 12 : 300), behavior: "smooth" });
 });
 document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && gSil) { gSil = null; ciz(); return; }
+  if (e.key === "Escape" && (gSil || gTarih)) { gSil = null; gTarih = null; ciz(); return; }
   if (!/Arrow(Left|Right)/.test(e.key) || /INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
   const sc = document.querySelector(".kars"); if (sc) sc.scrollBy({ left: (e.key === "ArrowRight" ? 1 : -1) * 300, behavior: "smooth" });
 });
@@ -594,6 +614,11 @@ document.addEventListener("submit", (e) => {
 document.addEventListener("click", async (e) => {
   const gk = e.target.closest("[data-gkim]");
   if (gk) { const id = gk.dataset.gkim; gKim.has(id) ? gKim.delete(id) : gKim.add(id); gk.classList.toggle("on", gKim.has(id)); gk.setAttribute("aria-pressed", gKim.has(id)); return; }
+  const gt = e.target.closest("[data-gtar]");
+  if (gt) { gTarih = gt.dataset.gtar; ciz(); setTimeout(() => $("#gt-bas")?.focus(), 0); return; }
+  if (e.target.closest("[data-gtvaz]")) { gTarih = null; ciz(); return; }
+  const gk2 = e.target.closest("[data-gtkay]");
+  if (gk2) { if (mcp) tarihKaydet(gk2.dataset.gtkay); return; }
   const gs = e.target.closest("[data-gsil]");
   if (gs) { gSil = gs.dataset.gsil; ciz(); setTimeout(() => $("[data-silvazgec]")?.focus(), 0); return; }
   if (e.target.closest("[data-silvazgec]")) { gSil = null; ciz(); return; }
