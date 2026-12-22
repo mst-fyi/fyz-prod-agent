@@ -158,7 +158,10 @@ main{max-width:1400px;margin:0 auto;padding:14px 16px 60px}
 .gform{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px;background:var(--card2);border-radius:10px;padding:12px}
 .gform h3{flex-basis:100%;margin:0;font-size:13px;color:var(--acc)}
 .gform input,.gform select{min-height:44px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:0 10px;font-size:16px;color:var(--ink)}
-#g-ad{flex:2 1 240px}#g-ust{flex:1 1 200px}#g-kim{flex:0 1 150px}#g-tarih{flex:0 1 170px}
+#g-ad{flex:2 1 240px}#g-ust{flex:1 1 200px}#g-tarih{flex:0 1 170px}
+.gkim{display:flex;flex-wrap:wrap;gap:6px;flex:1 1 100%}
+.gform .gkim button{min-height:40px;padding:0 12px;border-radius:20px;background:var(--bg);color:var(--soft);border:1px solid var(--line);font-weight:600}
+.gform .gkim button.on{background:var(--ok);color:#00210f;border-color:var(--ok)}
 .gform button{min-height:44px;padding:0 16px;border-radius:8px;background:var(--acc);color:var(--bg);font-weight:700}
 .gform button:disabled{opacity:.5}
 .unut{background:#3a2a00;border:2px solid var(--warn);border-radius:10px;padding:12px 14px;margin:16px 0 0}
@@ -383,13 +386,14 @@ function gorevSatir(g, derin, cocuk) {
   return o;
 }
 let gEkleniyor = false;
+const gKim = new Set();
 function gFormHtml(G, kok, cocuk) {
   const opts = [];
   const gez = (g, d) => { opts.push('<option value="' + esc(g.id) + '">' + "  ".repeat(d) + esc(g.ad) + "</option>"); (cocuk[g.id] || []).forEach((c) => gez(c, d + 1)); };
   kok.forEach((g) => gez(g, 0));
   return '<form class="gform" data-gform="1"><h3>Notion\'a görev ekle</h3><input id="g-ad" placeholder="görev adı" autocomplete="off">' +
     '<select id="g-ust" aria-label="üst görev"><option value="">üst görev yok</option>' + opts.join("") + "</select>" +
-    '<select id="g-kim" aria-label="kişi"><option value="">kişi</option>' + Object.entries(P.ekip).map(([id, ad]) => '<option value="' + esc(id) + '">' + esc(ad) + "</option>").join("") + "</select>" +
+    '<span class="gkim" role="group" aria-label="kişiler">' + Object.entries(P.ekip).map(([id, ad]) => '<button type="button" data-gkim="' + esc(id) + '" aria-pressed="' + gKim.has(id) + '" class="' + (gKim.has(id) ? "on" : "") + '">' + esc(ad) + "</button>").join("") + "</span>" +
     '<input id="g-tarih" type="date" aria-label="son tarih"><button' + (gEkleniyor || !mcp ? " disabled" : "") + ">" + (gEkleniyor ? "Ekleniyor…" : "Ekle") + "</button></form>";
 }
 async function nYenile() {
@@ -400,16 +404,16 @@ async function nYenile() {
   ciz();
 }
 async function gorevEkle() {
-  const ad = $("#g-ad").value.trim(), ust = $("#g-ust").value, kim = $("#g-kim").value, tarih = $("#g-tarih").value;
+  const ad = $("#g-ad").value.trim(), ust = $("#g-ust").value, kim = [...gKim], tarih = $("#g-tarih").value;
   if (!ad) { $("#g-ad").focus(); return; }
   const props = { Tasks: ad, Project: [P.notion.proje] };
   if (ust) props["Parent-task"] = ["https://app.notion.com/p/" + ust];
-  if (kim) props.Assigned = ["user://" + kim];
+  if (kim.length) props.Assigned = kim.map((k) => "user://" + k);
   if (tarih) { props["date:Due Date:start"] = tarih; props["date:Due Date:is_datetime"] = 0; }
   gEkleniyor = true; ciz();
   try {
     await mcp.callTool("Notion", "notion-create-pages", { parent: { type: "data_source_id", data_source_id: P.notion.tasks_ds }, pages: [{ properties: props, icon: "icons/arrow-up_red" }] });
-    $("#g-ad").value = ""; setDurum("Notion'a eklendi: " + ad);
+    $("#g-ad").value = ""; gKim.clear(); setDurum("Notion'a eklendi: " + ad);
     gEkleniyor = false; await nYenile();
   } catch (e) { gEkleniyor = false; setDurum("Notion'a eklenemedi: " + (e.message || e.code || "hata")); ciz(); }
 }
@@ -497,7 +501,7 @@ function ciz(tam) {
       if (ekOdak && $("#" + ekOdak[0])) { const x = $("#" + ekOdak[0]); x.value = ekOdak[1]; x.focus(); }
     }
   } else {
-    const keep = ["k-ad", "k-link", "k-not", "g-ad", "g-ust", "g-kim", "g-tarih"].map((i) => [i, $("#" + i)?.value || ""]), fo = document.activeElement?.id, sy = scrollY;
+    const keep = ["k-ad", "k-link", "k-not", "g-ad", "g-ust", "g-tarih"].map((i) => [i, $("#" + i)?.value || ""]), fo = document.activeElement?.id, sy = scrollY;
     m.innerHTML = gorunum === "hazirlik" ? hazirlikHtml() : gorunum === "gorevler" ? gorevHtml() : surecHtml();
     if (gorunum === "gorevler") notionBasla();
     keep.forEach(([i, v]) => { if ($("#" + i)) $("#" + i).value = v; });
@@ -551,6 +555,8 @@ document.addEventListener("submit", (e) => {
   yaz("unutma", Date.now().toString(36) + Math.random().toString(36).slice(2, 6), { sahne: f.dataset.ekle, metin: t });
 });
 document.addEventListener("click", async (e) => {
+  const gk = e.target.closest("[data-gkim]");
+  if (gk) { const id = gk.dataset.gkim; gKim.has(id) ? gKim.delete(id) : gKim.add(id); gk.classList.toggle("on", gKim.has(id)); gk.setAttribute("aria-pressed", gKim.has(id)); return; }
   const gp = e.target.closest("[data-gust]");
   if (gp) { const s = $("#g-ust"); if (s) { s.value = gp.dataset.gust; $("#g-ad").focus(); $(".gform").scrollIntoView({ behavior: "smooth", block: "center" }); } return; }
   const ks = e.target.closest("[data-ksil]");
