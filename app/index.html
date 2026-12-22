@@ -127,6 +127,16 @@ main{max-width:1400px;margin:0 auto;padding:14px 16px 60px}
 .kt i{display:block;color:var(--soft);margin-top:4px}
 .kok{display:flex;align-items:center;gap:8px;padding:8px 12px;border-top:1px solid #ffffff10;font-size:13px;min-height:44px;cursor:pointer}
 .kok input{width:22px;height:22px;accent-color:var(--ok)}
+.kons{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:8px}
+.kon{display:flex;align-items:center;gap:10px;background:var(--bg);border-radius:8px;padding:10px 12px}
+.kon>div{flex:1}
+.kon b{display:block;font-size:14px}
+.kon small{display:block;color:var(--soft);font-size:12px}
+.kon a{color:var(--acc);font-weight:700;font-size:13px;white-space:nowrap;min-height:44px;display:flex;align-items:center}
+.kform{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.kform input{flex:1 1 220px}
+.kform input{min-height:44px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:0 10px;font-size:16px}
+.kform button{min-height:44px;padding:0 16px;border-radius:8px;background:var(--acc);color:var(--bg);font-weight:700}
 .unut{background:#3a2a00;border:2px solid var(--warn);border-radius:10px;padding:12px 14px;margin:16px 0 0}
 .unut h3{margin:0 0 6px;font-size:14px;color:var(--warn)}
 .unut .ck input{accent-color:var(--warn)}
@@ -171,7 +181,7 @@ const h = (t) => { let x = 5381; for (const c of t) x = ((x * 33) ^ c.charCodeAt
 const DURUM = [["bekliyor", "Bekliyor"], ["cekiliyor", "Çekiliyor"], ["cekildi", "Çekildi"]];
 
 let P = null, db = null, user = null, assets = null, ben = null;
-const S = { sahne: {}, tik: {}, stb: {}, not: {}, unutma: {} };
+const S = { sahne: {}, tik: {}, stb: {}, not: {}, unutma: {}, konum: {} };
 let adlar = {};
 
 const saatTxt = (ms) => { const d = new Date(ms); return String(d.getHours()).padStart(2, "0") + "." + String(d.getMinutes()).padStart(2, "0"); };
@@ -294,10 +304,21 @@ function unutmaHtml(s) {
   return o;
 }
 
+const guvenli = (u) => /^https:\/\//i.test(u || "");
+function konumHtml() {
+  const ek = Object.entries(S.konum).filter(([, r]) => r.ad).sort((a, b) => a[1].zaman - b[1].zaman);
+  const kart = (ad, not, link, id) => '<div class="kon"><div><b>' + esc(ad) + "</b>" + (not ? "<small>" + esc(not) + "</small>" : "") + "</div>" +
+    (guvenli(link) ? '<a href="' + esc(link) + '" target="_blank" rel="noopener">Haritada aç ›</a>' : "") + (id ? '<button class="sil" title="sil" data-ksil="' + esc(id) + '">×</button>' : "") + "</div>";
+  let o = '<div class="box" style="margin-bottom:16px"><h3>set konumları</h3><div class="kons">' + (P.konumlar || []).map(([a, n, l]) => kart(a, n, l)).join("") + ek.map(([id, r]) => kart(r.ad, r.not, r.link, id)).join("") + "</div>";
+  o += '<form class="kform" data-konum="1"><input id="k-ad" placeholder="konum adı" autocomplete="off"><input id="k-link" placeholder="Google Maps linki (https://…)" autocomplete="off" inputmode="url"><input id="k-not" placeholder="not: saat, giriş, park yeri…" autocomplete="off"><button>Ekle</button></form></div>';
+  return o;
+}
+
 function hazirlikHtml() {
   const K = P.kunye;
   let o = '<div class="sec"><h2>' + esc(P.tarih_yazi) + " · " + esc(P.yer) + "</h2>";
   o += '<div class="akis">' + K.akis.map(([a, b, c]) => "<div><b>" + esc(a) + "</b><span>" + esc(b) + "</span><small>" + esc(c) + "</small></div>").join("") + "</div>";
+  o += konumHtml();
   o += '<div class="cols"><div class="box"><h3>sabah</h3>' + P.sabah.map(([a, b, c]) => '<div class="sab"><b>' + esc(a) + "</b><span>" + esc(b) + (c ? "<small>" + esc(c) + "</small>" : "") + "</span></div>").join("") +
     K.alt.map(([a, b]) => '<div class="sab"><b>' + esc(a) + "</b><span>" + esc(b) + "</span></div>").join("") + "</div>";
   o += '<div class="box"><h3>açık sorular</h3>' + P.acik_sorular.map((q) => ckHtml("soru:" + h(q), q)).join("") + "</div></div>";
@@ -344,7 +365,13 @@ function ciz(tam) {
       two.dataset.ks = s.id; const ks2 = two.querySelector(".kars"); if (ks2 && kx) ks2.scrollLeft = kx;
       if (ekOdak && $("#" + ekOdak[0])) { const x = $("#" + ekOdak[0]); x.value = ekOdak[1]; x.focus(); }
     }
-  } else m.innerHTML = gorunum === "hazirlik" ? hazirlikHtml() : surecHtml();
+  } else {
+    const keep = ["k-ad", "k-link", "k-not"].map((i) => [i, $("#" + i)?.value || ""]), fo = document.activeElement?.id, sy = scrollY;
+    m.innerHTML = gorunum === "hazirlik" ? hazirlikHtml() : surecHtml();
+    keep.forEach(([i, v]) => { if ($("#" + i)) $("#" + i).value = v; });
+    if (fo && $("#" + fo)) $("#" + fo).focus({ preventScroll: true });
+    scrollTo(0, sy);
+  }
 }
 
 document.addEventListener("click", (e) => {
@@ -373,6 +400,16 @@ document.addEventListener("keydown", (e) => {
   const sc = document.querySelector(".kars"); if (sc) sc.scrollBy({ left: (e.key === "ArrowRight" ? 1 : -1) * 300, behavior: "smooth" });
 });
 document.addEventListener("submit", (e) => {
+  const kf = e.target.closest("[data-konum]");
+  if (kf) {
+    e.preventDefault();
+    const ad = $("#k-ad").value.trim(), link = $("#k-link").value.trim(), not = $("#k-not").value.trim();
+    if (!ad) { $("#k-ad").focus(); return; }
+    if (link && !guvenli(link)) { setDurum("link https:// ile başlamalı"); $("#k-link").focus(); return; }
+    ["k-ad", "k-link", "k-not"].forEach((i) => ($("#" + i).value = ""));
+    yaz("konum", Date.now().toString(36) + Math.random().toString(36).slice(2, 6), { ad, link, not });
+    return;
+  }
   const f = e.target.closest("[data-ekle]"); if (!f) return;
   e.preventDefault();
   const inp = f.querySelector("input"), t = inp.value.trim(); if (!t) return;
@@ -380,6 +417,8 @@ document.addEventListener("submit", (e) => {
   yaz("unutma", Date.now().toString(36) + Math.random().toString(36).slice(2, 6), { sahne: f.dataset.ekle, metin: t });
 });
 document.addEventListener("click", async (e) => {
+  const ks = e.target.closest("[data-ksil]");
+  if (ks) { const id = ks.dataset.ksil; delete S.konum[id]; ciz(); if (db) try { await db.doc("konum/" + id).delete(); } catch (err) { setDurum("silinemedi"); } return; }
   const b = e.target.closest("[data-sil]"); if (!b) return;
   const id = b.dataset.sil; delete S.unutma[id]; ciz();
   if (db) try { await db.doc("unutma/" + id).delete(); } catch (err) { setDurum("silinemedi"); }
@@ -416,12 +455,12 @@ setInterval(() => gorunum === "set" && ciz(), 60000);
   if (user) { try { const me = await user.me(); ben = (me && me.id) || (await user.id()); } catch (e) {} }
   if (!db) { clearTimeout(zt); setDurum("çevrimdışı: işaretler kaydedilmez"); ciz(); return; }
   let gelen = 0;
-  ["sahne", "tik", "stb", "not", "unutma"].forEach((kol) => {
+  ["sahne", "tik", "stb", "not", "unutma", "konum"].forEach((kol) => {
     db.collection(kol).onSnapshot((snap) => {
       const yeni = {};
       snap.docs.forEach((d) => (yeni[d.id] = Object.assign({}, d.data())));
       S[kol] = yeni;
-      if (++gelen >= 5) { clearTimeout(zt); setDurum("canlı"); }
+      if (++gelen >= 6) { clearTimeout(zt); setDurum("canlı"); }
       ciz(); isimler();
     }, (err) => { clearTimeout(zt); setDurum("bağlantı hatası: " + (err.message || "")); });
   });
